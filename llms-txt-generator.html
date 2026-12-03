@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free llms.txt Generator &amp; AI Crawler robots.txt Builder — LumaStudio</title>
+  <meta name="description" content="Generate a clean, spec-compliant llms.txt Markdown manifest and RFC-9309 robots.txt AI crawler policy (ChatGPT Search, PerplexityBot, ClaudeBot, GPTBot) 100% locally in your browser." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/llms-txt-generator.html" />
+  <style>
+    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; --accent:#0b6e4f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.55; }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; }
+    .brand { font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+    .pill { font-size:12px; background:#e6f4ee; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; }
+    h1 { font-size:clamp(28px,4vw,44px); line-height:1.1; margin:0 0 10px; }
+    .sub { color:var(--muted); max-width:780px; margin:0 0 26px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+    label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; }
+    input, textarea, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+    textarea { min-height:110px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; min-height:210px; white-space:pre-wrap; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.alt { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+    .cta { margin-top:28px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">LumaStudio Workbench</a>
+      <span class="pill">100% BROWSER-LOCAL &middot; ZERO UPLOADS</span>
+    </header>
+
+    <h1>Free <code>llms.txt</code> Generator &amp; AI Crawler <code>robots.txt</code> Builder</h1>
+    <p class="sub">Help ChatGPT Search, Perplexity, Claude, and Google AI Overviews understand your site cleanly—while choosing exactly which AI crawlers may index or train on your pages.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">1. Brand &amp; Key Pages</h2>
+        <label for="siteName">Brand / Site Name</label>
+        <input id="siteName" value="Acme Studio" />
+
+        <label for="siteUrl">Canonical Origin (https://...)</label>
+        <input id="siteUrl" value="https://example.com" />
+
+        <label for="siteDesc">One-Sentence Summary</label>
+        <input id="siteDesc" value="Independent specialty gear &amp; workspace essentials shipped from US warehouses." />
+
+        <label for="pagesList">Key Pages (one per line: <code>Title | /path | Short description</code>)</label>
+        <textarea id="pagesList">Pricing | /pricing | Transparent plans and enterprise licensing
+Documentation | /docs | API reference, quickstart guides, and SDKs
+Best Sellers | /collections/best-sellers | Flagship products with specs and pricing
+Refund Policy | /policies/refund-policy | 30-day return window and support contact</textarea>
+
+        <label for="botPolicy">AI Crawler <code>robots.txt</code> Strategy</label>
+        <select id="botPolicy">
+          <option value="search_only" selected>Recommended: Allow AI Search Citations (OAI-SearchBot, PerplexityBot), Block Training (GPTBot, ClaudeBot, CCBot)</option>
+          <option value="allow_all">Allow All AI Search &amp; Training Crawlers</option>
+          <option value="block_all">Strict Opt-Out: Block All Major AI Crawlers</option>
+        </select>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">2. Live Spec-Compliant Output</h2>
+        <label>Generated <code>/llms.txt</code></label>
+        <pre id="llmsOut"></pre>
+        <div class="row">
+          <button class="btn primary" id="dlLlms" type="button">Download llms.txt</button>
+          <button class="btn alt" id="copyLlms" type="button">Copy llms.txt</button>
+        </div>
+
+        <label style="margin-top:18px">Generated <code>/robots.txt</code> AI Rules</label>
+        <pre id="robotsOut" style="min-height:170px"></pre>
+        <div class="row">
+          <button class="btn primary" id="dlRobots" type="button">Download robots.txt</button>
+          <button class="btn alt" id="copyRobots" type="button">Copy robots.txt</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div style="max-width:680px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;font-weight:700">FOR SEO AGENCIES &amp; SHOPIFY PARTNERS</div>
+        <h2 style="margin:6px 0 8px;font-size:28px">Need to audit 100+ client domains automatically?</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:15px">Get the complete <strong>AI Search (GEO) &amp; llms.txt Agency Audit Kit ($19 once)</strong>: 0-dependency Node.js bulk CLI auditor, Shopify OS 2.0 templates, white-label Client PDF report, and automated n8n watchdog workflow—or run our cloud API on Apify.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="https://matiascorrea6.gumroad.com/" id="geoKitLink" target="_blank" rel="noopener noreferrer">Get GEO Agency Kit ($19) &rarr;</a>
+        <a class="btn alt" href="https://apify.com/lunastudio/llms-txt-ai-readiness-auditor" target="_blank" rel="noopener noreferrer">Run Bulk Apify API &rarr;</a>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    const els = ['siteName', 'siteUrl', 'siteDesc', 'pagesList', 'botPolicy'].map(id => document.getElementById(id));
+    const llmsOut = document.getElementById('llmsOut');
+    const robotsOut = document.getElementById('robotsOut');
+
+    function buildRobots(mode) {
+      if (mode === 'allow_all') {
+        return [
+          '# Allow AI Search Citations & Training Crawlers',
+          'User-agent: OAI-SearchBot', 'Allow: /', '',
+          'User-agent: ChatGPT-User', 'Allow: /', '',
+          'User-agent: PerplexityBot', 'Allow: /', '',
+          'User-agent: GPTBot', 'Allow: /', '',
+          'User-agent: ClaudeBot', 'Allow: /', '',
+          'User-agent: Google-Extended', 'Allow: /', '',
+          'User-agent: *', 'Allow: /'
+        ].join('\n');
+      }
+      if (mode === 'block_all') {
+        return [
+          '# Strict AI Opt-Out (Block All 10 Major AI Training & Search Bots)',
+          'User-agent: GPTBot', 'Disallow: /', '',
+          'User-agent: OAI-SearchBot', 'Disallow: /', '',
+          'User-agent: ChatGPT-User', 'Disallow: /', '',
+          'User-agent: ClaudeBot', 'Disallow: /', '',
+          'User-agent: anthropic-ai', 'Disallow: /', '',
+          'User-agent: PerplexityBot', 'Disallow: /', '',
+          'User-agent: Google-Extended', 'Disallow: /', '',
+          'User-agent: Applebot-Extended', 'Disallow: /', '',
+          'User-agent: CCBot', 'Disallow: /', '',
+          'User-agent: Bytespider', 'Disallow: /', '',
+          'User-agent: *', 'Allow: /'
+        ].join('\n');
+      }
+      return [
+        '# Allow Live AI Search Citations, Block Model Training Scrapers',
+        'User-agent: OAI-SearchBot', 'Allow: /', '',
+        'User-agent: ChatGPT-User', 'Allow: /', '',
+        'User-agent: PerplexityBot', 'Allow: /', '',
+        'User-agent: GPTBot', 'Disallow: /', '',
+        'User-agent: ClaudeBot', 'Disallow: /', '',
+        'User-agent: anthropic-ai', 'Disallow: /', '',
+        'User-agent: Google-Extended', 'Disallow: /', '',
+        'User-agent: CCBot', 'Disallow: /', '',
+        'User-agent: Bytespider', 'Disallow: /', '',
+        'User-agent: *', 'Allow: /'
+      ].join('\n');
+    }
+
+    function render() {
+      const name = document.getElementById('siteName').value.trim() || 'My Brand';
+      let rawOrigin = (document.getElementById('siteUrl').value.trim() || 'https://example.com').replace(/\/+$/, '');
+      if (!/^https?:\/\//i.test(rawOrigin)) rawOrigin = 'https://' + rawOrigin;
+      const origin = rawOrigin;
+      const desc = document.getElementById('siteDesc').value.trim() || 'Official website overview.';
+      const rawLines = document.getElementById('pagesList').value.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+      const links = rawLines.map(line => {
+        const parts = line.split('|');
+        const title = (parts[0] || '').trim();
+        const pathPart = (parts[1] || '').trim();
+        const note = parts.slice(2).join(' | ').trim();
+        const href = /^https?:\/\//i.test(pathPart) ? pathPart : origin + (pathPart && pathPart.startsWith('/') ? pathPart : '/' + pathPart);
+        return `- [${title || href}](${href})${note ? ': ' + note : ''}`;
+      });
+      llmsOut.textContent = `# ${name}\n\n> ${desc}\n\n## Key Pages\n${links.join('\n')}\n`;
+      robotsOut.textContent = buildRobots(document.getElementById('botPolicy').value);
+    }
+
+    function downloadText(filename, text) {
+      const blob = new Blob([text], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    }
+
+    els.forEach(el => el.addEventListener('input', render));
+    document.getElementById('dlLlms').onclick = () => downloadText('llms.txt', llmsOut.textContent);
+    document.getElementById('dlRobots').onclick = () => downloadText('robots.txt', robotsOut.textContent);
+    document.getElementById('copyLlms').onclick = () => navigator.clipboard?.writeText(llmsOut.textContent);
+    document.getElementById('copyRobots').onclick = () => navigator.clipboard?.writeText(robotsOut.textContent);
+    render();
+  </script>
+</body>
+</html>
