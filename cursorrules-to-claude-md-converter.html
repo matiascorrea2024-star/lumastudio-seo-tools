@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free .cursorrules to CLAUDE.md, AGENTS.md &amp; Windsurf Converter — LumaStudio</title>
+  <meta name="description" content="Convert AI coding rules instantly between .cursorrules, Cursor .mdc (YAML frontmatter), Claude Code CLAUDE.md, AGENTS.md, .windsurfrules, and GitHub Copilot instructions 100% locally in your browser." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/cursorrules-to-claude-md-converter.html" />
+  <style>
+    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; --accent:#0b6e4f; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.55; }
+    .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+    header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:26px; }
+    .brand { font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+    .pill { font-size:12px; background:#e6f4ee; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; margin:0 0 10px; }
+    .sub { color:var(--muted); max-width:780px; margin:0 0 24px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+    label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; }
+    input, textarea, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+    textarea { min-height:240px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+    pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; min-height:290px; white-space:pre-wrap; word-break:break-word; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.alt { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+    .cta { margin-top:28px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+    @media (max-width:860px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">LumaStudio Workbench</a>
+      <span class="pill">100% BROWSER-LOCAL &middot; ZERO UPLOADS</span>
+    </header>
+    <h1>Free <code>.cursorrules</code> &harr; <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> Converter</h1>
+    <p class="sub">Paste any Cursor <code>.cursorrules</code>, Cursor <code>.mdc</code>, <code>CLAUDE.md</code>, or Windsurf rule file and convert it instantaneously across all 6 AI coding harnesses without uploading proprietary team rules.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">1. Paste Source Rule File</h2>
+        <label for="srcName">Rule Title / Fallback Name</label>
+        <input id="srcName" value="Next.js &amp; Node.js Security Rules" />
+        <label for="srcGlobs">Target Glob Pattern (used by Cursor <code>.mdc</code> &amp; Windsurf)</label>
+        <input id="srcGlobs" value="src/**/*.{ts,tsx,js}" />
+        <label for="srcBody">Source Rule Content (<code>.cursorrules</code>, <code>.mdc</code>, or Markdown)</label>
+        <textarea id="srcBody"># Security &amp; Architecture Guardrails
+
+- Validate all external API and Server Action inputs with Zod before touching the database.
+- Never pass user-supplied URLs to fetch() without SSRF private-IP checks and manual redirect validation.
+- Keep diffs surgical; run typecheck and unit tests before declaring any task finished.</textarea>
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">2. Export Target Harness Format</h2>
+        <label for="targetFmt">Target Format</label>
+        <select id="targetFmt">
+          <option value="claude" selected>Claude Code — CLAUDE.md</option>
+          <option value="cursor-mdc">Cursor — .cursor/rules/*.mdc (with YAML frontmatter)</option>
+          <option value="agents">Codex / Antigravity — AGENTS.md</option>
+          <option value="windsurf">Windsurf — .windsurfrules</option>
+          <option value="copilot">GitHub Copilot — .github/copilot-instructions.md</option>
+          <option value="cursorrules">Legacy Cursor — .cursorrules</option>
+        </select>
+        <pre id="outPre"></pre>
+        <div class="row">
+          <button class="btn primary" type="button" id="dlBtn">Download File</button>
+          <button class="btn alt" type="button" id="copyBtn">Copy Output</button>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div style="max-width:660px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#7dd3fc;font-weight:700">2026 MULTI-HARNESS PRODUCTION VAULT</div>
+        <h2 style="margin:6px 0 8px;font-size:26px">Want 20 battle-tested production rule packs pre-formatted for all 5 AI harnesses?</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:15px">Get <strong>100 drop-in files</strong> covering Next.js, Node.js SSRF, Shopify OS 2.0, Python FastAPI, Stripe/PayPal billing, MV3 Extensions, Playwright E2E, Hostile Auditing, MCP Servers &amp; n8n—plus our open-source CLI on GitHub.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="https://github.com/matiascorrea2024-star/ai-agent-rules-converter" target="_blank" rel="noopener noreferrer">Free CLI on GitHub &rarr;</a>
+        <a class="btn alt" href="https://matiascorrea6.gumroad.com/" id="vaultLink" target="_blank" rel="noopener noreferrer">Browse LumaStudio Store &rarr;</a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const FILE_NAMES = {
+      claude: 'CLAUDE.md',
+      'cursor-mdc': 'project-rules.mdc',
+      agents: 'AGENTS.md',
+      windsurf: '.windsurfrules',
+      copilot: 'copilot-instructions.md',
+      cursorrules: '.cursorrules',
+    };
+    function parseRule(raw, fallbackTitle, fallbackGlobs) {
+      const text = String(raw || '').replace(/\r\n/g, '\n').trim();
+      let fm = {}, body = text;
+      const m = text.match(/^---\n([\s\S]*?)\n---\n?([\s\S]*)$/);
+      if (m) {
+        body = m[2].trim();
+        for (const l of m[1].split('\n')) {
+          const i = l.indexOf(':');
+          if (i > 0) fm[l.slice(0, i).trim()] = l.slice(i + 1).trim().replace(/^["']|["']$/g, '');
+        }
+      }
+      const h1 = body.match(/^#\s+(.+)$/m);
+      return {
+        title: fm.description || fallbackTitle || (h1 ? h1[1].trim() : 'Project Rules'),
+        globs: fm.globs || fallbackGlobs || '**/*',
+        alwaysApply: fm.alwaysApply !== undefined ? fm.alwaysApply.toLowerCase() === 'true' : true,
+        body,
+      };
+    }
+    function render() {
+      const p = parseRule(
+        document.getElementById('srcBody').value,
+        document.getElementById('srcName').value.trim(),
+        document.getElementById('srcGlobs').value.trim()
+      );
+      const fmt = document.getElementById('targetFmt').value;
+      const hasH1 = /^#\s+/m.test(p.body);
+      let out = p.body;
+      if (fmt === 'cursor-mdc') {
+        const cleanTitle = String(p.title || '').replace(/\r?\n/g, ' ').trim();
+        const cleanGlobs = String(p.globs || '**/*').replace(/\r?\n/g, ' ').trim();
+        out = `---\ndescription: ${JSON.stringify(cleanTitle)}\nglobs: ${JSON.stringify(cleanGlobs)}\nalwaysApply: ${p.alwaysApply}\n---\n\n${hasH1 ? p.body : '# ' + cleanTitle + '\n\n' + p.body}\n`;
+      } else if (fmt === 'claude') {
+        out = `<!-- Generated for Claude Code (CLAUDE.md) -->\n${hasH1 ? p.body : '# CLAUDE.md — ' + p.title + '\n\n' + p.body}\n\n## Verification Gate\n- Before declaring any task complete, run the relevant build, typecheck, and unit tests and inspect real output.\n`;
+      } else if (fmt === 'agents') {
+        out = `<!-- Generated for AGENTS.md (Codex / Antigravity) -->\n${hasH1 ? p.body : '# AGENTS.md — ' + p.title + '\n\n' + p.body}\n\n## Agent Execution Contract\n- Keep diffs minimal and surgical; never invent undocumented APIs or silence failing checks.\n`;
+      } else if (fmt === 'windsurf') {
+        out = `# Scope: ${p.globs}\n\n${hasH1 ? p.body : '# Windsurf Rules — ' + p.title + '\n\n' + p.body}\n`;
+      } else if (fmt === 'copilot') {
+        out = `<!-- .github/copilot-instructions.md -->\n${hasH1 ? p.body : '# GitHub Copilot Instructions — ' + p.title + '\n\n' + p.body}\n`;
+      }
+      document.getElementById('outPre').textContent = out;
+    }
+    ['srcName','srcGlobs','srcBody','targetFmt'].forEach(id => {
+      const el = document.getElementById(id);
+      el.addEventListener('input', render);
+      el.addEventListener('change', render);
+    });
+    document.getElementById('copyBtn').onclick = async () => {
+      const text = document.getElementById('outPre').textContent;
+      const btn = document.getElementById('copyBtn');
+      try {
+        if (navigator.clipboard) await navigator.clipboard.writeText(text);
+        else { const ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); }
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy Output'; }, 1500);
+      } catch {}
+    };
+    document.getElementById('dlBtn').onclick = () => {
+      const fmt = document.getElementById('targetFmt').value;
+      const blob = new Blob([document.getElementById('outPre').textContent], { type: 'text/plain;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = FILE_NAMES[fmt] || 'rules.md';
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 1000);
+    };
+    render();
+  </script>
+</body>
+</html>
