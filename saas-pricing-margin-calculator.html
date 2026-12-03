@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SaaS Pricing, LTV:CAC &amp; Payback Period Calculator — LumaStudio</title>
+  <meta name="description" content="Calculate SaaS Gross Margin, Customer Lifetime Value (LTV), LTV:CAC ratio, CAC Payback Months, and Break-Even Customer Count 100% locally in your browser." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/saas-pricing-margin-calculator.html" />
+  <style>
+  :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; --accent:#0b6e4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; }
+  .brand { font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+  .pill { font-size:12px; background:#e6f4ee; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; margin:0 0 10px; }
+  .sub { color:var(--muted); max-width:780px; margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; }
+  input, textarea, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+  textarea { min-height:96px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); }
+  .btn.alt { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:14px 0; }
+  .kpi { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .k { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+  .kpi .v { font-size:24px; font-weight:800; margin-top:4px; }
+  .cta { margin-top:28px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .ok { background:#dcfce7; color:#166534; }
+  .warn { background:#fef3c7; color:#92400e; }
+  .fail { background:#fee2e2; color:#991b1b; }
+  @media (max-width:860px) { .grid, .kpi-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">LumaStudio Workbench</a>
+      <span class="pill">100% BROWSER-LOCAL &middot; SAAS UNIT ECONOMICS</span>
+    </header>
+    <h1>SaaS Pricing, LTV:CAC &amp; Payback Calculator</h1>
+    <p class="sub">Stress-test your monthly subscription price, churn rate, payment fees, and acquisition cost before launching paid ads or pricing changes.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">1. Business Inputs</h2>
+        <label for="arpa">Monthly Revenue Per Customer (ARPA, USD)</label>
+        <input id="arpa" type="number" min="1" step="1" value="49" />
+        <label for="churn">Monthly Logo Churn Rate (%)</label>
+        <input id="churn" type="number" min="0.1" max="100" step="0.1" value="4.5" />
+        <label for="gm">Gross Margin After Hosting &amp; Payment Fees (%)</label>
+        <input id="gm" type="number" min="1" max="100" step="1" value="85" />
+        <label for="cac">Customer Acquisition Cost (CAC, USD)</label>
+        <input id="cac" type="number" min="0" step="1" value="180" />
+        <label for="fixed">Monthly Fixed Overhead (USD)</label>
+        <input id="fixed" type="number" min="0" step="50" value="1500" />
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">2. Unit Economics Verdict</h2>
+        <div id="verdictBadge" style="margin-bottom:10px"></div>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">Customer LTV</div><div class="v" id="kLtv">$926</div></div>
+          <div class="kpi"><div class="k">LTV : CAC Ratio</div><div class="v" id="kRatio">5.1x</div></div>
+          <div class="kpi"><div class="k">CAC Payback</div><div class="v" id="kPayback">4.3 mo</div></div>
+          <div class="kpi"><div class="k">Avg Lifetime</div><div class="v" id="kLife">22.2 mo</div></div>
+        </div>
+        <div class="kpi">
+          <div class="k">Break-Even Active Subscribers</div>
+          <div class="v" id="kBe">36 customers</div>
+        </div>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div style="max-width:660px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;font-weight:700">TRACK COMPETITOR PRICING AUTOMATICALLY</div>
+        <h2 style="margin:6px 0 8px;font-size:26px">Want automated alerts whenever a SaaS competitor changes pricing?</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:15px">Connect our <strong>SaaS Pricing Page Extractor &amp; Change Monitor</strong> on Apify to n8n or Slack—or grab our lifetime <strong>All-Access Founder Suite ($49 once)</strong>.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer">Browse Apify APIs &rarr;</a>
+        <a class="btn alt" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">All-Access Bundle ($49) &rarr;</a>
+      </div>
+    </section>
+  </div>
+  <script>
+    function render() {
+      const arpa = Math.max(0.01, Number(document.getElementById('arpa').value) || 0);
+      const rawChurn = Number(document.getElementById('churn').value);
+      const churn = Math.min(100, Math.max(0.1, Number.isFinite(rawChurn) && document.getElementById('churn').value !== '' ? rawChurn : 4.5)) / 100;
+      const gmEl = document.getElementById('gm');
+      const rawGm = Number(gmEl.value);
+      const gm = Math.min(100, Math.max(1, Number.isFinite(rawGm) && gmEl.value !== '' ? rawGm : 80)) / 100;
+      const cac = Math.max(0, Number(document.getElementById('cac').value) || 0);
+      const fixed = Math.max(0, Number(document.getElementById('fixed').value) || 0);
+
+      const grossPerMo = arpa * gm;
+      const avgMonths = 1 / churn;
+      const ltv = grossPerMo * avgMonths;
+      const ratio = cac > 0 ? ltv / cac : Infinity;
+      const payback = cac > 0 ? cac / grossPerMo : 0;
+      const be = Math.ceil(fixed / grossPerMo);
+
+      document.getElementById('kLtv').textContent = '$' + Math.round(ltv).toLocaleString();
+      document.getElementById('kRatio').textContent = Number.isFinite(ratio) ? ratio.toFixed(1) + 'x' : 'Organic ($0 CAC)';
+      document.getElementById('kPayback').textContent = payback.toFixed(1) + ' mo';
+      document.getElementById('kLife').textContent = avgMonths.toFixed(1) + ' mo';
+      document.getElementById('kBe').textContent = be + ' active customers';
+
+      const vb = document.getElementById('verdictBadge');
+      if (!Number.isFinite(ratio) || (ratio >= 3 && payback <= 12)) vb.innerHTML = '<span class="badge ok">HEALTHY UNIT ECONOMICS (LTV:CAC &ge; 3x, Payback &le; 12 mo)</span>';
+      else if (ratio >= 3 && payback > 12) vb.innerHTML = '<span class="badge warn">STRONG LTV:CAC (&ge; 3x), BUT SLOW PAYBACK (&gt; 12 mo) — Cash-flow constrained</span>';
+      else if (ratio >= 2) vb.innerHTML = '<span class="badge warn">TIGHT LTV:CAC (2x–3x) — Lower churn or raise ARPA before scaling ads</span>';
+      else vb.innerHTML = '<span class="badge fail">UNPROFITABLE ACQUISITION — LTV:CAC below 2x</span>';
+    }
+    ['arpa','churn','gm','cac','fixed'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>

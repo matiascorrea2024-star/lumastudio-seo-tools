@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free SPF, DMARC &amp; BIMI DNS Record Generator + 10-Lookup Checker — LumaStudio</title>
+  <meta name="description" content="Generate RFC-7208 SPF, RFC-7489 DMARC, and BIMI TXT records 100% locally in your browser with automatic 10-DNS-lookup limit checking for Google Workspace, Microsoft 365, Klaviyo, HubSpot &amp; SendGrid." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/spf-dmarc-dns-record-generator.html" />
+  <style>
+  :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; --accent:#0b6e4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; }
+  .brand { font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+  .pill { font-size:12px; background:#e6f4ee; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; margin:0 0 10px; }
+  .sub { color:var(--muted); max-width:780px; margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; }
+  input, textarea, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+  textarea { min-height:96px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); }
+  .btn.alt { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:14px 0; }
+  .kpi { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .k { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+  .kpi .v { font-size:24px; font-weight:800; margin-top:4px; }
+  .cta { margin-top:28px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .ok { background:#dcfce7; color:#166534; }
+  .warn { background:#fef3c7; color:#92400e; }
+  .fail { background:#fee2e2; color:#991b1b; }
+  @media (max-width:860px) { .grid, .kpi-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">LumaStudio Workbench</a>
+      <span class="pill">100% BROWSER-LOCAL &middot; RFC 7208 / 7489</span>
+    </header>
+    <h1>Free SPF, DMARC &amp; BIMI DNS Record Generator</h1>
+    <p class="sub">Build valid email authentication DNS TXT records without tripping the RFC 7208 10-lookup SPF PermError limit that sends cold and transactional emails straight to spam.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">1. Mail Providers &amp; Policy</h2>
+        <label for="domain">Domain</label>
+        <input id="domain" value="example.com" />
+
+        <label>Select Active Senders (auto-counts RFC-7208 lookups)</label>
+        <div id="providers" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px;font-size:14px"></div>
+
+        <label for="customIncludes">Extra <code>include:</code> hosts (comma-separated, optional)</label>
+        <input id="customIncludes" placeholder="spf.protection.outlook.com, mail.zendesk.com" />
+
+        <label for="spfAll">SPF Enforcement Mechanism</label>
+        <select id="spfAll">
+          <option value="~all" selected>~all (SoftFail — recommended during rollout)</option>
+          <option value="-all">-all (HardFail — strict production enforcement)</option>
+          <option value="?all">?all (Neutral — diagnostic only)</option>
+        </select>
+
+        <label for="dmarcPol">DMARC Policy (<code>p=</code>)</label>
+        <select id="dmarcPol">
+          <option value="quarantine" selected>p=quarantine (Send spoofed mail to spam)</option>
+          <option value="reject">p=reject (Strictest — required for BIMI)</option>
+          <option value="none">p=none (Monitor reports first)</option>
+        </select>
+
+        <label for="ruaEmail">DMARC Aggregate Report Email (<code>rua=</code>)</label>
+        <input id="ruaEmail" value="dmarc@example.com" />
+
+        <label for="bimiSvg">BIMI Tiny-PS SVG Logo URL (optional)</label>
+        <input id="bimiSvg" placeholder="https://example.com/brand-logo.svg" />
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">2. Copy-Ready DNS TXT Records</h2>
+        <div style="margin-bottom:10px" id="lookupBadge"></div>
+
+        <label>SPF Record (Host: <code>@</code> &middot; Type: <code>TXT</code>)</label>
+        <pre id="spfOut"></pre>
+        <button class="btn alt" type="button" id="copySpf">Copy SPF</button>
+
+        <label style="margin-top:16px">DMARC Record (Host: <code>_dmarc</code> &middot; Type: <code>TXT</code>)</label>
+        <pre id="dmarcOut"></pre>
+        <button class="btn alt" type="button" id="copyDmarc">Copy DMARC</button>
+
+        <label style="margin-top:16px">BIMI Record (Host: <code>default._bimi</code> &middot; Type: <code>TXT</code>)</label>
+        <pre id="bimiOut"></pre>
+        <button class="btn alt" type="button" id="copyBimi">Copy BIMI</button>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div style="max-width:660px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;font-weight:700">BULK DELIVERABILITY AUDITING</div>
+        <h2 style="margin:6px 0 8px;font-size:26px">Need to audit MX, SPF, DMARC &amp; DKIM across 500+ prospect domains?</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:15px">Run our zero-browser <strong>DNS MX &amp; Email Deliverability Auditor</strong> on Apify (Pay-Per-Event, $5/mo free tier) or automate weekly client checks with our <strong>n8n Agency Audit Pack ($29 once)</strong>.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="https://matiascorrea6.gumroad.com/l/scpml" target="_blank" rel="noopener noreferrer">Get 6 n8n Workflows ($29) &rarr;</a>
+        <a class="btn alt" href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer">Run Apify APIs &rarr;</a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const PROVIDERS = [
+      { id:'gws', label:'Google Workspace (4 lookups)', inc:'_spf.google.com', lookups:4, checked:true },
+      { id:'m365', label:'Microsoft 365 (2 lookups)', inc:'spf.protection.outlook.com', lookups:2, checked:false },
+      { id:'shopify', label:'Shopify Email (1 lookup)', inc:'shops.shopify.com', lookups:1, checked:false },
+      { id:'klaviyo', label:'Klaviyo (1 lookup)', inc:'_spf.klaviyo.com', lookups:1, checked:false },
+      { id:'sendgrid', label:'SendGrid (1 lookup)', inc:'sendgrid.net', lookups:1, checked:false },
+      { id:'postmark', label:'Postmark (1 lookup)', inc:'spf.mtasv.net', lookups:1, checked:false },
+      { id:'hubspot', label:'HubSpot (2 lookups)', inc:'_spf.hubspotemail.net', lookups:2, checked:false },
+      { id:'mailchimp', label:'Mailchimp (2 lookups)', inc:'servers.mcsv.net', lookups:2, checked:false },
+      { id:'zoho', label:'Zoho Mail (2 lookups)', inc:'zoho.com', lookups:2, checked:false },
+      { id:'ses', label:'Amazon SES (1 lookup)', inc:'amazonses.com', lookups:1, checked:false },
+    ];
+    const pBox = document.getElementById('providers');
+    PROVIDERS.forEach(p => {
+      const w = document.createElement('label');
+      w.style.cssText = 'display:flex;align-items:center;gap:8px;font-weight:500;margin:0;cursor:pointer';
+      const cb = document.createElement('input');
+      cb.type = 'checkbox'; cb.checked = p.checked; cb.dataset.inc = p.inc; cb.dataset.lookups = p.lookups;
+      cb.style.width = 'auto';
+      cb.addEventListener('change', render);
+      w.appendChild(cb);
+      w.appendChild(document.createTextNode(p.label));
+      pBox.appendChild(w);
+    });
+
+    function render() {
+      const dom = (document.getElementById('domain').value.trim() || 'example.com').replace(/^https?:\/\//i, '').split('/')[0];
+      const checks = Array.from(pBox.querySelectorAll('input:checked'));
+      const incs = checks.map(c => c.dataset.inc);
+      let estLookups = checks.reduce((a, c) => a + Number(c.dataset.lookups), 0);
+      const extra = document.getElementById('customIncludes').value.split(',').map(s => s.trim()).filter(Boolean);
+      extra.forEach(e => { incs.push(e.replace(/^include:/i, '')); estLookups += 1; });
+
+      const spfAll = document.getElementById('spfAll').value;
+      const spfRec = ['v=spf1', ...incs.map(i => 'include:' + i), spfAll].join(' ');
+      document.getElementById('spfOut').textContent = spfRec;
+
+      const badge = document.getElementById('lookupBadge');
+      if (estLookups <= 8) badge.innerHTML = `<span class="badge ok">Estimated DNS Lookups: ${estLookups} / 10 (Safe RFC 7208)</span>`;
+      else if (estLookups <= 10) badge.innerHTML = `<span class="badge warn">Estimated DNS Lookups: ${estLookups} / 10 (Near Limit)</span>`;
+      else badge.innerHTML = `<span class="badge fail">Estimated DNS Lookups: ${estLookups} / 10 (Exceeds RFC 7208 — Flatten or Remove Senders!)</span>`;
+
+      const pol = document.getElementById('dmarcPol').value;
+      const rua = document.getElementById('ruaEmail').value.trim().replace(/^mailto:/i, '');
+      const dmarcParts = ['v=DMARC1', `p=${pol}`, 'adkim=r', 'aspf=r', 'pct=100'];
+      if (rua) dmarcParts.push(`rua=mailto:${rua}`);
+      document.getElementById('dmarcOut').textContent = dmarcParts.join('; ') + ';';
+
+      const svg = document.getElementById('bimiSvg').value.trim();
+      const copyBimiBtn = document.getElementById('copyBimi');
+      if (svg) {
+        const warn = pol === 'none' ? '\n# WARNING: BIMI requires DMARC p=quarantine or p=reject (currently p=none).' : '';
+        document.getElementById('bimiOut').textContent = `v=BIMI1; l=${svg};${warn}`;
+        copyBimiBtn.disabled = false;
+      } else {
+        document.getElementById('bimiOut').textContent = `# Optional: Add a Tiny-PS SVG logo URL above for ${dom} (requires DMARC p=quarantine or p=reject).`;
+        copyBimiBtn.disabled = true;
+      }
+    }
+
+    ['domain','customIncludes','spfAll','dmarcPol','ruaEmail','bimiSvg'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    document.getElementById('copySpf').onclick = () => navigator.clipboard?.writeText(document.getElementById('spfOut').textContent);
+    document.getElementById('copyDmarc').onclick = () => navigator.clipboard?.writeText(document.getElementById('dmarcOut').textContent);
+    document.getElementById('copyBimi').onclick = () => {
+      const svg = document.getElementById('bimiSvg').value.trim();
+      if (svg) navigator.clipboard?.writeText(`v=BIMI1; l=${svg};`);
+    };
+    render();
+  </script>
+</body>
+</html>

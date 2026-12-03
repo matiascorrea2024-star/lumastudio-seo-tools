@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Stripe, PayPal, Shopify &amp; Etsy Fee Calculator (2026 Exact Rates) — LumaStudio</title>
+  <meta name="description" content="Calculate exact Stripe, PayPal US/Cross-Border, Shopify Payments, Gumroad, and Etsy seller fees (including the $100 Offsite Ads cap) plus reverse target-net pricing 100% locally in your browser." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/stripe-paypal-etsy-fee-calculator.html" />
+  <style>
+  :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; --accent:#0b6e4f; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; line-height:1.55; }
+  .wrap { max-width:1120px; margin:0 auto; padding:24px; }
+  header { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; border-bottom:1px solid var(--border); padding-bottom:16px; margin-bottom:28px; }
+  .brand { font-weight:800; font-size:18px; text-decoration:none; color:var(--ink); }
+  .pill { font-size:12px; background:#e6f4ee; color:var(--accent); padding:4px 10px; border-radius:999px; font-weight:600; }
+  h1 { font-size:clamp(28px,4vw,42px); line-height:1.1; margin:0 0 10px; }
+  .sub { color:var(--muted); max-width:780px; margin:0 0 26px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:22px; }
+  .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:22px; }
+  label { display:block; font-size:13px; font-weight:700; margin:12px 0 5px; }
+  input, textarea, select { width:100%; padding:10px 12px; border:1px solid #cbd5e1; border-radius:8px; font:inherit; font-size:14px; background:#fff; color:var(--ink); }
+  textarea { min-height:96px; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:13px; }
+  pre { background:#0f172a; color:#e2e8f0; padding:16px; border-radius:10px; overflow-x:auto; font-size:13px; line-height:1.5; white-space:pre-wrap; word-break:break-word; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:700; font-size:14px; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; text-decoration:none; }
+  .btn.primary { background:var(--accent); border-color:var(--accent); }
+  .btn.alt { background:#fff; color:var(--ink); border-color:#cbd5e1; }
+  .kpi-grid { display:grid; grid-template-columns:repeat(2,1fr); gap:12px; margin:14px 0; }
+  .kpi { background:#f8fafc; border:1px solid var(--border); border-radius:10px; padding:14px; }
+  .kpi .k { font-size:12px; color:var(--muted); font-weight:600; text-transform:uppercase; }
+  .kpi .v { font-size:24px; font-weight:800; margin-top:4px; }
+  .cta { margin-top:28px; background:#0f172a; color:#f8fafc; border-radius:14px; padding:28px; display:flex; justify-content:space-between; align-items:center; gap:20px; flex-wrap:wrap; }
+  .badge { display:inline-block; padding:3px 9px; border-radius:999px; font-size:12px; font-weight:700; }
+  .ok { background:#dcfce7; color:#166534; }
+  .warn { background:#fef3c7; color:#92400e; }
+  .fail { background:#fee2e2; color:#991b1b; }
+  @media (max-width:860px) { .grid, .kpi-grid { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="brand" href="./">LumaStudio Workbench</a>
+      <span class="pill">100% BROWSER-LOCAL &middot; EXACT PENNY MATH</span>
+    </header>
+    <h1>Stripe, PayPal, Shopify &amp; Etsy Fee Calculator</h1>
+    <p class="sub">See your real net payout after processing fees, cross-border surcharges, and Etsy listing/transaction/Offsite Ads caps—or reverse-calculate the exact price to charge to net your target profit.</p>
+
+    <div class="grid">
+      <section class="card">
+        <h2 style="margin-top:0">1. Sale Parameters</h2>
+        <label for="platform">Platform / Processor</label>
+        <select id="platform">
+          <option value="stripe_us" selected>Stripe US Domestic (2.9% + $0.30)</option>
+          <option value="stripe_intl">Stripe International Card (4.4% + $0.30)</option>
+          <option value="paypal_us">PayPal US Standard Goods &amp; Services (3.49% + $0.49)</option>
+          <option value="paypal_intl">PayPal Cross-Border International (4.99% + $0.49)</option>
+          <option value="shopify_basic">Shopify Payments Basic (2.9% + $0.30)</option>
+          <option value="gumroad">Gumroad Direct Sale (10% + $0.50 + 2.9% + $0.30)</option>
+          <option value="etsy_us">Etsy US (6.5% + 3% + $0.25 + $0.20 listing)</option>
+          <option value="etsy_offsite15">Etsy US + 15% Offsite Ads (capped at $100)</option>
+        </select>
+
+        <label for="mode">Calculation Mode</label>
+        <select id="mode">
+          <option value="forward" selected>Forward: Sale Price &rarr; Net Payout</option>
+          <option value="reverse">Reverse: Desired Net Payout &rarr; Price to Charge</option>
+        </select>
+
+        <label for="amount" id="amountLabel">Sale Price (USD)</label>
+        <input id="amount" type="number" min="0" step="0.01" value="49.00" />
+
+        <label for="cogs">Product / Fulfillment Cost (COGS, optional USD)</label>
+        <input id="cogs" type="number" min="0" step="0.01" value="0.00" />
+      </section>
+
+      <section class="card">
+        <h2 style="margin-top:0">2. Exact Breakdown</h2>
+        <div class="kpi-grid">
+          <div class="kpi"><div class="k">Customer Pays</div><div class="v" id="kGross">$49.00</div></div>
+          <div class="kpi"><div class="k">Total Platform Fees</div><div class="v" style="color:#c8321a" id="kFees">$1.72</div></div>
+          <div class="kpi"><div class="k">Net Payout</div><div class="v" style="color:#0b6e4f" id="kNet">$47.28</div></div>
+          <div class="kpi"><div class="k">Effective Fee Rate</div><div class="v" id="kRate">3.51%</div></div>
+        </div>
+        <div class="kpi" style="margin-top:10px">
+          <div class="k">Net Profit After COGS &amp; Margin</div>
+          <div class="v" id="kProfit">$47.28 (96.5%)</div>
+        </div>
+        <pre id="noteBox" style="margin-top:14px;min-height:80px"></pre>
+      </section>
+    </div>
+
+    <section class="cta">
+      <div style="max-width:660px">
+        <div style="font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:#5eead4;font-weight:700">BUILT FOR FOUNDERS &amp; FREELANCERS</div>
+        <h2 style="margin:6px 0 8px;font-size:26px">Stop losing margin to $300/yr PDF, contract &amp; proposal subscriptions.</h2>
+        <p style="margin:0;color:#cbd5e1;font-size:15px">Get all 4 LumaStudio browser-local Pro tools (VeilMark PDF Redactor, A11yBrief WCAG Auditor, ClauseDiff Contract Redliner &amp; ScopeMint SOW Builder) for <strong>$49 once—lifetime license</strong>.</p>
+      </div>
+      <div class="row">
+        <a class="btn primary" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Get All-Access Bundle ($49) &rarr;</a>
+        <a class="btn alt" href="./">Explore All Free Tools &rarr;</a>
+      </div>
+    </section>
+  </div>
+  <script>
+    const RATES = {
+      stripe_us:      { pct:0.029,  fix:0.30, label:'Stripe US Domestic: 2.9% + $0.30' },
+      stripe_intl:    { pct:0.044,  fix:0.30, label:'Stripe International: 2.9% + 1.5% intl + $0.30' },
+      paypal_us:      { pct:0.0349, fix:0.49, label:'PayPal US Standard: 3.49% + $0.49' },
+      paypal_intl:    { pct:0.0499, fix:0.49, label:'PayPal Cross-Border: 3.49% + 1.5% intl + $0.49' },
+      shopify_basic:  { pct:0.029,  fix:0.30, label:'Shopify Payments Basic: 2.9% + $0.30' },
+      gumroad:        { pct:0.129,  fix:0.80, label:'Gumroad Direct: 10% + $0.50 flat + 2.9% + $0.30 processing' },
+      etsy_us:        { pct:0.095,  fix:0.45, label:'Etsy US: 6.5% transaction + 3% + $0.25 payment + $0.20 listing' },
+      etsy_offsite15: { pct:0.095,  fix:0.45, offsite:0.15, cap:100, label:'Etsy US + 15% Offsite Ads (strict $100 cap on Offsite Ads fee)' },
+    };
+
+    function roundCents(n) { return Math.round((Number(n) + 1e-9) * 100) / 100; }
+
+    function calcFee(gross, cfg) {
+      let fee = gross * cfg.pct + cfg.fix;
+      if (cfg.offsite) fee += Math.min(gross * cfg.offsite, cfg.cap);
+      return roundCents(fee);
+    }
+
+    function solveGrossForNet(targetNet, cfg) {
+      if (targetNet <= 0) return 0;
+      let est;
+      if (!cfg.offsite) {
+        est = (targetNet + cfg.fix) / (1 - cfg.pct);
+      } else {
+        const gUncapped = (targetNet + cfg.fix) / (1 - cfg.pct - cfg.offsite);
+        const gCapped = (targetNet + cfg.fix + cfg.cap) / (1 - cfg.pct);
+        est = gUncapped * cfg.offsite <= cfg.cap ? gUncapped : gCapped;
+      }
+      let g = Math.max(0.01, roundCents(est - 0.05));
+      for (let i = 0; i < 200; i++) {
+        if (roundCents(g - calcFee(g, cfg)) >= roundCents(targetNet)) return g;
+        g = roundCents(g + 0.01);
+      }
+      return roundCents(est);
+    }
+
+    function fmt(n) { return '$' + Number(n || 0).toFixed(2); }
+
+    function render() {
+      const cfg = RATES[document.getElementById('platform').value];
+      const mode = document.getElementById('mode').value;
+      const amt = Math.max(0, Number(document.getElementById('amount').value) || 0);
+      const cogs = Math.max(0, Number(document.getElementById('cogs').value) || 0);
+      document.getElementById('amountLabel').textContent = mode === 'forward' ? 'Sale Price (USD)' : 'Desired Net Payout Before COGS (USD)';
+
+      const gross = mode === 'forward' ? roundCents(amt) : solveGrossForNet(amt, cfg);
+      const fees = gross > 0 ? calcFee(gross, cfg) : 0;
+      const net = roundCents(Math.max(0, gross - fees));
+      const profit = roundCents(net - cogs);
+      const margin = gross > 0 ? (profit / gross) * 100 : 0;
+      const eff = gross > 0 ? (fees / gross) * 100 : 0;
+
+      document.getElementById('kGross').textContent = fmt(gross);
+      document.getElementById('kFees').textContent = fmt(fees);
+      document.getElementById('kNet').textContent = fmt(net);
+      document.getElementById('kRate').textContent = eff.toFixed(2) + '%';
+      document.getElementById('kProfit').textContent = `${fmt(profit)} (${margin.toFixed(1)}% net margin)`;
+      document.getElementById('noteBox').textContent = `Formula: ${cfg.label}\n${mode === 'reverse' ? 'To keep ' + fmt(amt) + ' after processor fees, charge ' + fmt(gross) + '.' : 'On a ' + fmt(gross) + ' sale, fees take ' + fmt(fees) + ' (' + eff.toFixed(2) + '%).'}`;
+    }
+
+    ['platform','mode','amount','cogs'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    render();
+  </script>
+</body>
+</html>
