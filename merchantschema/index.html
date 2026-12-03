@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MerchantSchema Guard — Offline Google Merchant Center Schema &amp; Price-Mismatch Auditor</title>
+  <meta name="description" content="Catch Google Merchant Center price_mismatch, availability_mismatch, invalid GS1 GTIN check digits, and missing OfferShippingDetails / MerchantReturnPolicy offline in Firefox. Zero data collection." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/" />
+  <meta property="og:title" content="MerchantSchema Guard — Offline Google Merchant Center Schema Auditor" />
+  <meta property="og:description" content="Zero-tracking Firefox extension and free browser-local tools to catch GMC price_mismatch, bad GS1 GTINs, and missing shipping/return schema." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"MerchantSchema Guard","applicationCategory":"DeveloperApplication","operatingSystem":"Any","url":"https://merchantschema-guard.surge.sh/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"publisher":{"@type":"Organization","name":"LumaStudio"}}</script>
+  <style>
+    :root {
+      --bg: #081016;
+      --panel: #101c24;
+      --border: #1e3340;
+      --text: #eef4f7;
+      --muted: #93aab8;
+      --accent: #34d399;
+      --gold: #dfc184;
+      --crit: #f87171;
+      --warn: #fbbf24;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.55; overflow-x: clip; }
+    a { color: var(--accent); }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    header { border-bottom: 1px solid var(--border); padding: 18px 0; background: rgba(8,16,22,.92); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 10; }
+    .nav { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+    .pill { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52,211,153,.4); color: var(--accent); background: rgba(52,211,153,.09); }
+    .hero { padding: 64px 0 48px; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 36px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; padding: 40px 0 32px; } }
+    h1 { font-size: clamp(30px, 4.4vw, 48px); line-height: 1.1; margin: 14px 0 18px; letter-spacing: -0.02em; }
+    .lead { font-size: 17px; color: #c4d5df; margin: 0 0 26px; max-width: 58ch; }
+    .cta-row { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 12px 20px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+    .btn-primary { background: var(--accent); color: #052019; }
+    .btn-gold { background: rgba(223,193,132,.14); color: var(--gold); border-color: rgba(223,193,132,.5); }
+    .trust { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 20px; font-size: 12.5px; color: var(--muted); }
+
+    .demo-box { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 18px; }
+    .demo-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .demo-hdr strong { font-size: 13px; letter-spacing: .04em; text-transform: uppercase; color: var(--gold); }
+    .score { font-weight: 800; font-size: 18px; padding: 4px 10px; border-radius: 8px; background: #142632; }
+    .demo-controls { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+    label { display: block; font-size: 11px; color: var(--muted); margin-bottom: 4px; }
+    input, select { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 6px; padding: 8px 9px; font-size: 13px; }
+    .chk-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 6px; background: #0c161d; border-left: 3px solid var(--border); margin-top: 7px; font-size: 12.5px; }
+    .chk-row.critical { border-left-color: var(--crit); }
+    .chk-row.warning  { border-left-color: var(--warn); }
+    .chk-row.pass     { border-left-color: var(--accent); }
+    .tag { font-size: 10px; font-weight: 800; text-transform: uppercase; padding: 2px 6px; border-radius: 4px; }
+    .tag.critical { background: rgba(248,113,113,.2); color: var(--crit); }
+    .tag.warning  { background: rgba(251,191,36,.18); color: var(--warn); }
+    .tag.pass     { background: rgba(52,211,153,.18); color: var(--accent); }
+
+    section.band { padding: 48px 0; border-top: 1px solid var(--border); }
+    h2 { font-size: clamp(22px, 3vw, 30px); margin: 0 0 12px; }
+    .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 22px; }
+    @media (max-width: 780px) { .grid3 { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 20px; }
+    .card h3 { margin: 0 0 8px; font-size: 16px; color: var(--gold); }
+    .card p { margin: 0; font-size: 14px; color: #c4d5df; }
+
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 24px; }
+    @media (max-width: 900px) { .pricing { grid-template-columns: 1fr; } }
+    .tier { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 24px; }
+    .tier.pro { border-color: rgba(223,193,132,.55); background: linear-gradient(160deg, #132530, #0c171e); }
+    .price { font-size: 32px; font-weight: 800; margin: 6px 0 12px; }
+    .price span { font-size: 13px; color: var(--muted); font-weight: 500; }
+    ul.feat { margin: 0 0 20px 18px; padding: 0; color: #d5e3eb; font-size: 14px; }
+    ul.feat li { margin-bottom: 7px; }
+    footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 12.5px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="#">MerchantSchema Guard <span class="pill">Firefox MV3 · 100% Offline</span></a>
+      <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Shopify Liquid Schema Kit ($19)</a>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div>
+        <span class="pill">Google Merchant Center Pre-Flight</span>
+        <h1>Catch GMC <code style="color:var(--crit)">price_mismatch</code> Before Google Suspends Your Feed.</h1>
+        <p class="lead">
+          A zero-tracking Firefox extension for Shopify, WooCommerce, and e-commerce teams. Compare JSON-LD against visible DOM prices, verify GS1 GTIN check digits, and inspect <code>OfferShippingDetails</code> &amp; <code>MerchantReturnPolicy</code> in one click—100% locally.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#pricing">Install Free Firefox Add-on</a>
+          <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Native Shopify Liquid Kit ($19)</a>
+        </div>
+        <div class="trust">
+          <span>Zero external requests</span>
+          <span>Mozilla data_collection: none</span>
+          <span>14 deterministic GMC checks</span>
+        </div>
+      </div>
+
+      <div class="demo-box" aria-label="Interactive GMC Price Parity Simulator">
+        <div class="demo-hdr">
+          <strong>Interactive Pre-Flight Simulator</strong>
+          <span id="simScore" class="score" style="color:var(--crit)" aria-live="polite">42</span>
+        </div>
+        <div class="demo-controls">
+          <div>
+            <label for="domP">Visible Page Price ($)</label>
+            <input id="domP" type="number" step="0.01" value="49.99" />
+          </div>
+          <div>
+            <label for="schP">JSON-LD Offer Price ($)</label>
+            <input id="schP" type="number" step="0.01" value="59.99" />
+          </div>
+          <div>
+            <label for="gtinIn">GTIN-13 Barcode</label>
+            <input id="gtinIn" type="text" value="4006381333932" />
+          </div>
+          <div>
+            <label for="shipIn">Shipping &amp; Returns Schema</label>
+            <select id="shipIn">
+              <option value="none">Missing both</option>
+              <option value="both">Both present</option>
+            </select>
+          </div>
+        </div>
+        <div id="simResults" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="band">
+      <h2>Built for Real Google Merchant Center Emergencies</h2>
+      <div class="grid3">
+        <div class="card">
+          <h3>Live DOM vs JSON-LD Diff</h3>
+          <p>Detects sale-price drift, currency mismatches, and Sold-Out buttons conflicting with <code>schema.org/InStock</code>—the exact signals Googlebot crawls before disapproving items.</p>
+        </div>
+        <div class="card">
+          <h3>GS1 GTIN Check-Digit Math</h3>
+          <p>Runs true GS1 modulo-10 check-digit verification on GTIN-8, UPC-12, EAN-13, and GTIN-14 barcodes so typos never silently break Shopping eligibility.</p>
+        </div>
+        <div class="card">
+          <h3>Merchant Listings Coverage</h3>
+          <p>Audits <code>OfferShippingDetails</code>, <code>MerchantReturnPolicy</code>, <code>priceValidUntil</code>, canonical parity, and <code>ProductGroup</code> variants—then generates copy-ready JSON-LD patches in Pro.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="band">
+      <h2>Simple One-Time Pricing — Zero Subscriptions</h2>
+      <div class="pricing">
+        <div class="tier">
+          <h3>Free Firefox Extension</h3>
+          <div class="price">$0 <span>forever</span></div>
+          <ul class="feat">
+            <li>All 14 Google Merchant Center pre-flight checks</li>
+            <li>Live DOM vs JSON-LD price &amp; stock parity diff</li>
+            <li>Real GS1 GTIN-8/12/13/14 check-digit validation</li>
+            <li>100% offline — zero tracking, zero accounts</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%" href="https://addons.mozilla.org/en-US/firefox/user/19885654/" target="_blank" rel="noopener noreferrer">View LumaStudio on Firefox Add-ons</a>
+        </div>
+        <div class="tier pro">
+          <h3>Shopify GMC Native Schema Kit</h3>
+          <div class="price">$19 <span>one-time · 7 verified files</span></div>
+          <ul class="feat">
+            <li>Drop-in Dawn &amp; Horizon <code>Product</code> + <code>ProductGroup</code> Liquid snippets</li>
+            <li>Shopify Markets safe (USD/EUR/GBP/JPY/KRW) + <code>OfferShippingDetails</code> &amp; <code>MerchantReturnPolicy</code></li>
+            <li>Node-tested DevTools <code>?variant=</code> auditor + Excel-safe Python GS1 GTIN CSV scanner</li>
+            <li>Commercial store license · zero monthly app fees</li>
+          </ul>
+          <a class="btn btn-primary" style="width:100%" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Native Liquid Kit ($19) →</a>
+        </div>
+        <div class="tier pro">
+          <h3>LumaStudio Pro Suite</h3>
+          <div class="price">$49 <span>one-time · all 5 tools</span></div>
+          <ul class="feat">
+            <li>Multi-Variant <code>ProductGroup</code> / <code>hasVariant</code> Matrix Audit</li>
+            <li>Copy-Ready <code>OfferShippingDetails</code> &amp; <code>MerchantReturnPolicy</code> JSON-LD Patch Generator</li>
+            <li>1-Click Markdown Client Audit Report Export</li>
+            <li>Includes VeilMark, A11yBrief, ClauseDiff &amp; ScopeMint Pro licenses</li>
+          </ul>
+          <a class="btn btn-gold" style="width:100%" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Get Full 5-Tool Suite ($49) →</a>
+        </div>
+      </div>
+    </section>
+<!-- SEO_TOOLS_HUB -->
+    <section class="band" aria-label="Free GMC &amp; Shopify Engineering Tools">
+      <h2>Free Browser-Local GMC Tools &amp; Engineering Guides</h2>
+      <div class="grid3">
+        <div class="card"><h3><a href="/gs1-gtin-check-digit-validator.html" style="color:var(--gold);text-decoration:none;">Bulk GS1 GTIN Validator</a></h3><p>Validate up to 5,000 UPC-12, EAN-13, GTIN-14 &amp; ISBN-13 barcodes offline with CSV export.</p></div>
+        <div class="card"><h3><a href="/shopify-offer-shipping-return-schema-generator.html" style="color:var(--gold);text-decoration:none;">Shipping &amp; Return JSON-LD</a></h3><p>Generate validated OfferShippingDetails &amp; MerchantReturnPolicy schema in seconds.</p></div>
+        <div class="card"><h3><a href="/google-merchant-center-misrepresentation-checklist.html" style="color:var(--gold);text-decoration:none;">12-Point Misrepresentation Audit</a></h3><p>Interactive pre-review readiness checklist before requesting GMC suspension review.</p></div>
+        <div class="card"><h3><a href="/fix-shopify-google-merchant-center-price-mismatch.html" style="color:var(--gold);text-decoration:none;">Fix Price Mismatch Guide</a></h3><p>All 6 Shopify Markets, decimal, JPY &amp; duplicate JSON-LD fixes + 10s DevTools script.</p></div>
+        <div class="card"><h3><a href="/shopify-productgroup-multi-variant-liquid-schema.html" style="color:var(--gold);text-decoration:none;">ProductGroup Liquid Guide</a></h3><p>Route Color/Size/Material variants to ProductGroup cleanly on Dawn &amp; Horizon.</p></div>
+        <div class="card"><h3><a href="/shopify-lcp-speed-audit-calculator.html" style="color:var(--gold);text-decoration:none;">Mobile LCP Speed &amp; Hero Preload</a></h3><p>Estimate mobile revenue lost to slow LCP and generate native OS 2.0 hero preload Liquid.</p></div>
+      </div>
+    </section>
+<!-- SEO_TOOLS_HUB -->
+  </main>
+
+  <footer class="wrap">
+    <span>Built by LumaStudio · 100% Offline Privacy Architecture</span>
+    <span>No cookies · No analytics · No external APIs</span>
+  </footer>
+
+  <script>
+    function gs1Valid(raw) {
+      const d = String(raw || "").trim().replace(/^'+/, "").replace(/[\u200B-\u200D\uFEFF\-\s]/g, "");
+      if (!/^\d+$/.test(d) || ![8,12,13,14].includes(d.length) || /^0+$/.test(d)) return false;
+      const arr = d.split("").map(Number);
+      const chk = arr.pop();
+      let sum = 0;
+      arr.reverse().forEach((v, i) => { sum += v * (i % 2 === 0 ? 3 : 1); });
+      return ((10 - (sum % 10)) % 10) === chk;
+    }
+    function runSim() {
+      const rawDp = parseFloat(document.getElementById("domP").value);
+      const rawSp = parseFloat(document.getElementById("schP").value);
+      const dp = Number.isFinite(rawDp) ? Math.max(0, rawDp) : 0;
+      const sp = Number.isFinite(rawSp) ? Math.max(0, rawSp) : 0;
+      const gt = document.getElementById("gtinIn").value.trim();
+      const sh = document.getElementById("shipIn").value;
+      const rows = [];
+      const diff = Math.abs(dp - sp);
+      rows.push(diff > 0.01
+        ? { st: "critical", txt: `GMC price_mismatch: DOM $${dp.toFixed(2)} vs JSON-LD $${sp.toFixed(2)} (Δ $${diff.toFixed(2)})` }
+        : { st: "pass", txt: `Price parity exact: DOM & JSON-LD match at $${dp.toFixed(2)}` });
+      rows.push(gs1Valid(gt)
+        ? { st: "pass", txt: `GS1 GTIN check digit valid (${gt})` }
+        : { st: "critical", txt: `Invalid GS1 check digit on '${gt}' (try 4006381333931)` });
+      rows.push(sh === "both"
+        ? { st: "pass", txt: "OfferShippingDetails & MerchantReturnPolicy present" }
+        : { st: "warning", txt: "Missing OfferShippingDetails & MerchantReturnPolicy" });
+      let score = 100 - rows.filter(r => r.st === "critical").length * 24 - rows.filter(r => r.st === "warning").length * 10;
+      score = Math.max(0, score);
+      const scEl = document.getElementById("simScore");
+      scEl.textContent = String(score);
+      scEl.style.color = score >= 85 ? "var(--accent)" : (score >= 60 ? "var(--warn)" : "var(--crit)");
+      const out = document.getElementById("simResults");
+      out.textContent = "";
+      rows.forEach((r) => {
+        const div = document.createElement("div");
+        div.className = `chk-row ${r.st}`;
+        const span = document.createElement("span");
+        span.textContent = r.txt;
+        const tag = document.createElement("span");
+        tag.className = `tag ${r.st}`;
+        tag.textContent = r.st;
+        div.appendChild(span);
+        div.appendChild(tag);
+        out.appendChild(div);
+      });
+    }
+    ["domP","schP","gtinIn","shipIn"].forEach(id => document.getElementById(id).addEventListener("input", runSim));
+    runSim();
+  </script>
+</body>
+</html>

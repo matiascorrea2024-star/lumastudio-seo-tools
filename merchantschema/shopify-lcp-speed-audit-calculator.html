@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Shopify Mobile LCP Speed Calculator &amp; Hero Preload Liquid Generator | MerchantSchema Guard</title>
+  <meta name="description" content="Estimate mobile revenue lost to slow Shopify Largest Contentful Paint (LCP) and generate a clean OS 2.0 Dawn/Horizon Liquid hero preload + fetchpriority='high' snippet locally." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/shopify-lcp-speed-audit-calculator.html" />
+  <meta property="og:title" content="Shopify Mobile LCP Calculator &amp; Native Liquid Hero Preload Generator" />
+  <meta property="og:description" content="Fix lazy-loaded Shopify hero banners and render-blocking scripts cleanly in native Liquid—zero speed apps." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/shopify-lcp-speed-audit-calculator.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Shopify Mobile LCP Speed Calculator & Hero Preload Liquid Generator", "description": "Free 100% browser-local Shopify Core Web Vitals mobile LCP revenue impact estimator and native OS 2.0 Dawn/Horizon Liquid hero preload snippet generator.", "url": "https://merchantschema-guard.surge.sh/shopify-lcp-speed-audit-calculator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LumaStudio"}}</script>
+  <style>
+:root { --bg:#f7f5f0; --panel:#ffffff; --ink:#11161c; --muted:#4b5563; --border:#d6d3cb; --accent:#0f766e; --crit:#b91c1c; --warn:#b45309; }
+* { box-sizing:border-box; }
+html, body { margin:0; padding:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; line-height:1.6; overflow-x:clip; max-width:100%; }
+a { color:var(--accent); }
+:focus-visible { outline:3px solid #11161c; outline-offset:2px; }
+header { border-bottom:1px solid var(--border); background:rgba(255,255,255,.95); position:sticky; top:0; z-index:20; padding:14px 20px; }
+.nav { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+.brand { font-weight:800; font-size:17px; color:var(--ink); text-decoration:none; }
+.btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:9px 16px; border-radius:7px; font-weight:700; font-size:13.5px; text-decoration:none; cursor:pointer; border:1px solid transparent; }
+.btn-dark { background:#11161c; color:#ffffff; }
+.btn-accent { background:var(--accent); color:#ffffff; }
+.btn-ghost { background:#ffffff; color:#11161c; border-color:#6b7280; }
+main { max-width:980px; margin:0 auto; padding:36px 20px 60px; }
+.kicker { font-family:ui-monospace,monospace; font-size:11.5px; font-weight:700; letter-spacing:.07em; text-transform:uppercase; color:var(--accent); }
+h1 { font-family:Georgia,serif; font-weight:400; font-size:clamp(30px,4.5vw,44px); line-height:1.1; margin:10px 0 14px; }
+h2 { font-family:Georgia,serif; font-weight:400; font-size:26px; margin:0 0 12px; }
+p.lead { font-size:17px; color:var(--muted); max-width:68ch; margin:0 0 24px; }
+.panel { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:22px; margin:20px 0; }
+.grid2 { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+.grid3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin-top:16px; }
+@media (max-width:740px) { .grid2, .grid3 { grid-template-columns:1fr; } }
+label { display:block; font-size:12px; font-weight:700; color:#374151; margin-bottom:5px; text-transform:uppercase; letter-spacing:.04em; }
+input, select { width:100%; background:#fafaf8; color:var(--ink); border:1px solid #6b7280; border-radius:7px; padding:10px 12px; font-size:14px; font-family:inherit; }
+.stat { background:#faf9f5; border:1px solid var(--border); border-radius:10px; padding:16px; }
+.stat .num { font-size:26px; font-weight:800; color:#11161c; }
+.stat .lbl { font-size:12.5px; color:var(--muted); margin-top:3px; }
+.badge { display:inline-block; font-size:11px; font-weight:800; padding:3px 8px; border-radius:5px; text-transform:uppercase; }
+.badge-good { background:#dcfce7; color:#166534; }
+.badge-warn { background:#fef3c7; color:#92400e; }
+.badge-poor { background:#fee2e2; color:#991b1b; }
+pre { background:#11161c; color:#f3f4f6; border-radius:9px; padding:16px; overflow-x:auto; font-size:13px; line-height:1.5; margin:14px 0; }
+.cta-box { background:#11161c; color:#ffffff; border-radius:12px; padding:24px; margin-top:32px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+.cta-box :focus-visible { outline-color:#ffffff; }
+.cta-box p { margin:6px 0 0; color:#d1d5db; max-width:56ch; font-size:14.5px; }
+footer { max-width:980px; margin:0 auto; padding:22px 20px 44px; font-size:13px; color:var(--muted); border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a class="brand" href="/">MerchantSchema Guard</a>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-ghost" href="/">All Free Shopify Tools</a>
+        <a class="btn btn-dark" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">GMC Liquid Kit ($19)</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <span class="kicker">FREE BROWSER-LOCAL SHOPIFY CWV TOOL · ZERO APPS</span>
+    <h1>Shopify Mobile LCP Speed Calculator &amp; Hero Preload Generator</h1>
+    <p class="lead">The #1 preventable mobile speed bug on Shopify OS 2.0 stores is an above-the-fold hero banner shipped with <code>loading="lazy"</code> and missing <code>fetchpriority="high"</code>. Estimate the conservative revenue upside of cutting mobile LCP and copy a clean native Liquid patch below.</p>
+
+    <section class="panel" aria-labelledby="calcHeading">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <h2 id="calcHeading" style="margin:0;">1. Mobile LCP Conversion Impact Estimator</h2>
+        <span id="cwvBadge" class="badge badge-poor" aria-live="polite">POOR MOBILE LCP</span>
+      </div>
+      <div class="grid2">
+        <div><label for="fLcp">Current Mobile LCP (seconds)</label><input id="fLcp" type="number" step="0.1" min="0.8" max="15" value="4.2" /></div>
+        <div><label for="fTarget">Target Mobile LCP (seconds, Google Good &lt;= 2.5s)</label><input id="fTarget" type="number" step="0.1" min="0.8" max="4" value="2.2" /></div>
+        <div><label for="fSessions">Monthly Mobile Store Sessions</label><input id="fSessions" type="number" min="100" value="35000" /></div>
+        <div><label for="fCr">Current Mobile Conversion Rate (%)</label><input id="fCr" type="number" step="0.1" min="0.1" max="20" value="2.2" /></div>
+        <div><label for="fAov">Average Order Value ($ USD)</label><input id="fAov" type="number" min="5" value="95" /></div>
+      </div>
+      <div class="grid3" aria-live="polite">
+        <div class="stat"><div class="num" id="outDelta">-2.0s</div><div class="lbl">Mobile LCP Improvement</div></div>
+        <div class="stat"><div class="num" id="outMonth" style="font-size:21px;padding-top:5px;">$0/mo</div><div class="lbl">Conservative Monthly Upside Range</div></div>
+        <div class="stat"><div class="num" id="outYear" style="font-size:21px;padding-top:5px;">$0/yr</div><div class="lbl">Annualized Range (2%–5% / sec)</div></div>
+      </div>
+      <p id="outNote" aria-live="polite" style="font-size:13.5px;color:var(--muted);margin:14px 0 0;"></p>
+    </section>
+
+    <section class="panel" aria-labelledby="genHeading">
+      <h2 id="genHeading">2. Native OS 2.0 Dawn / Horizon Hero Preload Liquid Generator</h2>
+      <div class="grid3" style="margin-top:0;">
+        <div><label for="fObj">Desktop Hero Image Liquid Object</label><input id="fObj" type="text" value="section.settings.image" /></div>
+        <div><label for="fMobObj">Mobile Hero Image Object (optional)</label><input id="fMobObj" type="text" value="section.settings.mobile_image" /></div>
+        <div><label for="fWidth">Max Desktop Image Width (px)</label><input id="fWidth" type="number" min="600" max="2400" value="1600" /></div>
+      </div>
+      <pre><code id="liquidCode"></code></pre>
+      <button id="btnCopyLiquid" class="btn btn-accent" type="button">Copy Liquid Hero Snippet</button>
+    </section>
+
+    <section class="cta-box">
+      <div>
+        <strong style="font-size:20px;">Get the 7-File Mobile LCP Speed Kit + GMC Schema Kit ($19 Once) or Done-For-You Fix ($249)</strong>
+        <p>Download all 7 verified OS 2.0 Dawn/Horizon speed files (hero &lt;picture&gt; preload, WOFF2 font swap, deferred third-party loader, CLS guard, buffered DevTools LCP/CLS auditor &amp; Python theme linter) bundled FREE inside our $19 Shopify GMC + Speed Liquid Kit—or book a flat $249 Done-For-You theme remediation.</p>
+      </div>
+      <div style="display:flex;gap:10px;flex-wrap:wrap;">
+        <a class="btn btn-accent" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get $19 Speed + GMC Kit</a>
+        <a class="btn btn-ghost" href="mailto:support@lumagoods.store?subject=Shopify%20Mobile%20LCP%20Speed%20Fix%20(%24249)">Book $249 Done-For-You Fix</a>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <span>MerchantSchema Guard · LumaStudio Zero-Upload Shopify Engineering Tools</span>
+    <span><a href="/">Home</a> · <a href="/gs1-gtin-check-digit-validator.html">GS1 GTIN Validator</a> · <a href="mailto:support@lumagoods.store">support@lumagoods.store</a></span>
+  </footer>
+  <script>(() => {
+  const clamp = (raw, min, max, fb) => {
+    if (String(raw).trim() === '') return fb;
+    const n = Number(raw);
+    return Number.isFinite(n) ? Math.min(max, Math.max(min, n)) : fb;
+  };
+  let copyTimer = null;
+
+  function calcLcp() {
+    const lcpNow = clamp(document.getElementById('fLcp').value, 0.8, 15.0, 4.2);
+    const lcpTarget = clamp(document.getElementById('fTarget').value, 0.8, 4.0, 2.2);
+    const sessions = clamp(document.getElementById('fSessions').value, 100, 10000000, 35000);
+    const crPct = clamp(document.getElementById('fCr').value, 0.1, 20.0, 2.2);
+    const aov = clamp(document.getElementById('fAov').value, 5, 10000, 95);
+
+    const deltaSec = Math.max(0, +(lcpNow - lcpTarget).toFixed(2));
+    // Conservative range: 2% to 5% relative conversion lift per 1.0s LCP reduction (capped at 20% low / 25% high so estimates stay realistic)
+    const relLow = Math.min(0.20, deltaSec * 0.02);
+    const relHigh = Math.min(0.25, deltaSec * 0.05);
+    const baseRev = sessions * (crPct / 100) * aov;
+    const addLow = Math.round(baseRev * relLow);
+    const addHigh = Math.round(baseRev * relHigh);
+
+    const badge = document.getElementById('cwvBadge');
+    if (lcpNow <= 2.5) {
+      badge.className = 'badge badge-good';
+      badge.textContent = `GOOD (${lcpNow.toFixed(1)}s <= 2.5s Google CWV threshold)`;
+    } else if (lcpNow <= 4.0) {
+      badge.className = 'badge badge-warn';
+      badge.textContent = `NEEDS IMPROVEMENT (${lcpNow.toFixed(1)}s — Google target <= 2.5s)`;
+    } else {
+      badge.className = 'badge badge-poor';
+      badge.textContent = `POOR MOBILE LCP (${lcpNow.toFixed(1)}s > 4.0s threshold)`;
+    }
+
+    document.getElementById('outDelta').textContent = deltaSec > 0 ? `-${deltaSec.toFixed(1)}s` : '0.0s';
+    document.getElementById('outMonth').textContent = deltaSec > 0 ? `$${addLow.toLocaleString()} - $${addHigh.toLocaleString()}/mo` : '$0/mo';
+    document.getElementById('outYear').textContent = deltaSec > 0 ? `$${(addLow * 12).toLocaleString()} - $${(addHigh * 12).toLocaleString()}/yr` : '$0/yr';
+    document.getElementById('outNote').textContent = deltaSec > 0
+      ? `Baseline mobile revenue: $${Math.round(baseRev).toLocaleString()}/mo. Modeled conservatively at 2%–5% relative conversion improvement per 1.0s LCP saved (actual results depend on traffic intent and checkout UX).`
+      : 'Your current LCP is already at or below the target threshold.';
+  }
+
+  function genLiquid() {
+    const rawObj = (document.getElementById('fObj').value || '').trim().replace(/[^a-zA-Z0-9_.]/g, '') || 'section.settings.image';
+    const rawMob = (document.getElementById('fMobObj').value || '').trim().replace(/[^a-zA-Z0-9_.]/g, '');
+    const maxW = clamp(document.getElementById('fWidth').value, 600, 2400, 1600);
+    const wList = [375, 550, 750, 1100, 1500, 1780, 2000, 2400].filter((w) => w <= maxW);
+    if (!wList.includes(maxW)) wList.push(maxW);
+    const widths = wList.join(', ');
+
+    const lines = [
+      '{%- comment -%}',
+      '  OS 2.0 Dawn / Horizon Hero LCP Fix (Zero Apps, Valid Native Shopify Liquid)',
+      '  - Guards with section.index == 1 so below-the-fold sections remain lazy-loaded',
+      '  - Assigns alt variable before image_tag (avoids inline pipe escaping bug)',
+      rawMob
+        ? '  - Uses <picture> + media-scoped <link rel="preload"> so mobile never downloads desktop hero'
+        : '  - Uses single responsive image_tag with fetchpriority="high" + preload: true on hero',
+      '{%- endcomment -%}',
+      '{%- liquid',
+      `  assign lg_hero_img = ${rawObj}`,
+      '  assign lg_is_hero = false',
+      '  if section.index == 1',
+      '    assign lg_is_hero = true',
+      '  endif',
+      '  assign lg_loading = "lazy"',
+      '  assign lg_priority = "auto"',
+      '  assign lg_decoding = "async"',
+      '  if lg_is_hero',
+      '    assign lg_loading = "eager"',
+      '    assign lg_priority = "high"',
+      '    assign lg_decoding = "sync"',
+      '  endif',
+      '  assign lg_hero_alt = lg_hero_img.alt | default: shop.name',
+    ];
+
+    if (rawMob) {
+      lines.push(`  assign lg_hero_mob = ${rawMob}`);
+      lines.push('-%}');
+      lines.push('{%- if lg_hero_img != blank -%}');
+      lines.push('  {%- if lg_is_hero -%}');
+      lines.push('    {%- if lg_hero_mob != blank -%}');
+      lines.push('      <link rel="preload" as="image" media="(max-width: 749px)" imagesizes="100vw" fetchpriority="high" imagesrcset="{{ lg_hero_mob | image_url: width: 375 }} 375w, {{ lg_hero_mob | image_url: width: 550 }} 550w, {{ lg_hero_mob | image_url: width: 750 }} 750w" />');
+      lines.push(`      <link rel="preload" as="image" media="(min-width: 750px)" imagesizes="100vw" fetchpriority="high" imagesrcset="{{ lg_hero_img | image_url: width: 1100 }} 1100w, {{ lg_hero_img | image_url: width: ${maxW} }} ${maxW}w" />`);
+      lines.push('    {%- else -%}');
+      lines.push(`      <link rel="preload" as="image" imagesizes="100vw" fetchpriority="high" imagesrcset="{{ lg_hero_img | image_url: width: 550 }} 550w, {{ lg_hero_img | image_url: width: 1100 }} 1100w, {{ lg_hero_img | image_url: width: ${maxW} }} ${maxW}w" />`);
+      lines.push('    {%- endif -%}');
+      lines.push('  {%- endif -%}');
+      lines.push('  <picture>');
+      lines.push('    {%- if lg_hero_mob != blank -%}');
+      lines.push('      <source media="(max-width: 749px)" sizes="100vw" srcset="{{ lg_hero_mob | image_url: width: 375 }} 375w, {{ lg_hero_mob | image_url: width: 550 }} 550w, {{ lg_hero_mob | image_url: width: 750 }} 750w" />');
+      lines.push('    {%- endif -%}');
+      lines.push(`    {{ lg_hero_img | image_url: width: ${maxW} | image_tag:`);
+      lines.push(`      widths: "${widths}",`);
+      lines.push('      sizes: "100vw",');
+      lines.push('      loading: lg_loading,');
+      lines.push('      decoding: lg_decoding,');
+      lines.push('      fetchpriority: lg_priority,');
+      lines.push('      preload: false,');
+      lines.push('      class: "hero-media",');
+      lines.push('      alt: lg_hero_alt');
+      lines.push('    }}');
+      lines.push('  </picture>');
+      lines.push('{%- endif -%}');
+    } else {
+      lines.push('-%}');
+      lines.push('{%- if lg_hero_img != blank -%}');
+      lines.push(`  {{ lg_hero_img | image_url: width: ${maxW} | image_tag:`);
+      lines.push(`    widths: "${widths}",`);
+      lines.push('    sizes: "100vw",');
+      lines.push('    loading: lg_loading,');
+      lines.push('    decoding: lg_decoding,');
+      lines.push('    fetchpriority: lg_priority,');
+      lines.push('    preload: lg_is_hero,');
+      lines.push('    class: "hero-media",');
+      lines.push('    alt: lg_hero_alt');
+      lines.push('  }}');
+      lines.push('{%- endif -%}');
+    }
+
+    document.getElementById('liquidCode').textContent = lines.join('\n');
+  }
+
+  function fallbackCopy(t) {
+    const ta = document.createElement('textarea');
+    ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+    document.body.appendChild(ta); ta.select();
+    let ok = false; try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta); return ok;
+  }
+
+  ['fLcp', 'fTarget', 'fSessions', 'fCr', 'fAov'].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', calcLcp);
+    el.addEventListener('change', calcLcp);
+  });
+  ['fObj', 'fMobObj', 'fWidth'].forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', genLiquid);
+    el.addEventListener('change', genLiquid);
+  });
+  document.getElementById('btnCopyLiquid').addEventListener('click', () => {
+    const code = document.getElementById('liquidCode').textContent || '';
+    const btn = document.getElementById('btnCopyLiquid');
+    const flash = (m) => { if (copyTimer) clearTimeout(copyTimer); btn.textContent = m; copyTimer = setTimeout(() => { btn.textContent = 'Copy Liquid Hero Snippet'; }, 1600); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(() => flash('Copied!')).catch(() => flash(fallbackCopy(code) ? 'Copied!' : 'Select & Ctrl+C'));
+    } else {
+      flash(fallbackCopy(code) ? 'Copied!' : 'Select & Ctrl+C');
+    }
+  });
+
+  calcLcp();
+  genLiquid();
+})();</script>
+</body>
+</html>

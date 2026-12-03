@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amazon KDP Royalty, Spine Width &amp; 300 DPI Cover Size Calculator (2026 Rates) — LumaStudio</title>
+  <meta name="description" content="Calculate exact US Amazon KDP paperback printing costs, 50% vs 60% royalties, Kindle 70% delivery fees, spine width, full-wrap 300 DPI cover pixels, and BSR monthly sales offline." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/kdp-royalty/" />
+  <style>
+    :root { --bg:#f8f7f4; --card:#fff; --ink:#11161c; --muted:#4b5563; --accent:#15803d; --dark:#14281d; --border:#d6d3cb; }
+    * { box-sizing:border-box; }
+    [hidden] { display:none !important; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif; background:var(--bg); color:var(--ink); line-height:1.6; overflow-x:clip; }
+    header { background:var(--dark); color:#fff; padding:14px 20px; }
+    .nav { max-width:980px; margin:0 auto; display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
+    .nav a { color:#fff; text-decoration:none; font-weight:700; }
+    .nav .cta { background:var(--accent); padding:7px 14px; border-radius:6px; font-size:13.5px; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 20px 56px; }
+    h1 { font-size:clamp(28px,4vw,42px); line-height:1.12; margin:0 0 10px; }
+    .lead { color:var(--muted); font-size:16px; margin:0 0 24px; max-width:760px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:18px; align-items:start; }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:20px; }
+    .card h2 { margin:0 0 12px; font-size:20px; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:12px; font-weight:700; color:#374151; text-transform:uppercase; }
+    input, select { padding:9px 10px; border:1px solid #6b7280; border-radius:6px; font-size:14px; color:var(--ink); background:#fff; width:100%; }
+    input:focus-visible, select:focus-visible, button:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .kpi-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-top:12px; }
+    .kpi { background:#f8f7f4; border:1px solid var(--border); border-left:4px solid var(--accent); border-radius:8px; padding:12px; }
+    .kpi .k { font-size:11px; text-transform:uppercase; font-weight:700; color:var(--muted); }
+    .kpi .v { font-size:22px; font-weight:800; color:var(--accent); margin-top:2px; }
+    .kpi .s { font-size:12px; color:var(--muted); }
+    .spec-table { width:100%; border-collapse:collapse; margin-top:14px; font-size:14px; }
+    .spec-table td { padding:7px 0; border-bottom:1px solid #e5e7eb; }
+    .spec-table td:last-child { text-align:right; font-weight:700; }
+    .btn { margin-top:12px; padding:9px 14px; border-radius:7px; border:0; background:var(--accent); color:#fff; font-weight:700; font-size:13.5px; cursor:pointer; }
+    .cta-box { margin-top:28px; background:var(--dark); color:#fff; border-radius:12px; padding:24px; display:flex; justify-content:space-between; align-items:center; gap:18px; flex-wrap:wrap; }
+    .cta-box a { background:#15803d; color:#fff; padding:11px 18px; border-radius:7px; font-weight:700; text-decoration:none; }
+    .cta-box a:focus-visible { outline:2px solid #fff; outline-offset:2px; }
+    footer { max-width:980px; margin:20px auto 0; padding:20px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    footer a { color:var(--accent); font-weight:600; text-decoration:none; }
+    @media (max-width:820px) { .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <a href="https://kdproyalty-calc.surge.sh/">KDP Royalty &amp; Trim Helper</a>
+      <div style="display:flex;gap:14px;align-items:center">
+        <a href="https://clearmindpress.surge.sh/" style="font-size:13.5px;color:#bbf7d0">Clear Mind Press Books</a>
+        <a class="cta" href="https://lumastudio-tools.surge.sh/">All LumaStudio Tools</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <h1>Amazon KDP Royalty, Spine Width &amp; Cover Size Calculator</h1>
+    <p class="lead">Updated for US Amazon.com paperback printing tiers (Regular vs. Large Trim &gt; 6.12"&times;9" and the 50% &le;$9.98 / 60% &ge;$9.99 royalty split), exact KDP bleed dimensions at 300 DPI, Kindle eBook delivery costs, and BSR sales estimates.</p>
+
+    <div class="grid">
+      <section class="card" aria-label="Paperback Royalty and Cover Calculator">
+        <h2>Paperback Royalty &amp; Wraparound Cover</h2>
+        <div class="row2">
+          <label>Trim Size
+            <select id="pbTrim">
+              <option value="5x8">5" × 8" (Regular)</option>
+              <option value="5.5x8.5">5.5" × 8.5" (Regular)</option>
+              <option value="6x9">6" × 9" (Regular)</option>
+              <option value="7x10">7" × 10" (Large Trim)</option>
+              <option value="8x10">8" × 10" (Large Trim)</option>
+              <option value="8.5x11" selected>8.5" × 11" (Large Trim)</option>
+            </select>
+          </label>
+          <label>Interior &amp; Paper
+            <select id="pbInk">
+              <option value="bw_white" selected>B&amp;W — White Paper</option>
+              <option value="bw_cream">B&amp;W — Cream Paper</option>
+              <option value="std_color">Standard Color (72–600pp)</option>
+              <option value="prem_color">Premium Color</option>
+            </select>
+          </label>
+        </div>
+        <div class="row2">
+          <label>Page Count<input id="pbPages" type="number" min="24" max="828" step="2" value="172" /></label>
+          <label>List Price (USD $)<input id="pbPrice" type="number" min="0.99" max="250" step="0.50" value="13.99" /></label>
+        </div>
+        <div class="kpi-grid" aria-live="polite">
+          <div class="kpi">
+            <div class="k">Net Royalty / Sale</div>
+            <div id="outRoy" class="v">$4.47</div>
+            <div id="outTier" class="s">60% rate ($9.99+)</div>
+          </div>
+          <div class="kpi" style="border-left-color:#14281d">
+            <div class="k">US Print Cost</div>
+            <div id="outPrint" class="v" style="color:#14281d">$3.92</div>
+            <div id="outMin" class="s">Min list: $6.54</div>
+          </div>
+        </div>
+        <table class="spec-table">
+          <tbody>
+            <tr><td>Exact Spine Width</td><td id="outSpine">0.387"</td></tr>
+            <tr><td>Full Wrap Cover (0.125" bleed)</td><td id="outWrap">17.637" × 11.250"</td></tr>
+            <tr><td>Print-Ready 300 DPI Pixels</td><td id="outPx">5291 × 3375 px</td></tr>
+            <tr><td>Spine Text Eligibility</td><td id="outSpineOk">Allowed (>= 79pp)</td></tr>
+          </tbody>
+        </table>
+        <button id="btnCopy" type="button" class="btn">Copy Print &amp; Cover Specs</button>
+        <span id="copyMsg" role="status" aria-live="polite" style="margin-left:10px;font-size:13px;font-weight:700;color:#15803d"></span>
+      </section>
+
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <section class="card" aria-label="Kindle eBook Royalty Calculator">
+          <h2>Kindle eBook Royalty (70% vs 35%)</h2>
+          <div class="row2">
+            <label>Kindle Price ($)<input id="ebPrice" type="number" min="0.99" max="200" step="0.50" value="3.99" /></label>
+            <label>EPUB Size (MB)<input id="ebMb" type="number" min="0.1" max="650" step="0.1" value="0.8" /></label>
+          </div>
+          <div class="kpi-grid" aria-live="polite">
+            <div class="kpi">
+              <div class="k">Net Royalty</div>
+              <div id="outEbRoy" class="v">$2.71</div>
+              <div id="outEbTier" class="s">70% option ($2.99–$9.99)</div>
+            </div>
+            <div class="kpi" style="border-left-color:#14281d">
+              <div class="k">Delivery Fee</div>
+              <div id="outEbDel" class="v" style="color:#14281d">$0.12</div>
+              <div class="s">$0.15/MB at 70%</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="card" aria-label="Amazon BSR Sales Estimator">
+          <h2>Amazon Books BSR Sales Estimator</h2>
+          <div class="row2">
+            <label>Best Sellers Rank (#)<input id="bsrNum" type="number" min="1" max="5000000" step="100" value="15000" /></label>
+            <label>Royalty / Unit ($)<input id="bsrRoy" type="number" min="0.10" max="100" step="0.25" value="4.47" /></label>
+          </div>
+          <div class="kpi-grid" aria-live="polite">
+            <div class="kpi">
+              <div class="k">Est. Monthly Units</div>
+              <div id="outBsrUnits" class="v">~240</div>
+              <div id="outBsrDay" class="s">~8.0 sales/day</div>
+            </div>
+            <div class="kpi" style="border-left-color:#14281d">
+              <div class="k">Est. Monthly Royalty</div>
+              <div id="outBsrRev" class="v" style="color:#14281d">$1,073/mo</div>
+              <div class="s">Directional US curve</div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <section class="cta-box">
+      <div>
+        <h2 style="margin:0 0 6px;font-size:22px">Building independent publishing &amp; consulting income?</h2>
+        <p style="margin:0;color:#d1fae5;font-size:14px">Explore our 100%-offline LumaStudio Workbench (PDF Redaction, Contract Redlines, Client SOWs, WCAG Audits &amp; KDP Tools) — one-time $49 lifetime bundle, zero subscriptions.</p>
+      </div>
+      <a href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">LumaStudio All-Access — $49 Once</a>
+    </section>
+  </main>
+
+  <footer>
+    <span>&copy; 2026 LumaStudio · 100% Browser-Local Publishing Tools · Not affiliated with Amazon KDP.</span>
+    <div style="display:flex;gap:14px;flex-wrap:wrap">
+      <a href="https://clearmindpress.surge.sh/">Clear Mind Press</a>
+      <a href="https://scopemint.surge.sh/">ScopeMint</a>
+      <a href="https://clausediff.surge.sh/">ClauseDiff</a>
+      <a href="https://lumastudio-tools.surge.sh/">LumaStudio Hub</a>
+    </div>
+  </footer>
+
+  <script>
+  (function () {
+    'use strict';
+    const TRIMS = {
+      '5x8': { w: 5.0, h: 8.0, large: false },
+      '5.5x8.5': { w: 5.5, h: 8.5, large: false },
+      '6x9': { w: 6.0, h: 9.0, large: false },
+      '7x10': { w: 7.0, h: 10.0, large: true },
+      '8x10': { w: 8.0, h: 10.0, large: true },
+      '8.5x11': { w: 8.5, h: 11.0, large: true }
+    };
+    function num(v, fb, mn, mx) {
+      const s = String(v ?? '').trim();
+      if (s === '') return fb;
+      const n = Number(s);
+      return Number.isFinite(n) ? Math.min(mx, Math.max(mn, n)) : fb;
+    }
+    let lastSpec = '';
+    function updatePb() {
+      const tk = document.getElementById('pbTrim').value;
+      const ink = document.getElementById('pbInk').value;
+      const t = TRIMS[tk] || TRIMS['8.5x11'];
+      const minP = ink === 'std_color' ? 72 : 24;
+      const maxP = ink === 'std_color' ? 600 : 828;
+      const pages = Math.round(num(document.getElementById('pbPages').value, 172, minP, maxP));
+      const price = num(document.getElementById('pbPrice').value, 13.99, 0.99, 250);
+      let printCost = 0, thick = 0.002252;
+      if (ink === 'bw_white' || ink === 'bw_cream') {
+        thick = ink === 'bw_cream' ? 0.0025 : 0.002252;
+        printCost = t.large ? (pages <= 108 ? 2.84 : 1.00 + 0.017 * pages) : (pages <= 108 ? 2.30 : 1.00 + 0.012 * pages);
+      } else if (ink === 'std_color') {
+        thick = 0.002252;
+        printCost = t.large ? (1.00 + 0.0402 * pages) : (1.00 + 0.0255 * pages);
+      } else {
+        thick = 0.002347;
+        printCost = t.large ? (pages <= 40 ? 4.20 : 1.00 + 0.080 * pages) : (pages <= 40 ? 3.60 : 1.00 + 0.065 * pages);
+      }
+      printCost = Math.round(printCost * 100) / 100;
+      const rate = price >= 9.99 ? 0.60 : 0.50;
+      const roy = Math.round((price * rate - printCost) * 100) / 100;
+      const min50 = Math.ceil((printCost / 0.50) * 100) / 100;
+      const min60 = Math.ceil((printCost / 0.60) * 100) / 100;
+      const minList = min50 <= 9.98 ? min50 : Math.max(9.99, min60);
+      const spine = pages * thick;
+      const fullW = t.w * 2 + spine + 0.25;
+      const fullH = t.h + 0.25;
+      const pxW = Math.round(fullW * 300);
+      const pxH = Math.round(fullH * 300);
+
+      const rawN = document.getElementById('pbPages').value.trim() !== '' ? Number(document.getElementById('pbPages').value) : NaN;
+      const clampNote = (Number.isFinite(rawN) && rawN < minP) ? ('Clamped to min ' + minP + 'pp') : ((Number.isFinite(rawN) && rawN > maxP) ? ('Clamped to max ' + maxP + 'pp') : '');
+      const royStr = (roy < 0 ? '-$' : '$') + Math.abs(roy).toFixed(2);
+      document.getElementById('outRoy').textContent = royStr;
+      document.getElementById('outTier').textContent = Math.round(rate * 100) + '% rate (' + (rate === 0.6 ? '$9.99+' : '<=$9.98') + ')';
+      document.getElementById('outPrint').textContent = '$' + printCost.toFixed(2);
+      document.getElementById('outMin').textContent = 'Min list: $' + minList.toFixed(2);
+      document.getElementById('outSpine').textContent = spine.toFixed(3) + '"';
+      document.getElementById('outWrap').textContent = fullW.toFixed(3) + '" × ' + fullH.toFixed(3) + '"';
+      document.getElementById('outPx').textContent = pxW + ' × ' + pxH + ' px';
+      document.getElementById('outSpineOk').textContent = clampNote ? clampNote : (pages >= 79 ? 'Allowed (>= 79pp)' : 'Not allowed (< 79pp)');
+      lastSpec = 'KDP ' + tk + ' (' + pages + 'pp): List $' + price.toFixed(2) + ', Print $' + printCost.toFixed(2) + ', Royalty ' + royStr + ', Spine ' + spine.toFixed(3) + '", Cover ' + fullW.toFixed(3) + '"x' + fullH.toFixed(3) + '" (' + pxW + 'x' + pxH + 'px @ 300 DPI)';
+    }
+    function updateEb() {
+      const price = num(document.getElementById('ebPrice').value, 3.99, 0.99, 200);
+      const mb = num(document.getElementById('ebMb').value, 0.8, 0.1, 650);
+      const is70 = price >= 2.99 && price <= 9.99;
+      const del = is70 ? Math.round(mb * 0.15 * 100) / 100 : 0;
+      const roy = is70 ? Math.max(0, Math.round(0.70 * (price - del) * 100) / 100) : Math.round(0.35 * price * 100) / 100;
+      document.getElementById('outEbRoy').textContent = '$' + roy.toFixed(2);
+      document.getElementById('outEbTier').textContent = is70 ? '70% option ($2.99–$9.99)' : '35% option';
+      document.getElementById('outEbDel').textContent = '$' + del.toFixed(2);
+    }
+    function updateBsr() {
+      const bsr = Math.max(1, Math.round(num(document.getElementById('bsrNum').value, 15000, 1, 5000000)));
+      const roy = num(document.getElementById('bsrRoy').value, 4.47, 0.05, 100);
+      const pts = [[1,3500],[10,1200],[50,480],[100,300],[500,110],[1000,68],[5000,21],[10000,12],[15000,8.0],[25000,5.2],[50000,2.8],[100000,1.4],[250000,0.55],[500000,0.25],[1000000,0.10],[5000000,0.02]];
+      let d = 0.02;
+      if (bsr <= 1) d = 3500;
+      else {
+        for (let i = 1; i < pts.length; i++) {
+          if (bsr <= pts[i][0]) {
+            const [x0, y0] = pts[i - 1], [x1, y1] = pts[i];
+            const t = (Math.log(bsr) - Math.log(x0)) / (Math.log(x1) - Math.log(x0));
+            d = Math.exp(Math.log(y0) + t * (Math.log(y1) - Math.log(y0)));
+            break;
+          }
+        }
+      }
+      const mo = Math.max(1, Math.round(d * 30));
+      document.getElementById('outBsrUnits').textContent = '~' + mo.toLocaleString('en-US');
+      document.getElementById('outBsrDay').textContent = '~' + (Math.round(d * 10) / 10) + ' sales/day';
+      document.getElementById('outBsrRev').textContent = '$' + Math.round(mo * roy).toLocaleString('en-US') + '/mo';
+    }
+    ['pbTrim','pbInk','pbPages','pbPrice'].forEach((id) => { document.getElementById(id).addEventListener('input', updatePb); document.getElementById(id).addEventListener('change', updatePb); });
+    ['ebPrice','ebMb'].forEach((id) => document.getElementById(id).addEventListener('input', updateEb));
+    ['bsrNum','bsrRoy'].forEach((id) => document.getElementById(id).addEventListener('input', updateBsr));
+    document.getElementById('btnCopy').addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(lastSpec); document.getElementById('copyMsg').textContent = 'Copied!'; }
+      catch (_) { document.getElementById('copyMsg').textContent = 'Clipboard blocked.'; }
+    });
+    updatePb(); updateEb(); updateBsr();
+  })();
+  </script>
+</body>
+</html>

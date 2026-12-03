@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shopify ProductGroup Multi-Variant JSON-LD Schema Guide (Dawn &amp; Horizon) | MerchantSchema Guard</title>
+  <meta name="description" content="Implement Google 2026 ProductGroup hasVariant structured data in native Shopify Liquid for Dawn and Horizon themes without duplicate Product schema or monthly apps." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/shopify-productgroup-multi-variant-liquid-schema.html" />
+  <meta property="og:title" content="Shopify ProductGroup Multi-Variant JSON-LD Schema Guide (Dawn &amp; Horizon)" />
+  <meta property="og:description" content="Implement Google 2026 ProductGroup hasVariant structured data in native Shopify Liquid for Dawn and Horizon themes without duplicate Product schema or monthly apps." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/shopify-productgroup-multi-variant-liquid-schema.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "Shopify ProductGroup Multi-Variant JSON-LD Schema Guide (Dawn & Horizon)", "name": "Shopify ProductGroup Multi-Variant JSON-LD Schema Guide (Dawn & Horizon)", "description": "Implement Google 2026 ProductGroup hasVariant structured data in native Shopify Liquid for Dawn and Horizon themes without duplicate Product schema or monthly apps.", "url": "https://merchantschema-guard.surge.sh/shopify-productgroup-multi-variant-liquid-schema.html", "author": {"@type": "Person", "name": "M. E. Correa"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "LumaStudio"}}</script>
+  <style>
+:root {
+  --bg: #081016;
+  --panel: #101c24;
+  --border: #1e3340;
+  --text: #eef4f7;
+  --muted: #9eb4c2;
+  --accent: #34d399;
+  --gold: #dfc184;
+  --crit: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.6; overflow-x: clip; max-width: 100%; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); padding: 16px 0; background: rgba(8,16,22,.94); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 20; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52,211,153,.4); color: var(--accent); background: rgba(52,211,153,.09); display: inline-block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: #052019; }
+.btn-gold { background: rgba(223,193,132,.14); color: var(--gold); border-color: rgba(223,193,132,.5); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+main { padding: 42px 0 56px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.14; margin: 12px 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(20px, 2.8vw, 26px); margin: 34px 0 12px; color: #ffffff; }
+h3 { font-size: 17px; margin: 20px 0 8px; color: var(--gold); }
+p.lead { font-size: 17px; color: #c9dae4; max-width: 68ch; margin: 0 0 24px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 20px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+input[type="text"], input[type="number"], select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+textarea.mono, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+pre { background: #060c11; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; overflow-x: auto; color: #dbeafe; margin: 14px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; }
+pre code { background: transparent; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #13232e; color: #ffffff; }
+.badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; }
+.badge-pass { background: rgba(52,211,153,.18); color: var(--accent); }
+.badge-fail { background: rgba(248,113,113,.2); color: var(--crit); }
+.cta-band { background: linear-gradient(155deg, #132632, #0c171e); border: 1px solid rgba(223,193,132,.48); border-radius: 14px; padding: 26px; margin-top: 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.cta-band h2 { margin: 0 0 6px; font-size: 22px; }
+.cta-band p { margin: 0; color: #c9dae4; max-width: 58ch; font-size: 14.5px; }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tool-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.tool-links a { font-size: 13px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: #dbeafe; text-decoration: none; }
+.tool-links a:hover { border-color: var(--accent); color: var(--accent); }
+.chk-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 9px; background: #0c161d; margin-bottom: 10px; cursor: pointer; text-transform: none; font-weight: 400; letter-spacing: 0; font-size: 14.5px; color: var(--text); line-height: 1.5; }
+.chk-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+.meter-bar { height: 12px; border-radius: 99px; background: #0d1a22; border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+.meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s ease; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/">MerchantSchema Guard <span class="pill">100% Local · Zero Tracking</span></a>
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="/">All Checks</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Shopify Liquid Kit ($19)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="/">MerchantSchema Guard</a> / Shopify ProductGroup Multi-Variant Schema (Dawn &amp; Horizon)</div>
+    <span class="pill">2026 VARIANT SCHEMA GUIDE</span>
+    <h1>Shopify ProductGroup Multi-Variant Schema (Dawn &amp; Horizon)</h1>
+    <p class="lead">Learn when to emit ProductGroup vs. single Product JSON-LD, how to support both Dawn and Horizon block themes cleanly, and the 4 silent Liquid bugs most tutorials miss.</p>
+
+    
+    <section class="panel">
+      <h2>When to Use <code>ProductGroup</code> vs. <code>Product</code> in 2026</h2>
+      <div class="grid2">
+        <div>
+          <h3>Use <code>@type: ProductGroup</code></h3>
+          <p>When <code>product.has_only_default_variant == false</code> AND options include Google-recognized variant axes: <strong>Color, Size, Material, or Pattern</strong>. Exposes every variant's unique <code>?variant=</code> URL, SKU/GTIN, image, price, and availability in a single Googlebot pass.</p>
+        </div>
+        <div>
+          <h3>Use <code>@type: Product</code></h3>
+          <p>For single-SKU items OR multi-variant products with custom non-Schema axes (such as <strong>Flavor, Pack Count, or Roast Level</strong>), bound to <code>product.selected_or_first_available_variant</code> so Google never sees an empty <code>variesBy</code> array.</p>
+        </div>
+      </div>
+    </section>
+
+    <h2>Dawn &amp; Horizon Smart Dispatcher (Zero Duplicates)</h2>
+    <p>First comment out your theme's built-in <code>structured_data</code> block in <code>sections/main-product.liquid</code> (Dawn / OS 2.0) or <code>sections/product-information.liquid</code> (Shopify Horizon), then render this smart dispatcher:</p>
+    <pre><code>{%- comment -%}
+  Smart Dispatcher: drop into sections/main-product.liquid (Dawn / OS 2.0)
+  or sections/product-information.liquid (Shopify Horizon block themes, using closest.product)
+  AFTER commenting out the theme&#x27;s default structured_data script block.
+  Routes multi-variant products with Google-recognized variant axes to ProductGroup,
+  and single-SKU or custom-axis products (e.g., Flavor/Pack) to selected-variant Product!
+{%- endcomment -%}
+
+{%- liquid
+  assign target_product = product | default: closest.product
+  assign use_product_group = false
+  if target_product.has_only_default_variant == false
+    for opt in target_product.options
+      assign o = opt | downcase
+      if o contains &#x27;color&#x27; or o contains &#x27;colour&#x27; or o contains &#x27;size&#x27; or o contains &#x27;material&#x27; or o contains &#x27;pattern&#x27;
+        assign use_product_group = true
+      endif
+    endfor
+  endif
+-%}
+
+{%- if use_product_group -%}
+  {%- render &#x27;gmc-product-group-schema&#x27;, product: target_product -%}
+{%- else -%}
+  {%- render &#x27;gmc-merchant-schema&#x27;, product: target_product -%}
+{%- endif -%}</code></pre>
+
+    <h2>4 Production Bugs Most Free Shopify Schema Tutorials Miss</h2>
+    <ul>
+      <li><strong>Duplicate <code>variesBy</code> URIs:</strong> Products with two color options (e.g., <em>Frame Color</em> + <em>Lens Color</em>) emit duplicate <code>https://schema.org/color</code> entries unless you guard each axis with <code>color_idx == -1</code>.</li>
+      <li><strong>Video &amp; 3D product media crash:</strong> Always pass <code>v.featured_media.preview_image | default: product.featured_media.preview_image</code> into <code>image_url</code>.</li>
+      <li><strong>Zero-decimal currencies (JPY/KRW/VND):</strong> Shopify Liquid scales <code>variant.price</code> × 100 even for JPY (¥5,000 = <code>500000</code>), so divide by integer <code>100</code> for JPY/KRW/VND and <code>100.0 | round: 2</code> for 2-decimal currencies.</li>
+      <li><strong>Core Web Vitals bloat:</strong> Cap <code>for v in product.variants limit: 100</code> so huge catalogs keep HTML size lean.</li>
+    </ul>
+    
+
+    <section class="cta-band" aria-label="Shopify GMC Native Schema Kit">
+      <div>
+        <h2>Want All 3 Drop-In Shopify Liquid Snippets Ready to Paste?</h2>
+        <p>Get the complete <strong>Shopify GMC Native Schema Kit ($19 one-time)</strong>: verified Dawn &amp; Horizon <code>Product</code> + <code>ProductGroup</code> Liquid templates, multi-market USD/EUR/GBP/JPY shipping &amp; return schemas, Node-tested DevTools auditor, and Excel-safe Python GTIN CSV scanner.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Shopify Liquid Kit ($19)</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Full 5-Tool Suite ($49)</a>
+        <a class="btn btn-ghost" href="https://addons.mozilla.org/en-US/firefox/user/19885654/" target="_blank" rel="noopener noreferrer">Free Firefox Add-on</a>
+      </div>
+    </section>
+
+    <section style="margin-top:34px;">
+      <h3>More Free Google Merchant Center &amp; Shopify Tools</h3>
+      <div class="tool-links">
+        <a href="/">Interactive Price Parity Simulator</a>
+        <a href="/gs1-gtin-check-digit-validator.html">GS1 GTIN Check-Digit Validator</a>
+        <a href="/shopify-offer-shipping-return-schema-generator.html">Shipping &amp; Return JSON-LD Generator</a>
+        <a href="/fix-shopify-google-merchant-center-price-mismatch.html">Fix Shopify GMC Price Mismatch</a>
+        <a href="/google-merchant-center-misrepresentation-checklist.html">12-Point Misrepresentation Checklist</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-row">
+      <span>Built by LumaStudio · 100% Client-Side Privacy Architecture (Zero Server Uploads)</span>
+      <span>Independent technical resource · Not affiliated with Shopify Inc. or Google LLC · <a href="mailto:support@lumagoods.store">support@lumagoods.store</a></span>
+    </div>
+  </footer>
+</body>
+</html>

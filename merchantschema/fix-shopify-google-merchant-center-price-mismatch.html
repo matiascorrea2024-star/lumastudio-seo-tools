@@ -1,0 +1,217 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>How to Fix Shopify Google Merchant Center Price Mismatch (2026 Liquid Guide) | MerchantSchema Guard</title>
+  <meta name="description" content="Fix &#x27;Mismatched value (page crawl) [price]&#x27; on Shopify permanently: Shopify Markets cart.currency.iso_code, European comma decimals, JPY/KRW scaling, ?variant= traps, and 10-second DevTools audit script." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/fix-shopify-google-merchant-center-price-mismatch.html" />
+  <meta property="og:title" content="How to Fix Shopify Google Merchant Center Price Mismatch (2026 Liquid Guide)" />
+  <meta property="og:description" content="Fix &#x27;Mismatched value (page crawl) [price]&#x27; on Shopify permanently: Shopify Markets cart.currency.iso_code, European comma decimals, JPY/KRW scaling, ?variant= traps, and 10-second DevTools audit script." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/fix-shopify-google-merchant-center-price-mismatch.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How to Fix Shopify Google Merchant Center Price Mismatch (2026 Liquid Guide)", "name": "How to Fix Shopify Google Merchant Center Price Mismatch (2026 Liquid Guide)", "description": "Fix 'Mismatched value (page crawl) [price]' on Shopify permanently: Shopify Markets cart.currency.iso_code, European comma decimals, JPY/KRW scaling, ?variant= traps, and 10-second DevTools audit script.", "url": "https://merchantschema-guard.surge.sh/fix-shopify-google-merchant-center-price-mismatch.html", "author": {"@type": "Person", "name": "M. E. Correa"}, "datePublished": "2026-12-03", "dateModified": "2026-12-03", "publisher": {"@type": "Organization", "name": "LumaStudio"}}</script>
+  <style>
+:root {
+  --bg: #081016;
+  --panel: #101c24;
+  --border: #1e3340;
+  --text: #eef4f7;
+  --muted: #9eb4c2;
+  --accent: #34d399;
+  --gold: #dfc184;
+  --crit: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.6; overflow-x: clip; max-width: 100%; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); padding: 16px 0; background: rgba(8,16,22,.94); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 20; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52,211,153,.4); color: var(--accent); background: rgba(52,211,153,.09); display: inline-block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: #052019; }
+.btn-gold { background: rgba(223,193,132,.14); color: var(--gold); border-color: rgba(223,193,132,.5); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+main { padding: 42px 0 56px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.14; margin: 12px 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(20px, 2.8vw, 26px); margin: 34px 0 12px; color: #ffffff; }
+h3 { font-size: 17px; margin: 20px 0 8px; color: var(--gold); }
+p.lead { font-size: 17px; color: #c9dae4; max-width: 68ch; margin: 0 0 24px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 20px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+input[type="text"], input[type="number"], select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+textarea.mono, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+pre { background: #060c11; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; overflow-x: auto; color: #dbeafe; margin: 14px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; }
+pre code { background: transparent; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #13232e; color: #ffffff; }
+.badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; }
+.badge-pass { background: rgba(52,211,153,.18); color: var(--accent); }
+.badge-fail { background: rgba(248,113,113,.2); color: var(--crit); }
+.cta-band { background: linear-gradient(155deg, #132632, #0c171e); border: 1px solid rgba(223,193,132,.48); border-radius: 14px; padding: 26px; margin-top: 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.cta-band h2 { margin: 0 0 6px; font-size: 22px; }
+.cta-band p { margin: 0; color: #c9dae4; max-width: 58ch; font-size: 14.5px; }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tool-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.tool-links a { font-size: 13px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: #dbeafe; text-decoration: none; }
+.tool-links a:hover { border-color: var(--accent); color: var(--accent); }
+.chk-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 9px; background: #0c161d; margin-bottom: 10px; cursor: pointer; text-transform: none; font-weight: 400; letter-spacing: 0; font-size: 14.5px; color: var(--text); line-height: 1.5; }
+.chk-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+.meter-bar { height: 12px; border-radius: 99px; background: #0d1a22; border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+.meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s ease; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/">MerchantSchema Guard <span class="pill">100% Local · Zero Tracking</span></a>
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="/">All Checks</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Shopify Liquid Kit ($19)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="/">MerchantSchema Guard</a> / How to Fix Shopify Google Merchant Center Price Mismatch</div>
+    <span class="pill">SHOPIFY GMC ENGINEERING GUIDE</span>
+    <h1>How to Fix Shopify Google Merchant Center Price Mismatch</h1>
+    <p class="lead">Diagnose and eliminate the 6 exact Shopify theme, currency, and app bugs that trigger &#x27;Mismatched value (page crawl) [price]&#x27; disapprovals—plus a 10-second browser DevTools audit script.</p>
+
+    
+    <section class="panel">
+      <h2>The 6 Real Causes of Shopify <code>Mismatched value (page crawl) [price]</code></h2>
+      <table>
+        <thead><tr><th>#</th><th>Shopify Root Cause</th><th>Exact Native Fix</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Using <code>shop.currency</code> on Shopify Markets stores while <code>variant.price</code> renders in EUR/GBP/CAD</td><td>Bind <code>priceCurrency</code> to <code>cart.currency.iso_code | default: shop.currency</code> and country to <code>localization.country.iso_code</code></td></tr>
+          <tr><td>2</td><td>Using <code>money_without_currency | remove: ','</code> on European decimal locales (<code>1.299,00</code> -> <code>1.29900</code>)</td><td>Divide minor units directly: <code>v.price | divided_by: 100.0 | round: 2</code> (and integer <code>divided_by: 100</code> for JPY/KRW/VND)</td></tr>
+          <tr><td>3</td><td>Hardcoding <code>product.variants.first</code> when GMC links to <code>?variant=ID</code></td><td>Bind to <code>product.selected_or_first_available_variant</code> or deploy <code>ProductGroup</code> for Color/Size/Material</td></tr>
+          <tr><td>4</td><td>Duplicate JSON-LD blocks (theme <code>structured_data</code> + uninstalled SEO app + <code>featured-product</code> section) or legacy <code>itemprop="price"</code></td><td>Keep exactly ONE root <code>Product</code> or <code>ProductGroup</code> JSON-LD block and zero conflicting microdata</td></tr>
+          <tr><td>5</td><td>Geo-IP auto-redirect apps redirecting US-based Storebot-Google away from EU/UK URLs</td><td>Disable IP auto-redirect; use a non-blocking market banner instead</td></tr>
+          <tr><td>6</td><td>Automatic cart-only discounts lowering price after product page load</td><td>Submit the visible product-page price in your GMC feed</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <h2>10-Second DevTools Console Auditor (Copy &amp; Paste on Any Live Product URL)</h2>
+    <p>Open any Shopify product page (including a non-default <code>?variant=...</code> URL), open Chrome/Firefox DevTools Console (<code>F12</code>), and paste this verified script. It checks duplicate roots, active <code>?variant=</code> price parity, <code>ProductGroup</code> variants, GTIN/MPN, and legacy <code>[itemprop="price"]</code> microdata in one pass:</p>
+    <pre><code>// Paste into Chrome/Firefox DevTools Console on ANY Shopify product page (incl. ?variant=...)
+(() =&gt; {
+  const blocks = [...document.querySelectorAll(&#x27;script[type=&quot;application/ld+json&quot;]&#x27;)];
+  const microPrices = document.querySelectorAll(&#x27;[itemprop=&quot;price&quot;]&#x27;);
+  const variantParam = new URLSearchParams(location.search).get(&#x27;variant&#x27;);
+  const products = [];
+
+  const isTargetType = (raw) =&gt; {
+    const arr = Array.isArray(raw) ? raw : [raw];
+    return arr.some((t) =&gt; t === &#x27;Product&#x27; || t === &#x27;ProductGroup&#x27;);
+  };
+
+  const walk = (node) =&gt; {
+    if (!node || typeof node !== &#x27;object&#x27;) return;
+    if (Array.isArray(node)) { node.forEach(walk); return; }
+    if (isTargetType(node[&#x27;@type&#x27;])) {
+      products.push(node);
+      return; // Do not double-count nested hasVariant child Products as separate roots
+    }
+    if (node[&#x27;@graph&#x27;]) walk(node[&#x27;@graph&#x27;]);
+  };
+
+  blocks.forEach((b, i) =&gt; {
+    try { walk(JSON.parse(b.textContent)); }
+    catch (e) { console.error(`JSON-LD block #${i + 1} SYNTAX ERROR:`, e.message); }
+  });
+
+  console.log(`Found ${blocks.length} JSON-LD block(s), ${products.length} root Product/ProductGroup node(s), ${microPrices.length} microdata [itemprop=&quot;price&quot;] node(s).`);
+  if (products.length &gt; 1) console.warn(&#x27;DUPLICATE PRODUCT SCHEMA DETECTED! Remove extra theme/app block.&#x27;);
+  if (microPrices.length &gt; 0) console.warn(&#x27;MICRODATA PRICE FOUND: verify it matches JSON-LD or remove legacy itemprop=&quot;price&quot;.&#x27;);
+
+  const unwrapOffers = (o) =&gt; (Array.isArray(o) ? o : (o ? [o] : []));
+  const pickOffer = (offers) =&gt; {
+    if (variantParam) {
+      const hit = offers.find((o) =&gt; typeof o.url === &#x27;string&#x27; &amp;&amp; o.url.includes(`variant=${variantParam}`));
+      if (hit) return hit;
+    }
+    return offers[0] || {};
+  };
+  const findId = (obj) =&gt; obj &amp;&amp; (obj.gtin || obj.gtin14 || obj.gtin13 || obj.gtin12 || obj.gtin8 || obj.mpn);
+
+  const rows = products.map((p, idx) =&gt; {
+    let targetNode = p;
+    let offer = {};
+    if (p[&#x27;@type&#x27;] === &#x27;ProductGroup&#x27; &amp;&amp; Array.isArray(p.hasVariant) &amp;&amp; p.hasVariant.length) {
+      if (variantParam) {
+        targetNode = p.hasVariant.find((v) =&gt; {
+          const urls = [v.url, ...unwrapOffers(v.offers).map((o) =&gt; o.url)].filter(Boolean);
+          return urls.some((u) =&gt; String(u).includes(`variant=${variantParam}`));
+        }) || p.hasVariant[0];
+      } else {
+        targetNode = p.hasVariant[0];
+      }
+      offer = pickOffer(unwrapOffers(targetNode.offers));
+    } else {
+      offer = pickOffer(unwrapOffers(p.offers));
+    }
+    const priceVal = offer.price ?? offer.lowPrice ?? &#x27;MISSING&#x27;;
+    return {
+      node: idx + 1,
+      type: Array.isArray(p[&#x27;@type&#x27;]) ? p[&#x27;@type&#x27;].join(&#x27;,&#x27;) : p[&#x27;@type&#x27;],
+      matchedVariant: variantParam || &#x27;(default)&#x27;,
+      price: priceVal,
+      currency: offer.priceCurrency ?? &#x27;MISSING&#x27;,
+      availability: offer.availability ?? &#x27;MISSING&#x27;,
+      priceValidUntil: offer.priceValidUntil ?? &#x27;MISSING&#x27;,
+      shippingDetails: offer.shippingDetails ? &#x27;OK&#x27; : &#x27;MISSING&#x27;,
+      returnPolicy: offer.hasMerchantReturnPolicy ? &#x27;OK&#x27; : &#x27;MISSING&#x27;,
+      gtin_or_mpn: findId(targetNode) || findId(p) || &#x27;NONE&#x27;,
+      microdataPrices: microPrices.length
+    };
+  });
+  console.table(rows);
+})();</code></pre>
+    
+
+    <section class="cta-band" aria-label="Shopify GMC Native Schema Kit">
+      <div>
+        <h2>Want All 3 Drop-In Shopify Liquid Snippets Ready to Paste?</h2>
+        <p>Get the complete <strong>Shopify GMC Native Schema Kit ($19 one-time)</strong>: verified Dawn &amp; Horizon <code>Product</code> + <code>ProductGroup</code> Liquid templates, multi-market USD/EUR/GBP/JPY shipping &amp; return schemas, Node-tested DevTools auditor, and Excel-safe Python GTIN CSV scanner.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Shopify Liquid Kit ($19)</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Full 5-Tool Suite ($49)</a>
+        <a class="btn btn-ghost" href="https://addons.mozilla.org/en-US/firefox/user/19885654/" target="_blank" rel="noopener noreferrer">Free Firefox Add-on</a>
+      </div>
+    </section>
+
+    <section style="margin-top:34px;">
+      <h3>More Free Google Merchant Center &amp; Shopify Tools</h3>
+      <div class="tool-links">
+        <a href="/">Interactive Price Parity Simulator</a>
+        <a href="/gs1-gtin-check-digit-validator.html">GS1 GTIN Check-Digit Validator</a>
+        <a href="/shopify-offer-shipping-return-schema-generator.html">Shipping &amp; Return JSON-LD Generator</a>
+        <a href="/shopify-productgroup-multi-variant-liquid-schema.html">Shopify ProductGroup Liquid Guide</a>
+        <a href="/google-merchant-center-misrepresentation-checklist.html">12-Point Misrepresentation Checklist</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-row">
+      <span>Built by LumaStudio · 100% Client-Side Privacy Architecture (Zero Server Uploads)</span>
+      <span>Independent technical resource · Not affiliated with Shopify Inc. or Google LLC · <a href="mailto:support@lumagoods.store">support@lumagoods.store</a></span>
+    </div>
+  </footer>
+</body>
+</html>

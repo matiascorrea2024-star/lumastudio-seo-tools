@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
-Sitemap: https://lumastudio-tools.surge.sh/sitemap.xml
+Sitemap: https://matiascorrea2024-star.github.io/lumastudio-seo-tools/sitemap.xml

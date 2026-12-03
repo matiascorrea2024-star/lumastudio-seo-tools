@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Bulk GS1 GTIN Check-Digit Validator (UPC-12, EAN-13, GTIN-14, ISBN-13) | MerchantSchema Guard</title>
+  <meta name="description" content="Validate up to 5,000 UPC-12, EAN-13, GTIN-8, GTIN-14, and ISBN-13 barcodes locally with true GS1 Modulo-10 math to fix Shopify Google Merchant Center Invalid value [gtin] errors." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/gs1-gtin-check-digit-validator.html" />
+  <meta property="og:title" content="Free Bulk GS1 GTIN Check-Digit Validator (UPC-12, EAN-13, GTIN-14, ISBN-13)" />
+  <meta property="og:description" content="Validate up to 5,000 UPC-12, EAN-13, GTIN-8, GTIN-14, and ISBN-13 barcodes locally with true GS1 Modulo-10 math to fix Shopify Google Merchant Center Invalid value [gtin] errors." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/gs1-gtin-check-digit-validator.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Bulk GS1 GTIN Check-Digit Validator (UPC-12, EAN-13, GTIN-14, ISBN-13)", "description": "Validate up to 5,000 UPC-12, EAN-13, GTIN-8, GTIN-14, and ISBN-13 barcodes locally with true GS1 Modulo-10 math to fix Shopify Google Merchant Center Invalid value [gtin] errors.", "url": "https://merchantschema-guard.surge.sh/gs1-gtin-check-digit-validator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LumaStudio"}}</script>
+  <style>
+:root {
+  --bg: #081016;
+  --panel: #101c24;
+  --border: #1e3340;
+  --text: #eef4f7;
+  --muted: #9eb4c2;
+  --accent: #34d399;
+  --gold: #dfc184;
+  --crit: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.6; overflow-x: clip; max-width: 100%; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); padding: 16px 0; background: rgba(8,16,22,.94); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 20; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52,211,153,.4); color: var(--accent); background: rgba(52,211,153,.09); display: inline-block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: #052019; }
+.btn-gold { background: rgba(223,193,132,.14); color: var(--gold); border-color: rgba(223,193,132,.5); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+main { padding: 42px 0 56px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.14; margin: 12px 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(20px, 2.8vw, 26px); margin: 34px 0 12px; color: #ffffff; }
+h3 { font-size: 17px; margin: 20px 0 8px; color: var(--gold); }
+p.lead { font-size: 17px; color: #c9dae4; max-width: 68ch; margin: 0 0 24px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 20px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+input[type="text"], input[type="number"], select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+textarea.mono, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+pre { background: #060c11; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; overflow-x: auto; color: #dbeafe; margin: 14px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; }
+pre code { background: transparent; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #13232e; color: #ffffff; }
+.badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; }
+.badge-pass { background: rgba(52,211,153,.18); color: var(--accent); }
+.badge-fail { background: rgba(248,113,113,.2); color: var(--crit); }
+.cta-band { background: linear-gradient(155deg, #132632, #0c171e); border: 1px solid rgba(223,193,132,.48); border-radius: 14px; padding: 26px; margin-top: 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.cta-band h2 { margin: 0 0 6px; font-size: 22px; }
+.cta-band p { margin: 0; color: #c9dae4; max-width: 58ch; font-size: 14.5px; }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tool-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.tool-links a { font-size: 13px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: #dbeafe; text-decoration: none; }
+.tool-links a:hover { border-color: var(--accent); color: var(--accent); }
+.chk-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 9px; background: #0c161d; margin-bottom: 10px; cursor: pointer; text-transform: none; font-weight: 400; letter-spacing: 0; font-size: 14.5px; color: var(--text); line-height: 1.5; }
+.chk-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+.meter-bar { height: 12px; border-radius: 99px; background: #0d1a22; border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+.meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s ease; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/">MerchantSchema Guard <span class="pill">100% Local · Zero Tracking</span></a>
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="/">All Checks</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Shopify Liquid Kit ($19)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="/">MerchantSchema Guard</a> / Bulk GS1 GTIN &amp; Barcode Check-Digit Validator</div>
+    <span class="pill">FREE BULK GTIN VALIDATOR</span>
+    <h1>Bulk GS1 GTIN &amp; Barcode Check-Digit Validator</h1>
+    <p class="lead">Paste your Shopify Barcode column to instantly catch bad GS1 Modulo-10 check digits, Excel apostrophe corruption, and internal SKUs before Google Merchant Center disapproves your catalog.</p>
+
+    
+    <section class="panel">
+      <div class="grid2">
+        <div>
+          <label for="gtinInput">Paste Barcodes (One Per Line — Supports Excel Leading ' &amp; Hyphens)</label>
+          <textarea id="gtinInput" class="mono" rows="9" aria-label="Barcodes to validate">036000291452
+'036000291453
+978-0-306-40615-7
+4006381333931
+SKU-LAMP-004
+96385074
+10012345678902</textarea>
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:12px;">
+            <button id="btnRunGtin" class="btn btn-primary" type="button">Validate Barcodes</button>
+            <button id="btnCsvGtin" class="btn btn-ghost" type="button">Download CSV Report</button>
+          </div>
+        </div>
+        <div>
+          <div style="font-size:12px; font-weight:700; color:var(--muted); margin-bottom:6px; text-transform:uppercase; letter-spacing:.04em;">Summary</div>
+          <div id="gtinSummary" aria-live="polite" style="padding:12px; background:#0b151c; border:1px solid var(--border); border-radius:8px; font-size:14px; margin-bottom:12px;"></div>
+          <p style="font-size:13.5px; color:var(--muted); margin:0;">
+            Runs true <strong>GS1 Modulo-10</strong> check-digit verification locally in your browser. Zero barcodes leave your computer. Strips Excel leading apostrophes (<code>'0360...</code>), hyphens, and spaces automatically.
+          </p>
+        </div>
+      </div>
+      <div style="overflow-x:auto; margin-top:16px;">
+        <table>
+          <thead>
+            <tr><th>Input</th><th>Cleaned Digits</th><th>Format</th><th>Status</th><th>Detail / Expected Check Digit</th></tr>
+          </thead>
+          <tbody id="gtinBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <h2>How to Fix "Invalid value [gtin]" on Shopify</h2>
+    <ul>
+      <li><strong>Never paste internal SKUs into Shopify's Barcode field:</strong> Keep internal IDs strictly in <em>SKU</em> and leave <em>Barcode</em> blank unless you hold a genuine GS1/manufacturer barcode.</li>
+      <li><strong>Use <code>identifier_exists = false</code> only for custom goods:</strong> Handmade, custom, vintage, or private-label items without GS1 barcodes should omit <code>gtin</code> in JSON-LD and emit <code>mpn</code> + <code>brand</code>.</li>
+      <li><strong>Fix Excel CSV corruption:</strong> Opening a Shopify product CSV in Excel often strips leading zeros or prepends apostrophes—always inspect exported barcodes with UTF-8-BOM safe tooling before re-importing.</li>
+    </ul>
+    
+
+    <section class="cta-band" aria-label="Shopify GMC Native Schema Kit">
+      <div>
+        <h2>Want All 3 Drop-In Shopify Liquid Snippets Ready to Paste?</h2>
+        <p>Get the complete <strong>Shopify GMC Native Schema Kit ($19 one-time)</strong>: verified Dawn &amp; Horizon <code>Product</code> + <code>ProductGroup</code> Liquid templates, multi-market USD/EUR/GBP/JPY shipping &amp; return schemas, Node-tested DevTools auditor, and Excel-safe Python GTIN CSV scanner.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Shopify Liquid Kit ($19)</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Full 5-Tool Suite ($49)</a>
+        <a class="btn btn-ghost" href="https://addons.mozilla.org/en-US/firefox/user/19885654/" target="_blank" rel="noopener noreferrer">Free Firefox Add-on</a>
+      </div>
+    </section>
+
+    <section style="margin-top:34px;">
+      <h3>More Free Google Merchant Center &amp; Shopify Tools</h3>
+      <div class="tool-links">
+        <a href="/">Interactive Price Parity Simulator</a>
+        <a href="/shopify-offer-shipping-return-schema-generator.html">Shipping &amp; Return JSON-LD Generator</a>
+        <a href="/fix-shopify-google-merchant-center-price-mismatch.html">Fix Shopify GMC Price Mismatch</a>
+        <a href="/shopify-productgroup-multi-variant-liquid-schema.html">Shopify ProductGroup Liquid Guide</a>
+        <a href="/google-merchant-center-misrepresentation-checklist.html">12-Point Misrepresentation Checklist</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-row">
+      <span>Built by LumaStudio · 100% Client-Side Privacy Architecture (Zero Server Uploads)</span>
+      <span>Independent technical resource · Not affiliated with Shopify Inc. or Google LLC · <a href="mailto:support@lumagoods.store">support@lumagoods.store</a></span>
+    </div>
+  </footer>
+  <script>
+(() => {
+  let lastRows = [];
+  function calcCheckDigit(body) {
+    let sum = 0;
+    for (let i = 0; i < body.length; i++) {
+      const d = Number(body[body.length - 1 - i]);
+      sum += d * (i % 2 === 0 ? 3 : 1);
+    }
+    return (10 - (sum % 10)) % 10;
+  }
+  function inspectCode(raw) {
+    const trimmed = String(raw || '').replace(/[\u200B-\u200D\uFEFF]/g, '').trim();
+    if (!trimmed) return null;
+    if (/^[+-]/.test(trimmed)) {
+      return { raw: trimmed, cleaned: '', fmt: 'Invalid Prefix', ok: false, note: 'Leading sign (+/-) is not allowed in a GTIN — remove sign or move to SKU' };
+    }
+    const cleaned = trimmed.replace(/^'+/, '').replace(/[-\s]/g, '');
+    if (!cleaned) return null;
+    if (!/^\d+$/.test(cleaned)) {
+      return { raw: trimmed, cleaned, fmt: 'Non-Numeric', ok: false, note: 'Contains letters/symbols — move to SKU/MPN, leave Barcode blank' };
+    }
+    if (/^0+$/.test(cleaned)) {
+      return { raw: trimmed, cleaned, fmt: 'Dummy Zeros', ok: false, note: 'All-zero dummy barcode — rejected by Google Merchant Center' };
+    }
+    const len = cleaned.length;
+    const fmtMap = { 8: 'GTIN-8', 12: 'UPC-12', 13: 'EAN-13 / ISBN-13', 14: 'GTIN-14' };
+    if (!fmtMap[len]) {
+      return { raw: trimmed, cleaned, fmt: `${len} digits`, ok: false, note: 'Invalid length — Google requires 8, 12, 13, or 14 digits' };
+    }
+    const expected = calcCheckDigit(cleaned.slice(0, -1));
+    const actual = Number(cleaned.slice(-1));
+    if (expected !== actual) {
+      return { raw: trimmed, cleaned, fmt: fmtMap[len], ok: false, note: `Bad GS1 checksum: ends in ${actual}, expected ${expected} (${cleaned.slice(0, -1)}${expected})` };
+    }
+    return { raw: trimmed, cleaned, fmt: fmtMap[len], ok: true, note: `Valid GS1 Mod-10 -> schema property gtin${len}` };
+  }
+  function escapeHtml(s) {
+    return String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  }
+  function run() {
+    const allLines = document.getElementById('gtinInput').value.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+    const truncated = allLines.length > 5000;
+    const lines = allLines.slice(0, 5000);
+    lastRows = lines.map(inspectCode).filter(Boolean);
+    const valid = lastRows.filter((r) => r.ok).length;
+    const bad = lastRows.length - valid;
+    const truncNote = truncated ? ` &nbsp;<span class="badge badge-fail">Truncated to first 5,000 of ${allLines.length}</span>` : '';
+    document.getElementById('gtinSummary').innerHTML =
+      `<strong>${lastRows.length}</strong> barcodes checked &nbsp;|&nbsp; <span class="badge badge-pass">${valid} VALID</span> &nbsp; <span class="badge badge-fail">${bad} INVALID</span>${truncNote}`;
+    document.getElementById('gtinBody').innerHTML = lastRows.map((r) =>
+      `<tr><td><code>${escapeHtml(r.raw)}</code></td><td><code>${escapeHtml(r.cleaned)}</code></td><td>${escapeHtml(r.fmt)}</td>` +
+      `<td><span class="badge ${r.ok ? 'badge-pass' : 'badge-fail'}">${r.ok ? 'VALID' : 'INVALID'}</span></td><td>${escapeHtml(r.note)}</td></tr>`
+    ).join('');
+  }
+  document.getElementById('btnRunGtin').addEventListener('click', run);
+  document.getElementById('btnCsvGtin').addEventListener('click', () => {
+    run();
+    const safeCell = (v) => {
+      let s = String(v ?? '');
+      if (/^[\t\r ]*[=+\-@]/.test(s)) s = "'" + s;
+      return '"' + s.replace(/"/g, '""') + '"';
+    };
+    const csv = '\uFEFF' + ['Input,Cleaned,Format,Status,Detail', ...lastRows.map((r) => [r.raw, r.cleaned, r.fmt, r.ok ? 'VALID' : 'INVALID', r.note].map(safeCell).join(','))].join('\n');
+    const blob = new Blob([csv], { type: 'text/csv;charset=utf-8' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = 'gs1_gtin_audit_report.csv';
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  });
+  run();
+})();
+  </script>
+</body>
+</html>

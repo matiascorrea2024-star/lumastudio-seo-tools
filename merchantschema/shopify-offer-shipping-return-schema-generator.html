@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Free Shopify OfferShippingDetails &amp; MerchantReturnPolicy JSON-LD Generator | MerchantSchema Guard</title>
+  <meta name="description" content="Generate Google 2026 Merchant Listings compliant OfferShippingDetails and MerchantReturnPolicy JSON-LD for Shopify without monthly SEO apps." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/merchantschema/shopify-offer-shipping-return-schema-generator.html" />
+  <meta property="og:title" content="Free Shopify OfferShippingDetails &amp; MerchantReturnPolicy JSON-LD Generator" />
+  <meta property="og:description" content="Generate Google 2026 Merchant Listings compliant OfferShippingDetails and MerchantReturnPolicy JSON-LD for Shopify without monthly SEO apps." />
+  <meta property="og:url" content="https://merchantschema-guard.surge.sh/shopify-offer-shipping-return-schema-generator.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Free Shopify OfferShippingDetails & MerchantReturnPolicy JSON-LD Generator", "description": "Generate Google 2026 Merchant Listings compliant OfferShippingDetails and MerchantReturnPolicy JSON-LD for Shopify without monthly SEO apps.", "url": "https://merchantschema-guard.surge.sh/shopify-offer-shipping-return-schema-generator.html", "applicationCategory": "DeveloperApplication", "operatingSystem": "Any", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "publisher": {"@type": "Organization", "name": "LumaStudio"}}</script>
+  <style>
+:root {
+  --bg: #081016;
+  --panel: #101c24;
+  --border: #1e3340;
+  --text: #eef4f7;
+  --muted: #9eb4c2;
+  --accent: #34d399;
+  --gold: #dfc184;
+  --crit: #f87171;
+  --warn: #fbbf24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif; line-height: 1.6; overflow-x: clip; max-width: 100%; }
+a { color: var(--accent); }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+header { border-bottom: 1px solid var(--border); padding: 16px 0; background: rgba(8,16,22,.94); position: sticky; top: 0; backdrop-filter: blur(8px); z-index: 20; }
+.nav { display: flex; justify-content: space-between; align-items: center; gap: 14px; flex-wrap: wrap; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font-weight: 800; font-size: 16px; color: var(--text); text-decoration: none; }
+.pill { font-size: 11px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; padding: 4px 10px; border-radius: 99px; border: 1px solid rgba(52,211,153,.4); color: var(--accent); background: rgba(52,211,153,.09); display: inline-block; }
+.btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 8px; font-weight: 700; font-size: 14px; text-decoration: none; cursor: pointer; border: 1px solid transparent; }
+.btn-primary { background: var(--accent); color: #052019; }
+.btn-gold { background: rgba(223,193,132,.14); color: var(--gold); border-color: rgba(223,193,132,.5); }
+.btn-ghost { background: transparent; color: var(--text); border-color: var(--border); }
+main { padding: 42px 0 56px; }
+.crumb { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+.crumb a { color: var(--muted); text-decoration: none; }
+.crumb a:hover { color: var(--accent); }
+h1 { font-size: clamp(28px, 4.2vw, 42px); line-height: 1.14; margin: 12px 0 14px; letter-spacing: -0.02em; }
+h2 { font-size: clamp(20px, 2.8vw, 26px); margin: 34px 0 12px; color: #ffffff; }
+h3 { font-size: 17px; margin: 20px 0 8px; color: var(--gold); }
+p.lead { font-size: 17px; color: #c9dae4; max-width: 68ch; margin: 0 0 24px; }
+.panel { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 22px; margin: 20px 0; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 780px) { .grid2 { grid-template-columns: 1fr; } }
+label { display: block; font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: .04em; }
+input[type="text"], input[type="number"], select, textarea { width: 100%; background: var(--bg); color: var(--text); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; font-size: 14px; font-family: inherit; }
+textarea.mono, pre { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; line-height: 1.5; }
+pre { background: #060c11; border: 1px solid var(--border); border-left: 3px solid var(--accent); border-radius: 8px; padding: 16px; overflow-x: auto; color: #dbeafe; margin: 14px 0; }
+code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.92em; background: rgba(255,255,255,.06); padding: 2px 5px; border-radius: 4px; }
+pre code { background: transparent; padding: 0; }
+table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 13.5px; }
+th, td { border: 1px solid var(--border); padding: 9px 10px; text-align: left; vertical-align: top; }
+th { background: #13232e; color: #ffffff; }
+.badge { display: inline-block; font-size: 11px; font-weight: 800; padding: 2px 7px; border-radius: 5px; text-transform: uppercase; }
+.badge-pass { background: rgba(52,211,153,.18); color: var(--accent); }
+.badge-fail { background: rgba(248,113,113,.2); color: var(--crit); }
+.cta-band { background: linear-gradient(155deg, #132632, #0c171e); border: 1px solid rgba(223,193,132,.48); border-radius: 14px; padding: 26px; margin-top: 38px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+.cta-band h2 { margin: 0 0 6px; font-size: 22px; }
+.cta-band p { margin: 0; color: #c9dae4; max-width: 58ch; font-size: 14.5px; }
+.cta-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.tool-links { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.tool-links a { font-size: 13px; padding: 6px 11px; border-radius: 7px; border: 1px solid var(--border); background: var(--panel); color: #dbeafe; text-decoration: none; }
+.tool-links a:hover { border-color: var(--accent); color: var(--accent); }
+.chk-item { display: flex; gap: 12px; align-items: flex-start; padding: 13px 15px; border: 1px solid var(--border); border-radius: 9px; background: #0c161d; margin-bottom: 10px; cursor: pointer; text-transform: none; font-weight: 400; letter-spacing: 0; font-size: 14.5px; color: var(--text); line-height: 1.5; }
+.chk-item input[type="checkbox"] { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--accent); flex-shrink: 0; }
+.meter-bar { height: 12px; border-radius: 99px; background: #0d1a22; border: 1px solid var(--border); overflow: hidden; margin: 10px 0 6px; }
+.meter-fill { height: 100%; background: var(--accent); width: 0%; transition: width .2s ease; }
+footer { border-top: 1px solid var(--border); padding: 28px 0; font-size: 13px; color: var(--muted); }
+.foot-row { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+</style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="logo" href="/">MerchantSchema Guard <span class="pill">100% Local · Zero Tracking</span></a>
+      <div class="cta-actions">
+        <a class="btn btn-ghost" href="/">All Checks</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Shopify Liquid Kit ($19)</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="crumb"><a href="/">MerchantSchema Guard</a> / Shopify Shipping &amp; Return Policy JSON-LD Generator</div>
+    <span class="pill">FREE JSON-LD GENERATOR</span>
+    <h1>Shopify Shipping &amp; Return Policy JSON-LD Generator</h1>
+    <p class="lead">Eliminate Google Search Console &#x27;Missing field shippingDetails&#x27; and &#x27;Missing field hasMerchantReturnPolicy&#x27; warnings with validated, copy-ready 2026 Schema.org JSON-LD.</p>
+
+    
+    <section class="panel">
+      <div class="grid2">
+        <div>
+          <label for="sCountry">Destination &amp; Return Country (ISO Alpha-2)</label>
+          <select id="sCountry">
+            <option value="US">US — United States</option>
+            <option value="GB">GB — United Kingdom</option>
+            <option value="CA">CA — Canada</option>
+            <option value="DE">DE — Germany</option>
+            <option value="AU">AU — Australia</option>
+            <option value="FR">FR — France</option>
+          </select>
+        </div>
+        <div>
+          <label for="sCurr">Currency (ISO 4217)</label>
+          <select id="sCurr">
+            <option value="USD">USD</option>
+            <option value="GBP">GBP</option>
+            <option value="CAD">CAD</option>
+            <option value="EUR">EUR</option>
+            <option value="AUD">AUD</option>
+          </select>
+        </div>
+        <div>
+          <label for="sRate">Shipping Rate (0.00 for Free Shipping)</label>
+          <input id="sRate" type="number" step="0.01" min="0" value="0.00" />
+        </div>
+        <div>
+          <label for="sRetDays">Return Window (Days)</label>
+          <input id="sRetDays" type="number" min="1" max="365" value="30" />
+        </div>
+        <div>
+          <label for="sHMin">Handling Days (Min / Max)</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="sHMin" type="number" min="0" max="30" value="0" aria-label="Handling min days" />
+            <input id="sHMax" type="number" min="0" max="30" value="1" aria-label="Handling max days" />
+          </div>
+        </div>
+        <div>
+          <label for="sTMin">Transit Days (Min / Max)</label>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input id="sTMin" type="number" min="1" max="60" value="2" aria-label="Transit min days" />
+            <input id="sTMax" type="number" min="1" max="60" value="5" aria-label="Transit max days" />
+          </div>
+        </div>
+        <div>
+          <label for="sFeeMode">Return Shipping Fees Policy</label>
+          <select id="sFeeMode">
+            <option value="free">FreeReturn (Merchant pays return shipping)</option>
+            <option value="flat">ReturnShippingFees (Flat return fee deducted)</option>
+            <option value="customer">ReturnFeesCustomerResponsibility (Customer pays carrier directly)</option>
+          </select>
+        </div>
+        <div id="retFeeWrap" style="display:none;">
+          <label for="sRetFee">Flat Return Fee Amount</label>
+          <input id="sRetFee" type="number" step="0.01" min="0.01" value="5.95" />
+        </div>
+      </div>
+
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; margin-top:20px; flex-wrap:wrap;">
+        <span id="jsonStatus" class="badge badge-pass" aria-live="polite">VALID JSON-LD</span>
+        <button id="btnCopyJson" class="btn btn-primary" type="button">Copy JSON-LD Properties</button>
+      </div>
+      <p style="font-size:13px; color:var(--muted); margin:10px 0 6px;">Merge the two properties below (without the outer <code>{ }</code> braces) directly inside your existing <code>"offers": { ... }</code> object.</p>
+      <pre><code id="jsonOut"></code></pre>
+    </section>
+
+    <h2>Where to Paste This Inside Shopify</h2>
+    <p>Shopify's default <code>{{ product | structured_data }}</code> filter omits both <code>shippingDetails</code> and <code>hasMerchantReturnPolicy</code>. Never stack a second <code>Product</code> JSON-LD script on top of your theme's built-in block—comment out the default <code>structured_data</code> script in <code>sections/main-product.liquid</code> (Dawn) or <code>sections/product-information.liquid</code> (Horizon) and render one clean unified Liquid snippet instead.</p>
+    <p><em>Spec note:</em> When you choose <code>ReturnFeesCustomerResponsibility</code>, Google's Merchant Listings validator requires omitting <code>returnShippingFeesAmount</code>—this generator handles that rule automatically.</p>
+    
+
+    <section class="cta-band" aria-label="Shopify GMC Native Schema Kit">
+      <div>
+        <h2>Want All 3 Drop-In Shopify Liquid Snippets Ready to Paste?</h2>
+        <p>Get the complete <strong>Shopify GMC Native Schema Kit ($19 one-time)</strong>: verified Dawn &amp; Horizon <code>Product</code> + <code>ProductGroup</code> Liquid templates, multi-market USD/EUR/GBP/JPY shipping &amp; return schemas, Node-tested DevTools auditor, and Excel-safe Python GTIN CSV scanner.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="btn btn-primary" href="https://matiascorrea6.gumroad.com/l/uwpowj" target="_blank" rel="noopener noreferrer">Get Shopify Liquid Kit ($19)</a>
+        <a class="btn btn-gold" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Full 5-Tool Suite ($49)</a>
+        <a class="btn btn-ghost" href="https://addons.mozilla.org/en-US/firefox/user/19885654/" target="_blank" rel="noopener noreferrer">Free Firefox Add-on</a>
+      </div>
+    </section>
+
+    <section style="margin-top:34px;">
+      <h3>More Free Google Merchant Center &amp; Shopify Tools</h3>
+      <div class="tool-links">
+        <a href="/">Interactive Price Parity Simulator</a>
+        <a href="/gs1-gtin-check-digit-validator.html">GS1 GTIN Check-Digit Validator</a>
+        <a href="/fix-shopify-google-merchant-center-price-mismatch.html">Fix Shopify GMC Price Mismatch</a>
+        <a href="/shopify-productgroup-multi-variant-liquid-schema.html">Shopify ProductGroup Liquid Guide</a>
+        <a href="/google-merchant-center-misrepresentation-checklist.html">12-Point Misrepresentation Checklist</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div class="foot-row">
+      <span>Built by LumaStudio · 100% Client-Side Privacy Architecture (Zero Server Uploads)</span>
+      <span>Independent technical resource · Not affiliated with Shopify Inc. or Google LLC · <a href="mailto:support@lumagoods.store">support@lumagoods.store</a></span>
+    </div>
+  </footer>
+  <script>
+(() => {
+  const ids = ['sCountry', 'sCurr', 'sRate', 'sRetDays', 'sHMin', 'sHMax', 'sTMin', 'sTMax', 'sFeeMode', 'sRetFee'];
+  const DEFAULT_CURR = { US: 'USD', GB: 'GBP', CA: 'CAD', DE: 'EUR', AU: 'AUD', FR: 'EUR' };
+  const clampNum = (raw, min, max, fallback) => {
+    const n = Number(raw);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  };
+  const clampInt = (raw, min, max, fallback) => {
+    const n = parseInt(raw, 10);
+    if (!Number.isFinite(n)) return fallback;
+    return Math.min(max, Math.max(min, n));
+  };
+  document.getElementById('sCountry').addEventListener('change', (e) => {
+    const dc = DEFAULT_CURR[e.target.value];
+    if (dc) document.getElementById('sCurr').value = dc;
+    build();
+  });
+  function build() {
+    const country = document.getElementById('sCountry').value;
+    const curr = document.getElementById('sCurr').value;
+    const rate = clampNum(document.getElementById('sRate').value, 0, 99999, 0).toFixed(2);
+    const retDays = clampInt(document.getElementById('sRetDays').value, 1, 365, 30);
+    const hMin = clampInt(document.getElementById('sHMin').value, 0, 30, 0);
+    const hMax = clampInt(document.getElementById('sHMax').value, hMin, 30, Math.max(hMin, 1));
+    const tMin = clampInt(document.getElementById('sTMin').value, 1, 60, 2);
+    const tMax = clampInt(document.getElementById('sTMax').value, tMin, 60, Math.max(tMin, 5));
+    const feeMode = document.getElementById('sFeeMode').value;
+    document.getElementById('retFeeWrap').style.display = feeMode === 'flat' ? 'block' : 'none';
+
+    const retPolicy = {
+      '@type': 'MerchantReturnPolicy',
+      applicableCountry: country,
+      returnPolicyCategory: 'https://schema.org/MerchantReturnFiniteReturnWindow',
+      merchantReturnDays: retDays,
+      returnMethod: 'https://schema.org/ReturnByMail',
+      returnFees: feeMode === 'free'
+        ? 'https://schema.org/FreeReturn'
+        : (feeMode === 'flat' ? 'https://schema.org/ReturnShippingFees' : 'https://schema.org/ReturnFeesCustomerResponsibility')
+    };
+    if (feeMode === 'flat') {
+      const feeAmt = clampNum(document.getElementById('sRetFee').value, 0.01, 9999, 5.95).toFixed(2);
+      retPolicy.returnShippingFeesAmount = { '@type': 'MonetaryAmount', value: feeAmt, currency: curr };
+    }
+    const snippet = {
+      shippingDetails: {
+        '@type': 'OfferShippingDetails',
+        shippingRate: { '@type': 'MonetaryAmount', value: rate, currency: curr },
+        shippingDestination: { '@type': 'DefinedRegion', addressCountry: country },
+        deliveryTime: {
+          '@type': 'ShippingDeliveryTime',
+          handlingTime: { '@type': 'QuantitativeValue', minValue: hMin, maxValue: hMax, unitCode: 'DAY' },
+          transitTime: { '@type': 'QuantitativeValue', minValue: tMin, maxValue: tMax, unitCode: 'DAY' }
+        }
+      },
+      hasMerchantReturnPolicy: retPolicy
+    };
+    const out = JSON.stringify(snippet, null, 2);
+    const badge = document.getElementById('jsonStatus');
+    try {
+      JSON.parse(out);
+      const expectedCurr = DEFAULT_CURR[country];
+      if (expectedCurr && curr !== expectedCurr) {
+        badge.textContent = `VALID JSON-LD (NOTE: ${country} USUALLY USES ${expectedCurr})`;
+        badge.className = 'badge badge-fail';
+      } else {
+        badge.textContent = 'VALID JSON-LD';
+        badge.className = 'badge badge-pass';
+      }
+    } catch (e) {
+      badge.textContent = 'JSON ERROR';
+      badge.className = 'badge badge-fail';
+    }
+    document.getElementById('jsonOut').textContent = out;
+  }
+  ids.forEach((id) => {
+    const el = document.getElementById(id);
+    el.addEventListener('input', build);
+    el.addEventListener('change', build);
+  });
+  function fallbackCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    let ok = false;
+    try { ok = document.execCommand('copy'); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+  document.getElementById('btnCopyJson').addEventListener('click', () => {
+    const txt = document.getElementById('jsonOut').textContent;
+    const btn = document.getElementById('btnCopyJson');
+    const flash = (msg) => {
+      btn.textContent = msg;
+      setTimeout(() => { btn.textContent = 'Copy JSON-LD Properties'; }, 1800);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(() => flash('Copied!')).catch(() => {
+        flash(fallbackCopy(txt) ? 'Copied!' : 'Select & Ctrl+C');
+      });
+    } else {
+      flash(fallbackCopy(txt) ? 'Copied!' : 'Select & Ctrl+C');
+    }
+  });
+  build();
+})();
+  </script>
+</body>
+</html>
