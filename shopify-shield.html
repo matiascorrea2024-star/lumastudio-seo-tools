@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shopify Revenue, GEO &amp; EU EAA Shield — 48h Turnkey Liquid Remediation | LunaStudio</title>
+  <meta name="description" content="Fixed-scope 24-48h technical remediation for Shopify OS 2.0 themes and n8n automation pipelines: Google Merchant Center JSON-LD, AI Search GEO, WCAG 2.2 / EU EAA code fixes, and white-label agency overflow." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/shopify-shield.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4a515b; --border:#dcd8ce; --accent:#0b6e4f; --warn:#b42318; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; line-height:1.6; overflow-x:clip; }
+    .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
+    header { border-bottom:1px solid var(--border); background:rgba(245,244,240,0.94); padding:15px 0; position:sticky; top:0; z-index:10; backdrop-filter:blur(8px); }
+    .nav { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
+    .brand { font-weight:700; font-size:16px; letter-spacing:-0.02em; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:10px; }
+    .pill { font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:999px; background:#e6f4ee; color:var(--accent); border:1px solid rgba(11,110,79,0.22); }
+    .hero { padding:52px 0 32px; max-width:860px; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--warn); font-weight:600; }
+    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px,5vw,60px); line-height:1.04; margin:12px 0 16px; }
+    .sub { font-size:17px; color:var(--muted); margin:0 0 22px; max-width:740px; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:7px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.alt { background:#fff; color:var(--ink); border-color:#bfb9ac; }
+    .btn:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:28px 0 42px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
+    .card.featured { border:2px solid var(--ink); }
+    .tag { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:10px; background:#edf2f7; color:#1e293b; }
+    .price { font-family:'Instrument Serif',Georgia,serif; font-size:44px; line-height:1; margin:4px 0 6px; }
+    .price small { font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--muted); font-weight:500; }
+    .card h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:28px; line-height:1.1; margin:0 0 8px; }
+    .card p { font-size:14px; color:var(--muted); margin:0 0 12px; }
+    .card ul { margin:0; padding-left:18px; font-size:13.5px; display:grid; gap:7px; color:#232931; }
+    .panel { background:#111315; color:#f5f4f0; border-radius:14px; padding:30px; margin:0 0 42px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:24px; align-items:center; }
+    .panel h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:34px; line-height:1.08; margin:6px 0 10px; }
+    .panel p, .panel li { color:#d2d6dc; font-size:14px; }
+    .panel ul { margin:10px 0 0; padding-left:18px; display:grid; gap:6px; }
+    .box-dark { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:20px; }
+    .proof { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:44px; }
+    .proof h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 12px; }
+    .proof-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .proof-item { border:1px solid #eae6dc; border-radius:8px; padding:14px; font-size:13.5px; }
+    .proof-item strong { display:block; margin-bottom:4px; }
+    .proof-item a { color:var(--accent); font-weight:600; text-decoration:none; }
+    footer { border-top:1px solid var(--border); padding:26px 0 44px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
+    @media (max-width:920px) { .grid-3, .panel, .proof-grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="./index.html">LunaStudio Systems <span class="pill">DUPLICATE THEME ONLY · 24-48H SLA</span></a>
+      <div class="cta-row">
+        <a class="btn alt" href="https://www.fiverr.com/matiascorreaxls/fix-shopify-wcag-and-eu-eaa-accessibility-bugs" target="_blank" rel="noopener noreferrer">Fiverr Escrow ($45–$295)</a>
+        <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Priority%20Direct%20Sprint%20Request%20-%20Shopify%20Shield%20(%24350)&body=Store%20URL%3A%20%0ASelected%20Scope%20(Shopify%20Shield%20%24350%20%2F%20Agency%20White-Label%20%24290%20%2F%20n8n%20Sprint%20%24400)%3A%20%0APreferred%20Payment%20(USD%20ACH%20Payoneer%20Invoice%20%2F%20PayPal)%3A%20%0APrimary%20Issue%20or%20Goal%3A%20">Request Direct USD Invoice</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <span class="eyebrow">Turnkey Production Engineering · Zero Overlay Widgets</span>
+      <h1>Fix Shopify Checkout Friction, Google Merchant Center Schema &amp; EU EAA / WCAG 2.2 Bugs in 24–48 Hours.</h1>
+      <p class="sub">Direct code-level remediation inside an unpublished duplicate of your Shopify OS 2.0 Liquid theme so live checkout is never touched. Built by the engineering team behind the LunaStudio Apify Store &amp; RapidAPI audit suite.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Priority%20Direct%20Sprint%20Request%20-%20Shopify%20Shield%20(%24350)&body=Store%20URL%3A%20%0ASelected%20Scope%20(Shopify%20Shield%20%24350%20%2F%20Agency%20White-Label%20%24290%20%2F%20n8n%20Sprint%20%24400)%3A%20%0APreferred%20Payment%20(USD%20ACH%20Payoneer%20Invoice%20%2F%20PayPal)%3A%20%0APrimary%20Issue%20or%20Goal%3A%20">Book 24–48h Priority Sprint ($350)</a>
+        <a class="btn alt" href="https://www.fiverr.com/matiascorreaxls/fix-shopify-wcag-and-eu-eaa-accessibility-bugs" target="_blank" rel="noopener noreferrer">Order via Fiverr Escrow ($45 / $125 / $295)</a>
+      </div>
+    </section>
+
+    <section class="grid-3" aria-label="Service Scopes and Pricing">
+      <article class="card featured">
+        <div>
+          <span class="tag" style="background:#e6f4ee;color:#0b6e4f">DIRECT STORE OWNERS · 24–48H</span>
+          <h2>Shopify Shield Sprint</h2>
+          <div class="price">$350 <small>flat · USD ACH / Payoneer</small></div>
+          <p>Complete 3-in-1 Liquid code remediation delivered on a duplicate preview theme with before/after verification.</p>
+          <ul>
+            <li><strong>EU EAA &amp; WCAG 2.2 AA Code Fixes:</strong> keyboard focus traps, cart drawer ARIA, contrast tokens, skip links, form labels, missing alt attributes (no JS overlay widgets).</li>
+            <li><strong>GMC &amp; AI Search (GEO) Schema:</strong> native server-rendered Product, Offers, MerchantReturnPolicy &amp; OfferShippingDetails JSON-LD plus <code>llms.txt</code> / robots alignment.</li>
+            <li><strong>Mobile Checkout &amp; LCP Speed:</strong> hero preload/fetchpriority fixes and removal of blocking script patterns.</li>
+            <li><strong>Safe Delivery:</strong> collaborator access on duplicate theme; you publish in one click after review.</li>
+          </ul>
+        </div>
+        <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%20Sprint%20(%24350)%20-%20Direct%20Invoice%20Request&body=Store%20URL%3A%20%0APayment%20Preference%20(Payoneer%20USD%20ACH%20%2F%20Card%20%2F%20PayPal)%3A%20%0ANotes%3A%20">Request $350 Invoice (50% Upfront)</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag" style="background:#eaf0ff;color:#1447e6">WHITE-LABEL · SHOPIFY &amp; SEO AGENCIES</span>
+          <h2>Agency Overflow Track</h2>
+          <div class="price">$290 <small>per store · wholesale flat</small></div>
+          <p>Clear stuck client accessibility, Merchant Center, and Consent Mode v2 backlog without pulling core designers off retainers.</p>
+          <ul>
+            <li><strong>White-Label Delivery:</strong> clean Liquid diff + before/after JSON &amp; video verification under NDA.</li>
+            <li><strong>48h Turnaround:</strong> ideal for Q4 code-freeze and compliance backlog tickets.</li>
+            <li><strong>Optional Monthly Watchdog:</strong> automated weekly regression scans across client stores ($499/mo up to 10 stores).</li>
+            <li><strong>n8n Production Hardening Sprint:</strong> $400 flat for broken client workflows (retry queues, error triggers, dead-letter logging).</li>
+          </ul>
+        </div>
+        <a class="btn" href="mailto:matiascorrea2024@gmail.com?subject=Agency%20White-Label%20Overflow%20(%24290%2Fstore%20or%20%24400%20n8n%20Sprint)&body=Agency%20Name%20%26%20URL%3A%20%0ATicket%20Type%20(Shopify%20Shield%20%24290%20%2F%20n8n%20Hardening%20%24400)%3A%20%0ANumber%20of%20Stores%20%2F%20Workflows%3A%20">Book Agency Overflow Slot</a>
+      </article>
+
+      <article class="card">
+        <div>
+          <span class="tag">VERIFIED MARKETPLACE ESCROW</span>
+          <h2>Fiverr Scoped Tiers</h2>
+          <div class="price">$45–$295 <small>via Fiverr Escrow</small></div>
+          <p>Prefer testing our code quality on a single ticket through marketplace buyer protection before direct invoicing?</p>
+          <ul>
+            <li><strong>Basic ($45 · 2 days):</strong> full WCAG 2.2 AA &amp; EU EAA audit report plus 5 priority Liquid &amp; CSS fixes.</li>
+            <li><strong>Standard ($125 · 4 days):</strong> complete Shopify OS 2.0 theme fix across up to 10 templates.</li>
+            <li><strong>Premium ($295 · 7 days):</strong> end-to-end EU EAA + GMC product schema + mobile LCP speed cleanup &amp; QA report.</li>
+          </ul>
+        </div>
+        <a class="btn alt" href="https://www.fiverr.com/matiascorreaxls/fix-shopify-wcag-and-eu-eaa-accessibility-bugs" target="_blank" rel="noopener noreferrer">Open Fiverr Gig &rarr;</a>
+      </article>
+    </section>
+
+    <section class="panel">
+      <div>
+        <span class="eyebrow" style="color:#6ee7b7">Billing, Security &amp; Delivery Protocol</span>
+        <h2>Zero guesswork. Zero live-theme risk.</h2>
+        <p>Every engagement follows a strict engineering SOP so your store checkout and ad campaigns remain untouched until you verify our preview link.</p>
+        <ul>
+          <li><strong>Duplicate Theme Workflow:</strong> we request scoped Shopify Collaborator access for Themes only and patch an unpublished copy first.</li>
+          <li><strong>Direct Corporate Billing:</strong> Payoneer USD ACH / corporate card invoice (50% to begin, 50% upon verified preview delivery). PayPal supported as backup.</li>
+          <li><strong>No Unsubstantiated Legal Promises:</strong> we deliver verifiable technical WCAG 2.2 AA, schema, and DOM remediation; platform review timelines (such as Google Merchant Center re-crawls) remain governed by Google.</li>
+        </ul>
+      </div>
+      <div class="box-dark">
+        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ee7b7;margin-bottom:8px;">DIRECT ENGINEERING CONTACT</div>
+        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Matias Correa — LunaStudio Systems</div>
+        <div style="font-size:13.5px;color:#d2d6dc;margin-bottom:14px;">matiascorrea2024@gmail.com<br/>GMT-3 (US East business hours overlap)<br/>San Lorenzo, Santa Fe 2200, Argentina</div>
+        <a class="btn primary" style="width:100%" href="mailto:matiascorrea2024@gmail.com?subject=Request%20Free%20Raw%20JSON%20Audit%20%2F%20Sprint%20Quote&body=Store%20URL%3A%20%0AGoal%3A%20">Send Store URL for Free JSON Check</a>
+      </div>
+    </section>
+
+    <section class="proof">
+      <h2>Verify Our Public Production Infrastructure</h2>
+      <div class="proof-grid">
+        <div class="proof-item">
+          <strong>Apify Store &amp; MCP Server</strong>
+          Live indexed production Actors (`shopify-gmc-eaa-auditor`, `gdpr-cookie-tracker-auditor`, `og-robots-seo-bulk-auditor`, `sitemap-broken-links-auditor`).
+          <br/><a href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer">apify.com/lunastudio &rarr;</a>
+        </div>
+        <div class="proof-item">
+          <strong>RapidAPI Web Audit Hub</strong>
+          12-endpoint OpenAPI 3.0.3 REST API covering Shopify GMC schema, WCAG/EAA, AI Search GEO, DNS/DMARC &amp; tech stack detection.
+          <br/><a href="https://rapidapi.com/MatiasCorrea-QgkuqNijU/api/lumastudio-web-audit-seo-geo-api" target="_blank" rel="noopener noreferrer">RapidAPI Marketplace &rarr;</a>
+        </div>
+        <div class="proof-item">
+          <strong>Open-Source n8n &amp; GitHub</strong>
+          Public production n8n agency audit workflows and SSRF-safe Express/Playwright tooling audited in the open.
+          <br/><a href="https://github.com/matiascorrea2024-star" target="_blank" rel="noopener noreferrer">github.com/matiascorrea2024-star &rarr;</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <div>&copy; 2026 LunaStudio Systems · Matias Correa · San Lorenzo, Santa Fe 2200, Argentina</div>
+    <div><a href="./index.html" style="color:var(--ink)">Back to Browser Tools Hub</a></div>
+  </footer>
+</body>
+</html>
