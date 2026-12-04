@@ -1,0 +1,156 @@
+{
+  "name": "Gumroad to Airtable Sales Sync (Real-Time Ping + Hourly Reconciliation + Idempotent Upsert)",
+  "nodes": [
+    {
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "gumroad-sale-ping",
+        "responseMode": "onReceived",
+        "options": {}
+      },
+      "id": "node-webhook-ping",
+      "name": "Gumroad Instant Ping Webhook",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [240, 220],
+      "webhookId": "gumroad-sale-ping"
+    },
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "hours",
+              "hoursInterval": 1
+            }
+          ]
+        }
+      },
+      "id": "node-hourly-reconcile",
+      "name": "Hourly Backfill & Reconciliation",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [240, 460]
+    },
+    {
+      "parameters": {
+        "url": "https://api.gumroad.com/v2/sales",
+        "sendQuery": true,
+        "queryParameters": {
+          "parameters": [
+            {
+              "name": "access_token",
+              "value": "={{ $env.GUMROAD_ACCESS_TOKEN }}"
+            },
+            {
+              "name": "after",
+              "value": "={{ $now.minus({ days: 2 }).toFormat('yyyy-MM-dd') }}"
+            }
+          ]
+        },
+        "options": {
+          "timeout": 20000
+        }
+      },
+      "id": "node-gumroad-api",
+      "name": "Fetch Recent Gumroad Sales API",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [480, 460]
+    },
+    {
+      "parameters": {
+        "jsCode": "// Normalizes BOTH Gumroad Instant Ping webhooks (form-encoded body) AND GET /v2/sales API arrays\nconst out = [];\n\nfor (const item of $input.all()) {\n  const raw = item.json || {};\n  const salesList = Array.isArray(raw.sales)\n    ? raw.sales\n    : [raw.body && typeof raw.body === 'object' ? raw.body : raw];\n\n  for (const s of salesList) {\n    const saleId = String(s.sale_id || s.id || '').trim();\n    const email = String(s.email || s.purchaser_email || '').trim().toLowerCase();\n    if (!saleId || !email) continue;\n\n    const rawPriceCents = Number(s.price ?? s.formatted_total_price ?? 0);\n    const amountUsd = Number.isFinite(rawPriceCents)\n      ? Number((rawPriceCents / 100).toFixed(2))\n      : 0;\n\n    out.push({\n      json: {\n        sale_id: saleId,\n        email,\n        transaction_date: s.sale_timestamp || s.created_at || new Date().toISOString(),\n        amount_usd: amountUsd,\n        currency: String(s.currency || s.currency_symbol || 'USD').toUpperCase(),\n        product_id: String(s.product_id || ''),\n        product_name: String(s.product_name || ''),\n        purchaser_name: String(s.full_name || s.purchaser_name || ''),\n        order_number: String(s.order_number || ''),\n        refunded: Boolean(s.refunded === true || s.refunded === 'true'),\n        disputed: Boolean(s.disputed === true || s.disputed === 'true'),\n        is_test: Boolean(s.test === true || s.test === 'true'),\n        synced_at: new Date().toISOString()\n      }\n    });\n  }\n}\n\nreturn out;"
+      },
+      "id": "node-normalize",
+      "name": "Normalize & Validate Sale Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [740, 340]
+    },
+    {
+      "parameters": {
+        "operation": "upsert",
+        "base": {
+          "__rl": true,
+          "value": "={{ $env.AIRTABLE_BASE_ID }}",
+          "mode": "id"
+        },
+        "table": {
+          "__rl": true,
+          "value": "={{ $env.AIRTABLE_SALES_TABLE || 'Gumroad Sales' }}",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "autoMapInputData",
+          "matchingColumns": [
+            "sale_id"
+          ]
+        },
+        "options": {
+          "typecast": true
+        }
+      },
+      "id": "node-airtable-upsert",
+      "name": "Airtable Idempotent Upsert (by sale_id)",
+      "type": "n8n-nodes-base.airtable",
+      "typeVersion": 2.1,
+      "position": [1000, 340]
+    }
+  ],
+  "connections": {
+    "Gumroad Instant Ping Webhook": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate Sale Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Hourly Backfill & Reconciliation": {
+      "main": [
+        [
+          {
+            "node": "Fetch Recent Gumroad Sales API",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Fetch Recent Gumroad Sales API": {
+      "main": [
+        [
+          {
+            "node": "Normalize & Validate Sale Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalize & Validate Sale Fields": {
+      "main": [
+        [
+          {
+            "node": "Airtable Idempotent Upsert (by sale_id)",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveManualExecutions": true
+  },
+  "meta": {
+    "author": "Matias Correa (LumaStudio)",
+    "notes": "Zero-duplicate Gumroad -> Airtable sync: real-time Ping webhook + hourly /v2/sales reconciliation + Airtable Upsert matching on sale_id."
+  }
+}
