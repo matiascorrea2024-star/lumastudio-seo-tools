@@ -3,72 +3,88 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StoreDoctor AI — Instant ChatGPT Shopping (GEO), GMC Schema &amp; EU EAA Compiler</title>
-  <meta name="description" content="Instant zero-signup store audit & custom Shopify Liquid + llms.txt compiler. Compare competitors head-to-head on ChatGPT Shopping & EU EAA readiness, preview 16 lines of your own compiled code, and unlock for $29." />
-  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/storedoctor.html" />
+  <title>StoreDoctor AI by LunaStudio — Live ChatGPT Shopping, GMC Schema &amp; EU EAA Compiler</title>
+  <meta name="description" content="Zero-signup Shopify audit &amp; custom Liquid + llms.txt compiler on Cloudflare Edge. Compare competitors head-to-head, preview 16 lines of custom code, and unlock for $29 or book a $250 48h turnkey sprint." />
+  <link rel="canonical" href="https://storedoctor.storedoctor-ai.workers.dev/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4a515b; --border:#dcd8ce; --accent:#0b6e4f; --warn:#b42318; }
+    :root { --bg:#f6f5f1; --surface:#ffffff; --surface-subtle:#efece4; --ink:#0e1116; --muted:#4b5563; --border:#e2dfd7; --accent:#0a6847; --accent-hover:#085439; --accent-soft:#e7f5ef; --warn:#b42318; --shadow-sm:0 1px 2px rgba(14,17,22,0.04); }
     * { box-sizing:border-box; }
-    html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; line-height:1.58; overflow-x:clip; max-width:100%; }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 20px; }
-    header { border-bottom:1px solid var(--border); background:rgba(245,244,240,0.95); padding:14px 0; position:sticky; top:0; z-index:20; backdrop-filter:blur(8px); }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:12px; flex-wrap:wrap; }
-    .brand { font-weight:700; font-size:16px; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:9px; }
-    .pill { font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:999px; background:#e6f4ee; color:var(--accent); border:1px solid rgba(11,110,79,0.22); }
-    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.06em; text-transform:uppercase; color:var(--warn); font-weight:600; }
-    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(36px,5vw,58px); line-height:1.04; margin:10px 0 14px; }
-    h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 10px; }
-    .sub { color:var(--muted); font-size:16px; margin:0 0 20px; max-width:760px; }
-    .box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:22px; margin-bottom:20px; }
-    .bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
-    input { flex:1; min-width:210px; padding:12px 14px; border-radius:8px; border:1px solid var(--border); font-size:15px; background:#faf9f6; color:var(--ink); }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; }
+    html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; font-size:15.5px; line-height:1.6; overflow-x:clip; max-width:100%; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+    header.site-header { border-bottom:1px solid var(--border); background:rgba(246,245,241,0.92); backdrop-filter:blur(10px); position:sticky; top:0; z-index:30; }
+    .nav { min-height:64px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 0; }
+    .brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); font-weight:700; font-size:15.5px; letter-spacing:-0.02em; }
+    .brand-mark { width:10px; height:10px; border-radius:2px; background:var(--accent); display:inline-block; }
+    .brand-sep { color:#b8b3a6; font-weight:400; }
+    .brand-sub { color:var(--muted); font-weight:500; font-size:14px; }
+    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; transition:transform 0.16s ease, background 0.16s ease; }
+    .btn:hover { transform:translateY(-1px); }
     .btn.primary { background:var(--accent); border-color:var(--accent); }
-    .btn.alt { background:#fff; color:var(--ink); border-color:#bfb9ac; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; margin:20px 0 32px; }
-    .code-wrap { background:#0d1117; color:#e6edf3; border-radius:10px; padding:16px; font-family:'JetBrains Mono',monospace; font-size:12px; overflow:auto; margin-top:10px; }
+    .btn.primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+    .btn.alt { background:var(--surface); color:var(--ink); border-color:#cbc6b8; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600; }
+    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px,5vw,58px); line-height:1.04; letter-spacing:-0.02em; margin:12px 0 14px; }
+    h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 10px; }
+    .sub { color:var(--muted); font-size:16px; margin:0 0 22px; max-width:740px; }
+    .box { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; margin-bottom:22px; box-shadow:var(--shadow-sm); }
+    .bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:12px; }
+    input { flex:1; min-width:210px; min-height:44px; padding:11px 14px; border-radius:8px; border:1px solid var(--border); font-size:15px; background:#faf9f6; color:var(--ink); }
+    .code-wrap { background:#0c1017; color:#e6edf3; border-radius:10px; padding:18px; font-family:'JetBrains Mono',monospace; font-size:12px; overflow:auto; margin-top:12px; }
     .code-wrap pre { margin:0; white-space:pre-wrap; word-break:break-word; }
     .hidden { display:none; }
-    .samples { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; font-size:13px; }
-    .samples a, .samples button { color:var(--accent); text-decoration:none; font-weight:600; padding:4px 10px; border-radius:999px; background:#e6f4ee; border:0; cursor:pointer; font-size:13px; }
-    footer { border-top:1px solid var(--border); padding:24px 0 44px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:860px) { .grid-3 { grid-template-columns:1fr; } }
+    .samples { display:flex; gap:8px; flex-wrap:wrap; margin-top:14px; font-size:13px; }
+    .samples a, .samples button { color:var(--accent); text-decoration:none; font-weight:600; padding:5px 11px; border-radius:999px; background:var(--accent-soft); border:0; cursor:pointer; font-size:12.5px; }
+    footer.site-footer { border-top:1px solid var(--border); padding:28px 0 48px; margin-top:36px; font-size:13px; color:var(--muted); }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a { color:var(--ink); text-decoration:none; font-weight:500; }
   </style>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="./index.html">StoreDoctor AI <span class="pill">EDGE CDN · INSTANT LOAD</span></a>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn alt" href="https://storedoctor.storedoctor-ai.workers.dev/directory" target="_blank" rel="noopener">75+ Audited Brands</a>
-        <a class="btn primary" href="./shopify-shield.html">Turnkey Sprint ($290–$350)</a>
-      </div>
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>LunaStudio</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">StoreDoctor AI</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="./storedoctor.html" class="active">Live Scanner</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/directory" target="_blank" rel="noopener">86+ Audited Brands</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">48h Turnkey ($250)</a>
+        <a href="./index.html">Tools &amp; APIs</a>
+      </nav>
+      <a class="btn primary" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">Book $250 Sprint</a>
     </div>
   </header>
 
   <main class="wrap">
-    <section style="padding:42px 0 20px;">
-      <span class="eyebrow">ChatGPT Shopping (GEO) · Google Merchant Center · EU EAA / WCAG 2.2</span>
-      <h1>Compile Custom Shopify &amp; AI-Search Fix Files for Any Store in 5 Seconds.</h1>
-      <p class="sub">No logins, no generic PDFs, no FTC-fined overlay widgets. Enter a store domain below to inspect real live issues, preview the first 16 lines of custom-compiled <code>llms.txt</code> + GMC JSON-LD + WCAG 2.2 Liquid code, or battle a competitor head-to-head.</p>
+    <section style="padding:46px 0 22px;">
+      <span class="eyebrow">CHATGPT SHOPPING (GEO) &middot; GMC SCHEMA &middot; EU EAA / WCAG 2.2</span>
+      <h1>Compile Custom Shopify &amp; AI-Search Fix Files in 5 Seconds.</h1>
+      <p class="sub">Zero logins and zero overlay widgets. Inspect real blockers on any domain, preview 16 lines of custom-compiled <code>/llms.txt</code> + GMC JSON-LD + WCAG 2.2 Liquid, unlock instantly for $29, or book a $250 48h duplicate-theme install.</p>
     </section>
 
     <section class="box">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:600;">1. LIVE AUTO-COMPILER (FREE PREVIEW -> $29 INSTANT PAYPAL UNLOCK)</div>
+      <div class="eyebrow">1. LIVE AUTO-COMPILER (FREE PREVIEW &rarr; $29 INSTANT UNLOCK)</div>
       <form id="scanForm" class="bar">
         <input id="domainInput" type="text" placeholder="yourstore.com (e.g. orbitkey.com)" required />
         <button id="scanBtn" class="btn primary" type="submit">Scan &amp; Compile Live &rarr;</button>
       </form>
       <div class="samples">
         <span style="color:var(--muted);padding:4px 0;">Test live now:</span>
-        <button type="button" onclick="runScan('ridge.com')">ridge.com (51)</button>
-        <button type="button" onclick="runScan('bombas.com')">bombas.com (51)</button>
-        <button type="button" onclick="runScan('hexclad.com')">hexclad.com (62)</button>
-        <button type="button" onclick="runScan('peakdesign.com')">peakdesign.com (65)</button>
-        <button type="button" onclick="runScan('gymshark.com')">gymshark.com (68)</button>
+        <button type="button" onclick="runScan('ridge.com')">ridge.com</button>
+        <button type="button" onclick="runScan('bombas.com')">bombas.com</button>
+        <button type="button" onclick="runScan('hexclad.com')">hexclad.com</button>
+        <button type="button" onclick="runScan('peakdesign.com')">peakdesign.com</button>
+        <button type="button" onclick="runScan('gymshark.com')">gymshark.com</button>
         <button type="button" onclick="runScan('orbitkey.com')">orbitkey.com</button>
       </div>
       <div id="statusMsg" style="margin-top:12px;font-size:14px;color:var(--muted);"></div>
@@ -78,25 +94,25 @@
       <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
         <div>
           <div class="eyebrow" id="resDomainLabel">LIVE REPORT</div>
-          <h2 id="resHeadline" style="margin-top:4px;"></h2>
+          <h2 id="resHeadline" style="margin-top:6px;"></h2>
         </div>
         <div style="display:flex;gap:10px;flex-wrap:wrap;">
-          <a id="btnUnlock29" class="btn primary" href="#" target="_blank" rel="noopener">Unlock 4 Custom Files ($29 PayPal / Card)</a>
-          <a id="btnFullReport" class="btn alt" href="#" target="_blank" rel="noopener">Open Full Report &amp; Badge &rarr;</a>
+          <a id="btnUnlock29" class="btn primary" href="#" target="_blank" rel="noopener">Unlock 4 Custom Files ($29 Card / PayPal)</a>
+          <a id="btnFullReport" class="btn alt" href="#" target="_blank" rel="noopener">Open Full Edge Report &rarr;</a>
         </div>
       </div>
-      <ul id="resIssues" style="margin:12px 0;padding-left:18px;font-size:14px;"></ul>
+      <ul id="resIssues" style="margin:14px 0;padding-left:18px;font-size:14px;"></ul>
       <div class="code-wrap"><pre id="resPreviewCode"></pre></div>
-      <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap;">
-        <a id="btnSub39" class="btn" href="#" target="_blank" rel="noopener">Weekly Watchdog ($39/mo PayPal)</a>
+      <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap;">
+        <a id="btnSub39" class="btn alt" href="#" target="_blank" rel="noopener">Weekly Watchdog ($39/mo)</a>
         <a id="btnSub199" class="btn alt" href="#" target="_blank" rel="noopener">Agency Unlimited 25 Stores ($199/mo)</a>
-        <a id="btnPayoneer" class="btn alt" href="./shopify-shield.html">Done-For-You Install ($290–$350 Payoneer ACH)</a>
+        <a class="btn" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">Done-For-You 48h Install ($250 Payoneer ACH)</a>
       </div>
-      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">No PayPal account required &mdash; pay directly by Visa, Mastercard, Amex, or PayPal. Verified IPN unlocks instant download automatically. Duplicate-theme safe.</p>
+      <p style="margin:12px 0 0;font-size:12.5px;color:var(--muted);">No PayPal account required &mdash; pay by Visa, Mastercard, Amex, or PayPal. Verified Edge KV IPN unlocks download automatically.</p>
     </section>
 
     <section class="box">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--warn);font-weight:600;">2. HEAD-TO-HEAD COMPETITOR BATTLE (SHARE ON X / LINKEDIN)</div>
+      <div class="eyebrow" style="color:var(--warn);">2. HEAD-TO-HEAD COMPETITOR BATTLE</div>
       <form class="bar" onsubmit="event.preventDefault(); const a=this.a.value.trim().replace(/^https?:\/\//i,'').split('/')[0]; const b=this.b.value.trim().replace(/^https?:\/\//i,'').split('/')[0]; if(a&&b) window.open('https://storedoctor.storedoctor-ai.workers.dev/vs/'+encodeURIComponent(a)+'/'+encodeURIComponent(b),'_blank');">
         <input name="a" type="text" placeholder="Store A (e.g. orbitkey.com)" required />
         <input name="b" type="text" placeholder="Competitor B (e.g. bellroy.com)" required />
@@ -107,11 +123,10 @@
         <a href="https://storedoctor.storedoctor-ai.workers.dev/vs/peakdesign.com/nomadgoods.com" target="_blank" rel="noopener">Peak Design vs Nomad</a>
         <a href="https://storedoctor.storedoctor-ai.workers.dev/vs/carawayhome.com/hexclad.com" target="_blank" rel="noopener">Caraway vs HexClad</a>
         <a href="https://storedoctor.storedoctor-ai.workers.dev/vs/vuoriclothing.com/gymshark.com" target="_blank" rel="noopener">Vuori vs Gymshark</a>
-        <a href="https://storedoctor.storedoctor-ai.workers.dev/vs/keychron.com/nuphy.com" target="_blank" rel="noopener">Keychron vs NuPhy</a>
         <a href="https://storedoctor.storedoctor-ai.workers.dev/vs/orbitkey.com/bellroy.com" target="_blank" rel="noopener">Orbitkey vs Bellroy</a>
       </div>
-      <div style="margin-top:18px;background:#111315;border-radius:10px;padding:14px;">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6ee7b7;margin-bottom:8px;">LIVE DEMO — CHATGPT SHOPPING &amp; EU EAA BRAND BATTLE (REAL RENDERED FOOTAGE)</div>
+      <div style="margin-top:18px;background:#0c1017;border-radius:10px;padding:14px;">
+        <div class="eyebrow" style="color:#6ee7b7;margin-bottom:8px;display:block;">LIVE DEMO &mdash; CHATGPT SHOPPING &amp; EU EAA BRAND BATTLE</div>
         <video controls preload="metadata" playsinline muted style="width:100%;max-height:420px;border-radius:8px;background:#000;display:block;">
           <source src="./storedoctor_battle_demo.mp4" type="video/mp4" />
         </video>
@@ -119,15 +134,21 @@
     </section>
 
     <section class="box">
-      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:600;">3. INSTALL AS AN OPEN AI AGENT SKILL (CLAUDE CODE · CURSOR · ANTIGRAVITY · CLINE)</div>
-      <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">Run StoreDoctor audits directly inside your coding or ops agent with 4 open skills (<code>shopify-gmc-eu-eaa-auditor</code>, <code>llms-txt-chatgpt-shopping-compiler</code>, <code>b2b-lead-dns-contact-auditor</code>, <code>gdpr-cookie-broken-link-shield</code>):</p>
+      <div class="eyebrow">3. OPEN AI AGENT SKILLS (CLAUDE CODE &middot; CURSOR &middot; ANTIGRAVITY)</div>
+      <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">Install all 4 StoreDoctor open skills directly in your terminal:</p>
       <div class="code-wrap"><pre>npx skills add matiascorrea2024-star/lumastudio-api-hub</pre></div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <div>&copy; 2026 StoreDoctor AI · LunaStudio Systems · Matias Correa · San Lorenzo, Santa Fe 2200, Argentina</div>
-    <div><a href="./index.html" style="color:var(--ink)">Tools Hub</a> &middot; <a href="./shopify-shield.html" style="color:var(--ink)">Turnkey Sprints</a></div>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><strong>LunaStudio</strong> &middot; StoreDoctor AI &middot; Matias Correa &middot; San Lorenzo, Santa Fe 2200, Argentina</div>
+      <div class="footer-links">
+        <a href="./index.html">Product Hub</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">48h Sprint ($250)</a>
+        <a href="mailto:matiascorrea2024@gmail.com">matiascorrea2024@gmail.com</a>
+      </div>
+    </div>
   </footer>
 
   <script>

@@ -3,192 +3,244 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Shopify Revenue, GEO &amp; EU EAA Shield — 48h Turnkey Liquid Remediation | LunaStudio</title>
-  <meta name="description" content="Fixed-scope 24-48h technical remediation for Shopify OS 2.0 themes and n8n automation pipelines: Google Merchant Center JSON-LD, AI Search GEO, WCAG 2.2 / EU EAA code fixes, and white-label agency overflow." />
-  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/shopify-shield.html" />
+  <title>LunaStudio — 48h Turnkey Shopify GMC, GEO &amp; EU EAA Sprint ($250 Flat)</title>
+  <meta name="description" content="Fixed-scope $250 48-hour Shopify OS 2.0 Liquid remediation on an unpublished duplicate theme: GMC Shipping/Return JSON-LD, ChatGPT Shopping /llms.txt, and WCAG 2.2 AA." />
+  <link rel="canonical" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4a515b; --border:#dcd8ce; --accent:#0b6e4f; --warn:#b42318; }
+    :root { --bg:#f6f5f1; --surface:#ffffff; --surface-subtle:#efece4; --ink:#0e1116; --muted:#4b5563; --border:#e2dfd7; --accent:#0a6847; --accent-hover:#085439; --accent-soft:#e7f5ef; --warn:#b42318; --shadow-sm:0 1px 2px rgba(14,17,22,0.04); --shadow-md:0 14px 36px rgba(14,17,22,0.08); }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; line-height:1.6; overflow-x:clip; }
-    .wrap { max-width:1100px; margin:0 auto; padding:0 24px; }
-    header { border-bottom:1px solid var(--border); background:rgba(245,244,240,0.94); padding:15px 0; position:sticky; top:0; z-index:10; backdrop-filter:blur(8px); }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap; }
-    .brand { font-weight:700; font-size:16px; letter-spacing:-0.02em; text-decoration:none; color:var(--ink); display:flex; align-items:center; gap:10px; }
-    .pill { font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:999px; background:#e6f4ee; color:var(--accent); border:1px solid rgba(11,110,79,0.22); }
-    .hero { padding:52px 0 32px; max-width:860px; }
-    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.07em; text-transform:uppercase; color:var(--warn); font-weight:600; }
-    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(38px,5vw,60px); line-height:1.04; margin:12px 0 16px; }
-    .sub { font-size:17px; color:var(--muted); margin:0 0 22px; max-width:740px; }
-    .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:7px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; }
+    html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; font-size:15.5px; line-height:1.6; overflow-x:clip; max-width:100%; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+    header.site-header { border-bottom:1px solid var(--border); background:rgba(246,245,241,0.92); backdrop-filter:blur(10px); position:sticky; top:0; z-index:30; }
+    .nav { min-height:64px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 0; }
+    .brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); font-weight:700; font-size:15.5px; letter-spacing:-0.02em; }
+    .brand-mark { width:10px; height:10px; border-radius:2px; background:var(--accent); display:inline-block; }
+    .brand-sep { color:#b8b3a6; font-weight:400; }
+    .brand-sub { color:var(--muted); font-weight:500; font-size:14px; }
+    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; cursor:pointer; transition:transform 0.16s ease, background 0.16s ease; }
+    .btn:hover { transform:translateY(-1px); }
     .btn.primary { background:var(--accent); border-color:var(--accent); }
-    .btn.alt { background:#fff; color:var(--ink); border-color:#bfb9ac; }
-    .btn:focus-visible, a:focus-visible { outline:2px solid var(--accent); outline-offset:2px; }
-    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin:28px 0 42px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
-    .card.featured { border:2px solid var(--ink); }
-    .tag { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:10px; background:#edf2f7; color:#1e293b; }
-    .price { font-family:'Instrument Serif',Georgia,serif; font-size:44px; line-height:1; margin:4px 0 6px; }
-    .price small { font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--muted); font-weight:500; }
-    .card h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:28px; line-height:1.1; margin:0 0 8px; }
-    .card p { font-size:14px; color:var(--muted); margin:0 0 12px; }
-    .card ul { margin:0; padding-left:18px; font-size:13.5px; display:grid; gap:7px; color:#232931; }
-    .panel { background:#111315; color:#f5f4f0; border-radius:14px; padding:30px; margin:0 0 42px; display:grid; grid-template-columns:1.25fr 0.75fr; gap:24px; align-items:center; }
-    .panel h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:34px; line-height:1.08; margin:6px 0 10px; }
-    .panel p, .panel li { color:#d2d6dc; font-size:14px; }
-    .panel ul { margin:10px 0 0; padding-left:18px; display:grid; gap:6px; }
-    .box-dark { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:10px; padding:20px; }
-    .proof { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; margin-bottom:44px; }
-    .proof h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:30px; margin:0 0 12px; }
-    .proof-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
-    .proof-item { border:1px solid #eae6dc; border-radius:8px; padding:14px; font-size:13.5px; }
-    .proof-item strong { display:block; margin-bottom:4px; }
-    .proof-item a { color:var(--accent); font-weight:600; text-decoration:none; }
-    footer { border-top:1px solid var(--border); padding:26px 0 44px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:920px) { .grid-3, .panel, .proof-grid { grid-template-columns:1fr; } }
+    .btn.primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+    .btn.alt { background:var(--surface); color:var(--ink); border-color:#cbc6b8; }
+    .btn.full { width:100%; }
+    .cta-row { display:flex; gap:12px; flex-wrap:wrap; align-items:center; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600; display:inline-block; }
+    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(40px,5vw,60px); line-height:1.03; letter-spacing:-0.02em; margin:12px 0 16px; }
+    h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(28px,3.4vw,38px); line-height:1.08; margin:0 0 12px; }
+    h3 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:26px; line-height:1.12; margin:0 0 8px; }
+    .sub { color:var(--muted); font-size:16px; margin:0 0 24px; max-width:600px; }
+    .hero-split { padding:54px 0 48px; display:grid; grid-template-columns:minmax(0,1.12fr) minmax(0,0.88fr); gap:36px; align-items:center; }
+    .section { padding:48px 0; border-top:1px solid var(--border); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:22px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:22px; align-items:center; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; box-shadow:var(--shadow-sm); transition:transform 0.18s ease, box-shadow 0.18s ease; }
+    .card.lift:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .card.featured { border:2px solid var(--ink); box-shadow:var(--shadow-md); }
+    .card-col { display:flex; flex-direction:column; justify-content:space-between; gap:20px; }
+    .k { font-family:'JetBrains Mono',monospace; font-size:11px; text-transform:uppercase; letter-spacing:0.06em; color:var(--muted); }
+    .pill { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:4px 10px; border-radius:999px; background:var(--accent-soft); color:var(--accent); display:inline-block; }
+    .pill.neutral { background:var(--surface-subtle); color:var(--ink); }
+    .score-big { font-family:'Instrument Serif',Georgia,serif; font-size:46px; line-height:1; margin:4px 0; font-variant-numeric:tabular-nums; }
+    .price-big { font-family:'Instrument Serif',Georgia,serif; font-size:48px; line-height:1; margin:8px 0 10px; font-variant-numeric:tabular-nums; }
+    .price-big small { font-family:'Plus Jakarta Sans',sans-serif; font-size:13px; color:var(--muted); font-weight:500; }
+    .meter-track { position:relative; height:8px; border-radius:999px; background:var(--surface-subtle); overflow:hidden; margin:14px 0 18px; }
+    .meter-after { position:absolute; inset:0 auto 0 0; background:rgba(10,104,71,0.28); border-radius:999px; }
+    .meter-before { position:absolute; inset:0 auto 0 0; border-radius:999px; background:var(--warn); }
+    .metric-row { display:flex; justify-content:space-between; align-items:center; padding:10px 0; border-top:1px solid var(--border); font-size:13.5px; }
+    .metric-row strong { font-family:'JetBrains Mono',monospace; font-size:12.5px; }
+    .input-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .input-bar input { flex:1; min-width:190px; min-height:44px; padding:10px 14px; border-radius:8px; border:1px solid var(--border); font-size:14.5px; background:#faf9f6; color:var(--ink); }
+    .issue-list { margin:12px 0 0; padding-left:18px; display:grid; gap:8px; font-size:14px; color:#1f2937; }
+    .panel-dark { background:var(--ink); color:#f6f5f1; border-radius:16px; padding:32px; }
+    .panel-dark h2 { color:#ffffff; }
+    .panel-dark p, .panel-dark li { color:#cbd5e1; font-size:14.5px; }
+    .box-dark { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.14); border-radius:12px; padding:22px; }
+    .trust-line { margin:14px 0 0; font-size:13px; color:var(--muted); }
+    footer.site-footer { border-top:1px solid var(--border); padding:28px 0 48px; margin-top:40px; font-size:13px; color:var(--muted); }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a { color:var(--ink); text-decoration:none; font-weight:500; }
+    @media (max-width:920px) { .hero-split, .grid-3, .grid-2 { grid-template-columns:1fr; } .hero-split { padding:34px 0 32px; } }
   </style>
 </head>
 <body>
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="./index.html">LunaStudio Systems <span class="pill">OS 2.0 LIQUID · UNPUBLISHED THEME ONLY</span></a>
-      <div class="cta-row">
-        <a class="btn alt" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener noreferrer">Run Free Store Scan</a>
-        <a class="btn primary" href="#pricing">24–48h Turnkey Fix ($250)</a>
-      </div>
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>LunaStudio</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">48h Turnkey Sprint</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener">Live Scanner</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/directory" target="_blank" rel="noopener">86+ Audited Brands</a>
+        <a href="./shopify-shield.html" class="active">48h Turnkey ($250)</a>
+        <a href="./index.html">Tools &amp; APIs</a>
+      </nav>
+      <a class="btn primary" href="#pricing">Book $250 Sprint</a>
     </div>
   </header>
 
   <main class="wrap">
-    <section class="hero">
-      <span class="eyebrow">Turnkey Production Engineering · Zero Overlay Widgets</span>
-      <h1>Fix Shopify Checkout Friction, Google Merchant Center Schema &amp; EU EAA / WCAG 2.2 Bugs in 24–48 Hours.</h1>
-      <p class="sub">Direct code-level remediation inside an unpublished duplicate of your Shopify OS 2.0 Liquid theme so live checkout is never touched. Built by the engineering team behind the LunaStudio Apify Store &amp; RapidAPI audit suite.</p>
-      <div class="cta-row">
-        <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%2048h%20Turnkey%20Sprint%20(%24250%20Flat)%20-%20Payoneer%20USD%20ACH&body=Store%20URL%3A%20%0ACollaborator%20Code%20(Themes%20only)%3A%20%0APreferred%20Rail%20(Payoneer%20USD%20ACH%20%2F%20Corporate%20Card%20%2F%20PayPal)%3A%20%0APrimary%20Issue%20(GMC%20%2F%20GEO%20%2F%20WCAG%20%2F%20n8n)%3A%20">Book $250 Turnkey 48h Sprint (Payoneer ACH)</a>
-        <a class="btn" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=matiascorrea2024%40gmail.com&amp;item_name=LunaStudio+Shopify+Shield+Turnkey+Sprint&amp;amount=250.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener noreferrer">Or Pay $250 Instantly (PayPal / Card)</a>
-        <a class="btn alt" href="#pricing">Compare $29 Self-Serve vs $250 Turnkey</a>
+    <section class="hero-split">
+      <div>
+        <span class="eyebrow">LUNASTUDIO &middot; SHOPIFY OS 2.0 &amp; AI SEARCH ENGINEERING</span>
+        <h1>Fix Shopify GMC Schema, ChatGPT Shopping &amp; EU EAA Code in 48 Hours.</h1>
+        <p class="sub">Direct Liquid remediation inside an unpublished duplicate of your Shopify theme so live checkout is never touched. Delivered with before/after verification logs and a 100% Working-Code Guarantee.</p>
+        <div class="cta-row">
+          <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%2048h%20Turnkey%20Sprint%20(%24250%20Flat)%20-%20Payoneer%20USD%20ACH&body=Store%20URL%3A%20%0ACollaborator%20Code%20(Themes%20only)%3A%20%0APreferred%20Rail%20(Payoneer%20USD%20ACH%20%2F%20Corporate%20Card%20%2F%20PayPal)%3A%20%0APrimary%20Focus%20(GMC%20%2F%20GEO%20%2F%20WCAG%202.2)%3A%20">Book $250 48h Sprint (Payoneer ACH)</a>
+          <a class="btn alt" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=matiascorrea2024%40gmail.com&amp;item_name=LunaStudio+48h+Turnkey+Shopify+Sprint&amp;amount=250.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener">Pay $250 Instantly (Card / PayPal)</a>
+        </div>
+        <p class="trust-line"><strong>100% Working-Code Guarantee:</strong> Verified on an unpublished preview link first. Pay $0 balance (or full refund) if validation fails. Zero JS overlay bloat.</p>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin:12px 0 0;"><strong>100% Working-Code Guarantee:</strong> All changes ship on an unpublished duplicate theme first &mdash; if our before/after verification fails to pass your review, you pay $0 balance (or receive a full refund on your kickoff). After payment, email your Store URL &amp; 4-digit Shopify Collaborator Code (Themes only) to matiascorrea2024@gmail.com.</p>
-      <div style="margin-top:18px;background:#e6f4ee;border:1px solid rgba(11,110,79,0.28);border-radius:10px;padding:16px;display:grid;gap:12px;">
-        <div style="font-size:13.5px;color:#0b3b2c;"><strong>Instant StoreDoctor AI Edge Compiler (0 ms Cold Start on Cloudflare):</strong> Enter any Shopify store domain to inspect your live score + first 16 lines of custom-compiled <code>llms.txt</code>, GMC Shipping/Return JSON-LD &amp; WCAG 2.2 AA Liquid ($29 1-click self-serve unlock or $39&ndash;$199/mo Watchdog).</div>
-        <form onsubmit="event.preventDefault();var d=document.getElementById('sdDomain').value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');if(d)window.open('https://storedoctor.storedoctor-ai.workers.dev/report/'+encodeURIComponent(d),'_blank','noopener');" style="display:flex;gap:10px;flex-wrap:wrap;">
-          <input id="sdDomain" type="text" placeholder="yourstore.com" aria-label="Shopify store domain" required style="flex:1;min-width:220px;min-height:44px;padding:0 14px;border-radius:7px;border:1px solid #94b8a8;font-size:14px;background:#fff;color:#111315;" />
-          <button class="btn primary" type="submit" style="cursor:pointer;">Compile Live Store Preview &rarr;</button>
-          <a class="btn alt" style="white-space:nowrap;" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener noreferrer">Open Full Compiler</a>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="k">LIVE EDGE COMPILER &middot; 0 MS</span>
+          <span class="pill">+33 PTS TYPICAL LIFT</span>
+        </div>
+        <div style="display:flex;align-items:baseline;justify-content:space-between;margin-top:16px;gap:12px;">
+          <div>
+            <div class="k">BEFORE</div>
+            <div class="score-big" style="color:var(--warn);">61/100</div>
+          </div>
+          <div style="font-size:24px;color:var(--muted);">&rarr;</div>
+          <div style="text-align:right;">
+            <div class="k">AFTER 4-FILE PATCH</div>
+            <div class="score-big" style="color:var(--accent);">94/100</div>
+          </div>
+        </div>
+        <div class="meter-track">
+          <div class="meter-after" style="width:94%;"></div>
+          <div class="meter-before" style="width:61%;"></div>
+        </div>
+        <div class="metric-row"><span>GMC Shipping &amp; Return JSON-LD</span><strong style="color:var(--accent);">NATIVE LIQUID</strong></div>
+        <div class="metric-row"><span>ChatGPT Shopping (/llms.txt + Bots)</span><strong style="color:var(--accent);">INDEXABLE</strong></div>
+        <div class="metric-row"><span>EU EAA / WCAG 2.2 AA Semantics</span><strong style="color:var(--accent);">ZERO OVERLAYS</strong></div>
+        <form class="input-bar" onsubmit="event.preventDefault();var d=document.getElementById('sdDomain').value.trim().replace(/^https?:\/\//i,'').replace(/\/.*$/,'');if(d)window.open('https://storedoctor.storedoctor-ai.workers.dev/report/'+encodeURIComponent(d),'_blank','noopener');">
+          <input id="sdDomain" type="text" placeholder="Test your store (e.g. orbitkey.com)" aria-label="Shopify store domain" required />
+          <button class="btn" type="submit">Preview Free &rarr;</button>
         </form>
       </div>
-      <div style="margin-top:26px;background:#111315;border-radius:12px;padding:16px;border:1px solid #2b3139;">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:#6ee7b7;margin-bottom:8px;letter-spacing:0.05em;">LIVE 35-SECOND DIAGNOSTIC ENGINE DEMO (PLAYWRIGHT 3-IN-1 SCANNER)</div>
-        <video controls preload="metadata" playsinline muted style="width:100%;max-height:420px;border-radius:8px;background:#000;display:block;">
-          <source src="./demo_3in1_35s.mp4" type="video/mp4" />
-        </video>
+    </section>
+
+    <section id="pricing" class="section">
+      <span class="eyebrow">TRANSPARENT PRICING &middot; ONE COHERENT LADDER</span>
+      <h2>Choose Self-Serve Code or Hands-Off 48h Engineering.</h2>
+      <div class="grid-3">
+        <article class="card card-col lift">
+          <div>
+            <span class="pill">SELF-SERVE &middot; INSTANT DOWNLOAD</span>
+            <h3 style="margin-top:12px;">StoreDoctor 4-File Pack</h3>
+            <div class="price-big">$29 <small>one-time &middot; automated IPN</small></div>
+            <p style="font-size:14px;color:var(--muted);margin:0;">For in-house Shopify devs and agencies who want domain-compiled files immediately.</p>
+            <ul class="issue-list">
+              <li>Custom <code>/llms.txt</code> built from live <code>/products.json</code></li>
+              <li>Native GMC <code>OfferShippingDetails</code> + <code>MerchantReturnPolicy</code> Liquid</li>
+              <li>WCAG 2.2 AA code shield + 3-minute install diff</li>
+            </ul>
+          </div>
+          <a class="btn alt full" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener">Scan Store &amp; Unlock $29 Pack &rarr;</a>
+        </article>
+
+        <article class="card featured card-col lift">
+          <div>
+            <span class="pill neutral">RECOMMENDED &middot; 24&ndash;48H TURNKEY</span>
+            <h3 style="margin-top:12px;">48h Duplicate-Theme Sprint</h3>
+            <div class="price-big">$250 <small>flat per store &middot; under NDA</small></div>
+            <p style="font-size:14px;color:var(--muted);margin:0;">Complete code-level implementation &amp; QA on an unpublished duplicate theme.</p>
+            <ul class="issue-list">
+              <li>EU EAA / WCAG 2.2 AA semantics (cart focus traps, ARIA, contrast, alt, labels)</li>
+              <li>Native GMC Product/Shipping/Return JSON-LD + ChatGPT Shopping <code>/llms.txt</code></li>
+              <li>Before/after Rich Results &amp; axe-core verification logs + 100% Working-Code Guarantee</li>
+              <li>Payoneer USD ACH corporate invoice (1&ndash;3d) or instant Card/PayPal</li>
+            </ul>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <a class="btn primary full" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%2048h%20Turnkey%20Sprint%20(%24250%20Flat)%20-%20Payoneer%20USD%20ACH&body=Store%20URL%3A%20%0ACollaborator%20Code%20(Themes%20only)%3A%20%0APreferred%20Rail%20(Payoneer%20USD%20ACH%20%2F%20Corporate%20Card%20%2F%20PayPal)%3A%20">Book $250 Sprint (Payoneer ACH)</a>
+            <a class="btn alt full" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=matiascorrea2024%40gmail.com&amp;item_name=LunaStudio+48h+Turnkey+Shopify+Sprint&amp;amount=250.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener">Or Pay $250 via Card / PayPal</a>
+          </div>
+        </article>
+
+        <article class="card card-col lift">
+          <div>
+            <span class="pill neutral">AGENCIES &amp; AUTOMATION OPS</span>
+            <h3 style="margin-top:12px;">Agency Partner &amp; n8n Rescue</h3>
+            <div class="price-big">$199<small>/mo Agency &middot; $350 n8n Sprint</small></div>
+            <p style="font-size:14px;color:var(--muted);margin:0;">White-label scale for Shopify agencies and production workflow teams.</p>
+            <ul class="issue-list">
+              <li><strong>Agency Watchdog ($199/mo):</strong> 25 client stores + weekly regression checks + REST API</li>
+              <li><strong>Store Watchdog ($39/mo):</strong> single-store weekly compliance monitoring</li>
+              <li><strong>n8n Rescue Sprint ($350 flat):</strong> idempotent webhooks, retries &amp; Airtable/Postgres Upserts in 48h</li>
+            </ul>
+          </div>
+          <div style="display:grid;gap:8px;">
+            <a class="btn full" href="mailto:matiascorrea2024@gmail.com?subject=LunaStudio%20Agency%20Partner%20(%24199%2Fmo)%20or%20n8n%20Rescue%20Sprint%20(%24350)&body=Company%20Name%20%26%20URL%3A%20%0AScope%3A%20">Book Agency Partner / n8n Sprint</a>
+            <a class="btn alt full" href="./n8n-webhook-dedup-generator.html">Try Free n8n Dedup Generator &rarr;</a>
+          </div>
+        </article>
       </div>
     </section>
 
-    <section id="pricing" class="grid-3" aria-label="Service Scopes and Pricing">
-      <article class="card">
+    <section class="section">
+      <div class="grid-2">
         <div>
-          <span class="tag" style="background:#e6f4ee;color:#0b6e4f">SELF-SERVE CODE BUNDLE · INSTANT DOWNLOAD</span>
-          <h2>StoreDoctor 4-File Patch</h2>
-          <div class="price">$29 <small>one-time · automated PayPal IPN unlock</small></div>
-          <p>For in-house devs and Shopify agencies who want store-specific OS 2.0 Liquid, GMC JSON-LD, and accessibility patches immediately.</p>
-          <ul>
-            <li><strong>Instant 4-File Delivery:</strong> tailored <code>/llms.txt</code> from live <code>/products.json</code>, native <code>OfferShippingDetails</code> + <code>MerchantReturnPolicy</code> JSON-LD snippet, WCAG 2.2 AA Liquid shield, and 3-min diff guide.</li>
-            <li><strong>Zero Manual Waiting:</strong> unlocks automatically in your browser on our 0 ms Cloudflare Edge immediately after card/PayPal confirmation.</li>
-            <li><strong>Optional Monitoring:</strong> add automated weekly Watchdog checks for $39/mo (single store) or $199/mo (unlimited 25-store Agency Plan).</li>
+          <span class="eyebrow">ZERO LIVE-THEME RISK &middot; 3-STEP SOP</span>
+          <h2>Verified on an Unpublished Copy Before You Publish.</h2>
+          <ul class="issue-list">
+            <li><strong>1. Scoped Themes-Only Access:</strong> Share your 4-digit Shopify Collaborator Code (Themes permission only). We duplicate your active theme first.</li>
+            <li><strong>2. Native Liquid &amp; Schema Remediation:</strong> We install clean server-rendered JSON-LD, <code>/llms.txt</code>, and WCAG 2.2 AA markup without third-party overlay bloat.</li>
+            <li><strong>3. Before/After Verification:</strong> Inspect the private preview link plus Rich Results &amp; axe-core logs before publishing in 1 click.</li>
           </ul>
         </div>
-        <div style="display:grid;gap:8px;">
-          <a class="btn alt" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener noreferrer">Scan Store &amp; Unlock $29 Bundle &rarr;</a>
+        <div style="background:#0c1017;border-radius:14px;padding:16px;border:1px solid #262d38;">
+          <div class="k" style="color:#6ee7b7;margin-bottom:10px;">35-SECOND ENGINE DEMO (LIVE 3-IN-1 DIAGNOSTIC)</div>
+          <video controls preload="metadata" playsinline muted style="width:100%;max-height:360px;border-radius:8px;background:#000;display:block;">
+            <source src="./demo_3in1_35s.mp4" type="video/mp4" />
+          </video>
         </div>
-      </article>
-
-      <article class="card featured">
-        <div>
-          <span class="tag" style="background:#eaf0ff;color:#1447e6">TURNKEY · AGENCIES &amp; MERCHANTS · 24–48H</span>
-          <h2>Shopify Shield Turnkey Sprint</h2>
-          <div class="price">$250 <small>flat per store · Payoneer USD ACH / PayPal</small></div>
-          <p>Complete 3-in-1 Liquid code remediation implemented, verified, and handed back on an unpublished duplicate preview theme under NDA.</p>
-          <ul>
-            <li><strong>EU EAA &amp; WCAG 2.2 AA Remediation:</strong> keyboard focus traps, cart drawer ARIA, contrast tokens, skip links, form labels, missing alt attributes (zero JS overlay bloat).</li>
-            <li><strong>GMC &amp; AI Search (GEO) Schema:</strong> native server-rendered Product, Offers, MerchantReturnPolicy &amp; OfferShippingDetails JSON-LD plus <code>/llms.txt</code> &amp; crawler alignment.</li>
-            <li><strong>100% Working-Code Guarantee:</strong> before/after Rich Results, axe-core &amp; Theme Check verification logs on duplicate theme — full refund if validation fails.</li>
-            <li><strong>White-Label Agency Ready:</strong> clean Git-style diff under NDA; Payoneer USD ACH corporate invoicing (1–3 business days) or PayPal.</li>
-          </ul>
-        </div>
-        <div style="display:grid;gap:8px;">
-          <a class="btn primary" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%2048h%20Turnkey%20Sprint%20(%24250%20Flat)%20-%20Payoneer%20USD%20ACH&body=Store%20URL%3A%20%0ACollaborator%20Code%20(Themes%20only)%3A%20%0APreferred%20Rail%20(Payoneer%20USD%20ACH%20%2F%20Corporate%20Card%20%2F%20PayPal)%3A%20%0ANotes%3A%20">Request Payoneer USD ACH Invoice ($250)</a>
-          <a class="btn alt" href="https://www.paypal.com/cgi-bin/webscr?cmd=_xclick&amp;business=matiascorrea2024%40gmail.com&amp;item_name=LunaStudio+Shopify+Shield+Turnkey+Sprint&amp;amount=250.00&amp;currency_code=USD&amp;no_shipping=1" target="_blank" rel="noopener noreferrer">Or Pay $250 via PayPal / Card &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag">n8n &amp; AI OPS · WHITE-LABEL PARTNERS</span>
-          <h2>Automation Rescue &amp; Agency MRR</h2>
-          <div class="price">$199<small>/mo Agency Plan · $350 n8n Sprint</small></div>
-          <p>For agencies and operations teams automating client reporting, webhooks, CRM deduplication, and continuous Shopify compliance.</p>
-          <ul>
-            <li><strong>Unlimited Agency Watchdog ($199/mo):</strong> continuous GMC, GEO &amp; WCAG regression monitoring across up to 25 client storefronts + API access.</li>
-            <li><strong>n8n Production Rescue Sprint ($350 flat):</strong> fix broken client webhooks, add PostgreSQL/Airtable idempotent Upserts, retry queues &amp; error triggers in 48h.</li>
-            <li><strong>Monthly Ops Retainer ($500–$1,000/mo):</strong> ongoing dedicated automation &amp; Shopify technical backlog engineering via Payoneer USD ACH.</li>
-          </ul>
-        </div>
-        <div style="display:grid;gap:8px;">
-          <a class="btn" href="mailto:matiascorrea2024@gmail.com?subject=Agency%20Partner%20Plan%20(%24199%2Fmo)%20or%20n8n%20Rescue%20Sprint%20(%24350)&body=Company%20Name%20%26%20URL%3A%20%0AScope%20(%24199%2Fmo%20Agency%20Watchdog%20%2F%20%24350%20n8n%20Sprint%20%2F%20Retainer)%3A%20%0APreferred%20Rail%20(Payoneer%20USD%20ACH%20%2F%20PayPal)%3A%20">Book Agency Partner / n8n Sprint</a>
-          <a class="btn alt" href="./n8n-webhook-dedup-generator.html">Try Free n8n Dedup JSON Generator &rarr;</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="panel">
-      <div>
-        <span class="eyebrow" style="color:#6ee7b7">Billing, Security &amp; Delivery Protocol</span>
-        <h2>Zero guesswork. Zero live-theme risk.</h2>
-        <p>Every engagement follows a strict engineering SOP so your store checkout and ad campaigns remain untouched until you verify our preview link.</p>
-        <ul>
-          <li><strong>Duplicate Theme Workflow:</strong> we request scoped Shopify Collaborator access for Themes only and patch an unpublished copy first.</li>
-          <li><strong>Direct Corporate Billing:</strong> Payoneer USD ACH / corporate card invoice (50% to begin, 50% upon verified preview delivery). PayPal supported as backup.</li>
-          <li><strong>No Unsubstantiated Legal Promises:</strong> we deliver verifiable technical WCAG 2.2 AA, schema, and DOM remediation; platform review timelines (such as Google Merchant Center re-crawls) remain governed by Google.</li>
-        </ul>
-      </div>
-      <div class="box-dark">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#6ee7b7;margin-bottom:8px;">DIRECT ENGINEERING CONTACT</div>
-        <div style="font-size:15px;font-weight:600;margin-bottom:4px;">Matias Correa — LunaStudio Systems</div>
-        <div style="font-size:13.5px;color:#d2d6dc;margin-bottom:14px;">matiascorrea2024@gmail.com<br/>GMT-3 (US East business hours overlap)<br/>San Lorenzo, Santa Fe 2200, Argentina</div>
-        <a class="btn primary" style="width:100%" href="mailto:matiascorrea2024@gmail.com?subject=Request%20Free%20Raw%20JSON%20Audit%20%2F%20Sprint%20Quote&body=Store%20URL%3A%20%0AGoal%3A%20">Send Store URL for Free JSON Check</a>
       </div>
     </section>
 
-    <section class="proof">
-      <h2>Verify Our Public Production Infrastructure</h2>
-      <div class="proof-grid">
-        <div class="proof-item">
-          <strong>Apify Store &amp; MCP Server (10+ Public Actors)</strong>
-          Live production Pay-Per-Event Actors (<code>shopify-gmc-eaa-auditor</code>, <code>job-board-ats-scraper</code>, <code>remote-jobs-multi-board-aggregator</code>, <code>github-repo-lead-scraper</code>, <code>gdpr-cookie-tracker-auditor</code>).
-          <br/><a href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer">apify.com/lunastudio &rarr;</a>
-        </div>
-        <div class="proof-item">
-          <strong>RapidAPI Web Audit Hub</strong>
-          12-endpoint OpenAPI 3.0.3 REST API covering Shopify GMC schema, WCAG/EAA, AI Search GEO, DNS/DMARC &amp; tech stack detection.
-          <br/><a href="https://rapidapi.com/MatiasCorrea-QgkuqNijU/api/lumastudio-web-audit-seo-geo-api" target="_blank" rel="noopener noreferrer">RapidAPI Marketplace &rarr;</a>
-        </div>
-        <div class="proof-item">
-          <strong>Open-Source n8n &amp; GitHub</strong>
-          Public production n8n agency audit workflows and SSRF-safe Express/Playwright tooling audited in the open.
-          <br/><a href="https://github.com/matiascorrea2024-star" target="_blank" rel="noopener noreferrer">github.com/matiascorrea2024-star &rarr;</a>
+    <section class="section">
+      <div class="panel-dark">
+        <div class="grid-2">
+          <div>
+            <span class="eyebrow" style="color:#6ee7b7;">PUBLIC PRODUCTION INFRASTRUCTURE</span>
+            <h2>Verify Our Live Engineering Work</h2>
+            <ul class="issue-list" style="color:#cbd5e1;">
+              <li><strong style="color:#fff;">Apify Store (25 Actors):</strong> Production Pay-Per-Event scrapers &amp; audit APIs at <a href="https://apify.com/lunastudio" target="_blank" rel="noopener" style="color:#6ee7b7;">apify.com/lunastudio</a></li>
+              <li><strong style="color:#fff;">Cloudflare Edge Compiler:</strong> 0 ms global Workers + KV audit engine at <a href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener" style="color:#6ee7b7;">storedoctor.storedoctor-ai.workers.dev</a></li>
+              <li><strong style="color:#fff;">Open-Source GitHub &amp; RapidAPI:</strong> Public n8n workflows, MCP server &amp; REST endpoints at <a href="https://github.com/matiascorrea2024-star" target="_blank" rel="noopener" style="color:#6ee7b7;">github.com/matiascorrea2024-star</a></li>
+            </ul>
+          </div>
+          <div class="box-dark">
+            <div class="k" style="color:#6ee7b7;margin-bottom:8px;">DIRECT ENGINEERING CONTACT</div>
+            <div style="font-size:16px;font-weight:600;color:#fff;margin-bottom:4px;">Matias Correa &mdash; LunaStudio</div>
+            <p style="margin:0 0 16px;font-size:13.5px;">matiascorrea2024@gmail.com<br/>GMT-3 (full US East &amp; UK overlap)<br/>San Lorenzo, Santa Fe 2200, Argentina</p>
+            <a class="btn primary full" href="mailto:matiascorrea2024@gmail.com?subject=Shopify%20Shield%2048h%20Turnkey%20Sprint%20(%24250%20Flat)&body=Store%20URL%3A%20%0AGoal%3A%20">Send Store URL for Free Preview</a>
+          </div>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="wrap">
-    <div>&copy; 2026 LunaStudio Systems · Matias Correa · San Lorenzo, Santa Fe 2200, Argentina</div>
-    <div><a href="./index.html" style="color:var(--ink)">Back to Browser Tools Hub</a></div>
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><strong>LunaStudio</strong> &middot; StoreDoctor AI &middot; Matias Correa &middot; San Lorenzo, Santa Fe 2200, Argentina</div>
+      <div class="footer-links">
+        <a href="./index.html">Product &amp; Tools Hub</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/directory" target="_blank" rel="noopener">86+ Audited Brands</a>
+        <a href="mailto:matiascorrea2024@gmail.com">matiascorrea2024@gmail.com</a>
+      </div>
+    </div>
   </footer>
 </body>
 </html>

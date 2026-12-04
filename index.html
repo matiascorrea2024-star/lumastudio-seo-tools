@@ -3,279 +3,325 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LumaStudio — Zero-Upload Privacy, Legal &amp; Compliance Browser Tools</title>
-  <meta name="description" content="Six local-first browser studios built for founders, Shopify agencies, authors, lawyers, and developers: VeilMark (Burn-In PDF Redactor), A11yBrief (WCAG 2.2 & EU EAA Auditor + Shopify OS 2.0 Liquid Kit), ClauseDiff (PDF/DOCX Contract Redlines), ScopeMint (1-Page SOWs), MerchantSchema Guard (Shopify GMC Schema & Mobile LCP Tools), and KDP Royalty & Trim Helper. One-time lifetime licenses, zero subscriptions." />
+  <title>LunaStudio — StoreDoctor AI, Shopify Sprints, Browser Apps &amp; Cloud Audit APIs</title>
+  <meta name="description" content="LunaStudio builds StoreDoctor AI (Shopify GMC, ChatGPT Shopping &amp; EU EAA auto-compiler), 48h turnkey Liquid sprints ($250), local-first privacy &amp; legal apps, free SEO calculators, and 25 cloud Apify APIs." />
   <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    :root { --bg:#f5f4f0; --surface:#ffffff; --ink:#111315; --muted:#4f5660; --border:#dcd8ce; }
+    :root { --bg:#f6f5f1; --surface:#ffffff; --surface-subtle:#efece4; --ink:#0e1116; --muted:#4b5563; --border:#e2dfd7; --accent:#0a6847; --accent-hover:#085439; --accent-soft:#e7f5ef; --shadow-sm:0 1px 2px rgba(14,17,22,0.04); --shadow-md:0 14px 36px rgba(14,17,22,0.08); }
     * { box-sizing:border-box; }
-    body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; line-height:1.6; overflow-x:clip; }
-    .wrap { max-width:1180px; margin:0 auto; padding:0 24px; }
-    header { border-bottom:1px solid var(--border); background:rgba(245,244,240,0.92); padding:16px 0; position:sticky; top:0; backdrop-filter:blur(8px); }
-    .nav { display:flex; justify-content:space-between; align-items:center; gap:14px; }
-    .brand { font-weight:700; font-size:17px; letter-spacing:-0.02em; display:flex; align-items:center; gap:10px; }
-    .pill { font-family:'JetBrains Mono',monospace; font-size:11px; padding:3px 9px; border-radius:999px; background:#e6f4ee; color:#0b6e4f; border:1px solid rgba(11,110,79,0.22); }
-    .hero { padding:54px 0 36px; max-width:820px; }
-    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11.5px; letter-spacing:0.07em; text-transform:uppercase; color:#c8321a; font-weight:600; }
-    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(40px,5.2vw,64px); line-height:1.03; margin:12px 0 16px; }
-    .sub { font-size:17px; color:var(--muted); margin:0; }
-    .grid { display:grid; grid-template-columns:repeat(2,1fr); gap:20px; margin:20px 0 44px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:12px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; }
-    .tag { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:3px 8px; border-radius:4px; display:inline-block; margin-bottom:10px; }
-    .card h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:32px; line-height:1.08; margin:0 0 10px; }
-    .card p { font-size:14px; color:var(--muted); margin:0 0 14px; }
-    .card ul { margin:0; padding-left:18px; font-size:13.5px; display:grid; gap:6px; color:#2b3139; }
-    .actions { display:flex; gap:10px; flex-wrap:wrap; padding-top:12px; border-top:1px solid #ece9e1; align-items:center; justify-content:space-between; }
-    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:38px; padding:8px 15px; border-radius:6px; font-weight:600; font-size:13.5px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; }
-    .btn.alt { background:#fff; color:var(--ink); border-color:#c5bfb2; }
-    a:focus-visible, .btn:focus-visible { outline:2px solid #0b6e4f; outline-offset:2px; }
-    .bundle a:focus-visible, .bundle .btn:focus-visible { outline:2px solid #ffffff; outline-offset:2px; }
-    .bundle { background:#111315; color:#f5f4f0; border-radius:14px; padding:32px; display:grid; grid-template-columns:1.3fr 0.7fr; gap:24px; align-items:center; margin-bottom:52px; }
-    .bundle h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:38px; line-height:1.06; margin:8px 0 10px; }
-    .bundle-price { background:rgba(255,255,255,0.08); border:1px solid rgba(255,255,255,0.18); border-radius:10px; padding:22px; text-align:center; }
-    footer { border-top:1px solid var(--border); padding:28px 0 46px; font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; }
-    @media (max-width:960px) { .grid, .bundle { grid-template-columns:1fr; } }
+    html, body { margin:0; background:var(--bg); color:var(--ink); font-family:'Plus Jakarta Sans',-apple-system,sans-serif; font-size:15.5px; line-height:1.6; overflow-x:clip; max-width:100%; scroll-behavior:smooth; -webkit-font-smoothing:antialiased; }
+    .wrap { max-width:1140px; margin:0 auto; padding:0 24px; }
+    header.site-header { border-bottom:1px solid var(--border); background:rgba(246,245,241,0.92); backdrop-filter:blur(10px); position:sticky; top:0; z-index:30; }
+    .nav { min-height:64px; display:flex; justify-content:space-between; align-items:center; gap:16px; flex-wrap:wrap; padding:10px 0; }
+    .brand { display:inline-flex; align-items:center; gap:8px; text-decoration:none; color:var(--ink); font-weight:700; font-size:15.5px; letter-spacing:-0.02em; }
+    .brand-mark { width:10px; height:10px; border-radius:2px; background:var(--accent); display:inline-block; }
+    .brand-sep { color:#b8b3a6; font-weight:400; }
+    .brand-sub { color:var(--muted); font-weight:500; font-size:14px; }
+    .nav-links { display:flex; align-items:center; gap:20px; flex-wrap:wrap; }
+    .nav-links a { color:var(--muted); text-decoration:none; font-size:13.5px; font-weight:500; }
+    .nav-links a:hover { color:var(--ink); }
+    .btn { display:inline-flex; align-items:center; justify-content:center; min-height:44px; padding:10px 18px; border-radius:8px; font-weight:600; font-size:14px; text-decoration:none; border:1px solid var(--ink); background:var(--ink); color:#fff; transition:transform 0.16s ease, background 0.16s ease; }
+    .btn:hover { transform:translateY(-1px); }
+    .btn.primary { background:var(--accent); border-color:var(--accent); }
+    .btn.primary:hover { background:var(--accent-hover); border-color:var(--accent-hover); }
+    .btn.alt { background:var(--surface); color:var(--ink); border-color:#cbc6b8; }
+    .eyebrow { font-family:'JetBrains Mono',monospace; font-size:11px; letter-spacing:0.08em; text-transform:uppercase; color:var(--accent); font-weight:600; display:inline-block; }
+    h1 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(40px,5.2vw,62px); line-height:1.03; letter-spacing:-0.02em; margin:12px 0 16px; }
+    h2 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:clamp(28px,3.6vw,40px); line-height:1.08; margin:8px 0 12px; }
+    h3 { font-family:'Instrument Serif',Georgia,serif; font-weight:400; font-size:27px; line-height:1.1; margin:0 0 8px; }
+    .sub { font-size:16.5px; color:var(--muted); margin:0 0 24px; max-width:720px; }
+    .hero { padding:54px 0 36px; }
+    .jump-bar { display:flex; gap:10px; flex-wrap:wrap; margin-top:26px; }
+    .jump-pill { font-family:'JetBrains Mono',monospace; font-size:12px; padding:7px 13px; border-radius:999px; background:var(--surface); border:1px solid var(--border); color:var(--ink); text-decoration:none; font-weight:500; }
+    .jump-pill:hover { border-color:var(--accent); color:var(--accent); }
+    .section { padding:48px 0; border-top:1px solid var(--border); }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:20px; margin-top:20px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:18px; margin-top:20px; }
+    .card { background:var(--surface); border:1px solid var(--border); border-radius:14px; padding:24px; display:flex; flex-direction:column; justify-content:space-between; gap:18px; box-shadow:var(--shadow-sm); transition:transform 0.18s ease, box-shadow 0.18s ease; }
+    .card:hover { transform:translateY(-2px); box-shadow:var(--shadow-md); }
+    .card.featured { border:2px solid var(--ink); }
+    .tag { font-family:'JetBrains Mono',monospace; font-size:11px; font-weight:600; padding:3px 9px; border-radius:999px; display:inline-block; margin-bottom:10px; background:var(--accent-soft); color:var(--accent); }
+    .tag.neutral { background:var(--surface-subtle); color:var(--ink); }
+    .card p { font-size:14px; color:var(--muted); margin:0 0 12px; }
+    .card ul { margin:0; padding-left:18px; font-size:13.5px; display:grid; gap:6px; color:#1f2937; }
+    .actions { display:flex; gap:10px; flex-wrap:wrap; padding-top:14px; border-top:1px solid #ece9e1; align-items:center; justify-content:space-between; }
+    .price-tag { font-family:'JetBrains Mono',monospace; font-size:13px; font-weight:600; }
+    .bundle { background:var(--ink); color:#f6f5f1; border-radius:16px; padding:32px; display:grid; grid-template-columns:1.3fr 0.7fr; gap:24px; align-items:center; margin-top:24px; }
+    .bundle h3 { color:#fff; font-size:36px; margin:8px 0 10px; }
+    .bundle-box { background:rgba(255,255,255,0.06); border:1px solid rgba(255,255,255,0.16); border-radius:12px; padding:22px; text-align:center; }
+    footer.site-footer { border-top:1px solid var(--border); padding:28px 0 48px; margin-top:40px; font-size:13px; color:var(--muted); }
+    .footer-row { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; }
+    .footer-links { display:flex; gap:18px; flex-wrap:wrap; }
+    .footer-links a { color:var(--ink); text-decoration:none; font-weight:500; }
+    @media (max-width:920px) { .grid-2, .grid-3, .bundle { grid-template-columns:1fr; } .hero { padding:34px 0 26px; } }
   </style>
 </head>
 <body>
-<!-- storedoctor-top-cta -->
-<div id="storedoctor-top-cta" style="background:#0f172a;color:#f8fafc;padding:9px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;font-size:13px;line-height:1.4;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;border-bottom:1px solid #1e293b;">
-  <span><strong style="color:#34d399;">StoreDoctor AI v2.0:</strong> Compile custom Shopify GMC/GEO JSON-LD, <code>llms.txt</code> &amp; EU EAA Liquid fixes in 4 seconds ($29 instant pack / $199/mo agency).</span>
-  <a href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/storedoctor.html" style="background:#10b981;color:#052e16;font-weight:700;padding:5px 12px;border-radius:6px;text-decoration:none;white-space:nowrap;">Run Free 4s Audit &rarr;</a>
-  <a href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/shopify-shield.html" style="color:#cbd5e1;text-decoration:underline;white-space:nowrap;">24–48h Turnkey Sprint ($290–$350)</a>
-</div>
-
-  <header>
+  <header class="site-header">
     <div class="wrap nav">
-      <div class="brand">LumaStudio Workbench <span class="pill">100% BROWSER-LOCAL · $0 SERVER STORAGE</span></div>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-        <a class="btn alt" href="./shopify-shield.html">48h Shopify Shield Sprint ($350)</a>
-        <a class="btn" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">All-Access Bundle — $49 Once</a>
-      </div>
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>LunaStudio</span>
+        <span class="brand-sep">/</span>
+        <span class="brand-sub">Engineering &amp; Tools Hub</span>
+      </a>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#flagship">StoreDoctor AI</a>
+        <a href="#pro-suite">Pro Suite ($49)</a>
+        <a href="#free-tools">Free Tools</a>
+        <a href="#cloud-apis">Cloud APIs (25)</a>
+      </nav>
+      <a class="btn primary" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">48h Turnkey ($250)</a>
     </div>
   </header>
+
   <main class="wrap">
     <section class="hero">
-      <span class="eyebrow">Anti-Subscription Utility Suite</span>
-      <h1>Six studio-grade privacy, legal, compliance, publishing &amp; Shopify tools that never upload your files.</h1>
-      <p class="sub">Built to replace $240–$360/year desktop and cloud subscriptions. Every tool runs strictly inside your browser tab with generous free tiers and honest one-time lifetime licenses.</p>
-    </section>
-
-    <section class="grid">
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#fbeae6;color:#c8321a">PDF &amp; AI PRIVACY</span>
-          <h2>VeilMark</h2>
-          <p>True pixel burn-in PDF redactor + Reversible AI PII Vault for ChatGPT &amp; Claude.</p>
-          <ul>
-            <li>Auto-detects SSN, IBAN, Luhn cards, EIN, emails &amp; API keys</li>
-            <li>Re-scans exports to verify <strong>0 recoverable chars &amp; 0 metadata</strong></li>
-            <li>Scrub contracts for AI and re-hydrate real names in 1 click</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free / $19 once</span>
-          <a class="btn" href="https://veilmark-studio.surge.sh/" style="background:#c8321a;border-color:#c8321a">Launch VeilMark &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#eaf0ff;color:#1447e6">WCAG 2.2 + EU EAA + MV3</span>
-          <h2>A11yBrief</h2>
-          <p>Real source-code accessibility auditor, Client PDF reports, Legal Statements &amp; Chrome/Edge Extension.</p>
-          <ul>
-            <li>22 WCAG 2.2 AA &amp; EN 301 549 rules with Before/After fixes</li>
-            <li>Agency Pro ($29) includes our <strong>9-file Shopify OS 2.0 Liquid Fix Kit</strong></li>
-            <li>EAA / ADA Accessibility Statement generator &amp; MV3 Extension</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free / $29 once</span>
-          <a class="btn" href="https://a11ybrief.surge.sh/" style="background:#1447e6;border-color:#1447e6">Launch A11yBrief &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#dcfce7;color:#065f46">CONTRACT REDLINES</span>
-          <h2>ClauseDiff</h2>
-          <p>Local PDF &amp; DOCX contract comparison studio with automated Silent-Trap risk detection.</p>
-          <ul>
-            <li>Parses PDF &amp; Word <code>.docx</code> directly in browser RAM</li>
-            <li>Flags sneaky edits to Net terms, liability caps, IP &amp; arbitration</li>
-            <li>1-click printable Redline PDF &amp; standalone shareable HTML</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free / $29 once</span>
-          <a class="btn" href="https://clausediff.surge.sh/" style="background:#132a23;border-color:#132a23">Launch ClauseDiff &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#fff1e6;color:#9a3412">PROPOSALS &amp; SOWS</span>
-          <h2>ScopeMint</h2>
-          <p>1-page interactive client proposals, milestone quotes &amp; defensive agency SOW clauses.</p>
-          <ul>
-            <li>4 high-ticket presets (WCAG Remediation, Shopify CRO, SaaS MVP, Retainer)</li>
-            <li>Exports standalone interactive HTML clients can toggle &amp; sign</li>
-            <li>Built-in Change-Order, IP carve-out, Liability Cap &amp; Kill Fee clauses</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free / $29 once</span>
-          <a class="btn" href="https://scopemint.surge.sh/" style="background:#9a3412;border-color:#9a3412">Launch ScopeMint &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#fef3c7;color:#92400e">SHOPIFY GMC + MOBILE LCP</span>
-          <h2>MerchantSchema Guard</h2>
-          <p>Offline Shopify Google Merchant Center schema auditor, bulk GS1 GTIN validator, JSON-LD shipping/return generator &amp; Mobile LCP Hero Preload Liquid generator.</p>
-          <ul>
-            <li>Detects live DOM vs JSON-LD <code>price_mismatch</code>, missing <code>OfferShippingDetails</code> / <code>MerchantReturnPolicy</code> &amp; duplicate Product blocks</li>
-            <li>Free browser-local tools: Bulk GS1 GTIN Validator (up to 5,000 barcodes), 12-Point Misrepresentation Audit &amp; OS 2.0 Mobile LCP Hero Preload Generator</li>
-            <li>Optional <strong>Shopify GMC + Mobile LCP Kit ($19 once)</strong> for Dawn &amp; Horizon themes</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free tools / $19 Liquid Kit</span>
-          <a class="btn" href="https://merchantschema-guard.surge.sh/" style="background:#111315;border-color:#111315">Launch MerchantSchema Guard &rarr;</a>
-        </div>
-      </article>
-
-      <article class="card">
-        <div>
-          <span class="tag" style="background:#dcfce7;color:#14532d">AMAZON KDP PUBLISHING</span>
-          <h2>KDP Royalty &amp; Trim Helper</h2>
-          <p>Offline Amazon KDP paperback &amp; Kindle eBook royalty calculator, exact spine width &amp; 300 DPI full-wrap cover specs, and US Books BSR sales estimator.</p>
-          <ul>
-            <li>Updated for US Regular vs. Large Trim tiers &amp; the 50% (&le;$9.98) vs. 60% ($9.99+) paperback royalty split</li>
-            <li>Exact KDP spine math (White <code>0.002252"</code>, Cream <code>0.0025"</code>, Premium Color <code>0.002347"</code>) + 0.125" bleed pixels</li>
-            <li>Companion 100%-offline Firefox Add-on with on-click Amazon BSR page reader</li>
-          </ul>
-        </div>
-        <div class="actions">
-          <span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">Free Web Tool &amp; Add-on</span>
-          <a class="btn" href="https://kdproyalty-calc.surge.sh/" style="background:#15803d;border-color:#15803d">Launch KDP Calculator &rarr;</a>
-        </div>
-      </article>
-    </section>
-
-    <section class="bundle">
-      <div>
-        <span class="eyebrow" style="color:#6ee7b7">FOUNDER &amp; AGENCY PACK · SAVE $57</span>
-        <h2>Get all 4 Lifetime Pro Licenses for $49 once.</h2>
-        <p style="margin:0;color:#cbd5e1;font-size:15px">
-          VeilMark Pro ($19) + A11yBrief Agency Pro ($29) + ClauseDiff Pro ($29) + ScopeMint Pro ($29) — $106 value for a single $49 payment.
-          Zero monthly bills. Works offline on macOS, Windows, and Linux.
-        </p>
+      <span class="eyebrow">LUNASTUDIO &middot; E-COMMERCE COMPLIANCE, BROWSER SOFTWARE &amp; DATA APIS</span>
+      <h1>Practical Engineering Tools &amp; Turnkey Fixes for Shopify Agencies and Builders.</h1>
+      <p class="sub">Zero bloated subscriptions. Start with our 0 ms StoreDoctor AI compliance compiler, book a $250 48-hour duplicate-theme Shopify sprint, or use our local-first privacy tools and cloud data APIs.</p>
+      <div style="display:flex;gap:12px;flex-wrap:wrap;">
+        <a class="btn primary" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener">Run Free StoreDoctor Scan &rarr;</a>
+        <a class="btn alt" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">Book 48h Turnkey Sprint ($250)</a>
       </div>
-      <div class="bundle-price">
-        <div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#94a3b8;text-decoration:line-through">$106 separate · $600+/yr competitors</div>
-        <div style="font-family:'Instrument Serif',Georgia,serif;font-size:54px;line-height:1.1;margin:4px 0 14px">$49 <span style="font-size:18px;font-family:'Plus Jakarta Sans',sans-serif">lifetime</span></div>
-        <a class="btn" style="width:100%;background:#ffffff;color:#111315;border-color:#ffffff" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener noreferrer">Get All-Access Bundle &rarr;</a>
+      <div class="jump-bar">
+        <a class="jump-pill" href="#flagship">01 &middot; StoreDoctor AI &amp; $250 Sprints</a>
+        <a class="jump-pill" href="#pro-suite">02 &middot; 6 Local-First Apps ($49 Lifetime)</a>
+        <a class="jump-pill" href="#free-tools">03 &middot; Free SEO, GEO &amp; n8n Calculators</a>
+        <a class="jump-pill" href="#cloud-apis">04 &middot; 25 Apify Actors, RapidAPI &amp; MCP</a>
       </div>
     </section>
 
-    <section aria-labelledby="free-calculators-heading" style="margin-bottom:44px">
-      <span class="eyebrow" style="color:#0b6e4f">FREE BROWSER-LOCAL MICRO-TOOLS · ZERO SIGN-UP</span>
-      <h2 id="free-calculators-heading" style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(30px,3.8vw,44px);line-height:1.06;margin:10px 0 14px">Instant SEO, GEO, Deliverability &amp; Pricing Calculators.</h2>
-      <div class="grid" style="margin:0">
+    <section id="flagship" class="section">
+      <span class="eyebrow">01 &middot; FLAGSHIP CLOUDFLARE EDGE PLATFORM</span>
+      <h2>StoreDoctor AI &amp; 48-Hour Shopify Remediation.</h2>
+      <div class="grid-3">
         <article class="card">
           <div>
-            <span class="tag" style="background:#e6f4ee;color:#0b6e4f">AI SEARCH · GEO</span>
-            <h2>llms.txt &amp; AI Crawler Builder</h2>
-            <p>Generate a spec-compliant <code>/llms.txt</code> manifest and RFC-9309 <code>robots.txt</code> rules for ChatGPT Search, Perplexity, Claude &amp; GPTBot.</p>
-          </div>
-          <div class="actions"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">100% Free</span><a class="btn" href="./llms-txt-generator.html">Open Generator &rarr;</a></div>
-        </article>
-        <article class="card">
-          <div>
-            <span class="tag" style="background:#eaf0ff;color:#1447e6">EMAIL DELIVERABILITY</span>
-            <h2>SPF, DMARC &amp; BIMI Generator</h2>
-            <p>Build valid DNS TXT records with automatic RFC-7208 10-lookup counting for Google Workspace, M365, Klaviyo, SendGrid &amp; Shopify.</p>
-          </div>
-          <div class="actions"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">100% Free</span><a class="btn" href="./spf-dmarc-dns-record-generator.html">Open Generator &rarr;</a></div>
-        </article>
-        <article class="card">
-          <div>
-            <span class="tag" style="background:#fef3c7;color:#92400e">ECOMMERCE &amp; CREATOR MATH</span>
-            <h2>Stripe, PayPal &amp; Etsy Fee Calculator</h2>
-            <p>Penny-exact forward &amp; reverse pricing math across Stripe, PayPal, Shopify, Gumroad &amp; Etsy (including the $100 Offsite Ads cap).</p>
-          </div>
-          <div class="actions"><span style="font-family:'JetBrains Mono',monospace;font-size:13px;font-weight:600">100% Free</span><a class="btn" href="./stripe-paypal-etsy-fee-calculator.html">Open Calculator &rarr;</a></div>
-        </article>
-        <article class="card">
-          <div>
-            <span class="tag" style="background:#f3e8ff;color:#6b21a8">TECHNICAL SEO, SAAS &amp; AI CODING</span>
-            <h2>SERP/OG, SaaS &amp; AI Rules Suite</h2>
-            <p>Preview Google SERP &amp; <code>robots.txt</code> rules, stress-test SaaS LTV:CAC, or convert <code>.cursorrules</code> &harr; <code>CLAUDE.md</code> &amp; <code>AGENTS.md</code> locally.</p>
+            <span class="tag">0 MS CLOUDFLARE EDGE</span>
+            <h3>StoreDoctor Auto-Compiler</h3>
+            <p>Audit any store in 5 seconds and compile custom <code>/llms.txt</code>, GMC Shipping/Return JSON-LD, and WCAG 2.2 AA Liquid fixes.</p>
           </div>
           <div class="actions">
-            <a class="btn alt" href="./og-meta-robots-preview-checker.html">OG/Robots</a>
-            <a class="btn alt" href="./saas-pricing-margin-calculator.html">SaaS Math</a>
-            <a class="btn alt" href="./n8n-webhook-dedup-generator.html">n8n Dedup JSON</a>
-            <a class="btn" href="./cursorrules-to-claude-md-converter.html">.cursorrules &rarr; CLAUDE.md</a>
+            <span class="price-tag">Free / $29 pack</span>
+            <a class="btn primary" href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener">Open Scanner &rarr;</a>
+          </div>
+        </article>
+        <article class="card featured">
+          <div>
+            <span class="tag neutral">RECOMMENDED &middot; UNDER NDA</span>
+            <h3>48h Turnkey Sprint</h3>
+            <p>Done-for-you OS 2.0 Liquid remediation on an unpublished duplicate theme with Rich Results &amp; axe-core verification logs.</p>
+          </div>
+          <div class="actions">
+            <span class="price-tag">$250 flat</span>
+            <a class="btn" href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">Book $250 Sprint &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">AGENCIES &amp; n8n OPS</span>
+            <h3>Agency Watchdog &amp; n8n Rescue</h3>
+            <p>Weekly compliance monitoring for up to 25 client stores ($199/mo), or 48h production n8n webhook/Airtable rescue ($350 flat).</p>
+          </div>
+          <div class="actions">
+            <span class="price-tag">$199/mo &middot; $350</span>
+            <a class="btn alt" href="./shopify-shield.html">View Scope &rarr;</a>
           </div>
         </article>
       </div>
     </section>
 
-    <section aria-labelledby="dev-ecosystem-heading" style="margin-bottom:52px">
-      <span class="eyebrow" style="color:#0b6e4f">FOR DEVELOPERS, AGENCIES &amp; AI AGENTS</span>
-      <h2 id="dev-ecosystem-heading" style="font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(32px,4vw,46px);line-height:1.06;margin:10px 0 12px">Cloud APIs, Local MCP Server &amp; n8n Automation Workflows.</h2>
-      <p class="sub" style="margin-bottom:22px">Run the same zero-browser SEO, Shopify, GDPR, Security Headers &amp; B2B contact audits programmatically in bulk from Apify, Claude Desktop, Cursor, or n8n.</p>
-      <div class="grid" style="margin:0">
+    <section id="pro-suite" class="section">
+      <span class="eyebrow">02 &middot; ANTI-SUBSCRIPTION BROWSER STUDIO (100% LOCAL RAM)</span>
+      <h2>Six Zero-Upload Desktop-Grade Apps for Privacy, Legal &amp; Publishing.</h2>
+      <div class="grid-2">
         <article class="card">
           <div>
-            <span class="tag" style="background:#e6f4ee;color:#0b6e4f">APIFY STORE · 9 BULK AUDIT ACTORS</span>
-            <h2>Zero-Browser Bulk Audit APIs</h2>
-            <p>Pay-Per-Event cloud APIs (billed only on successful audits; compatible with Apify&rsquo;s $5/mo free tier).</p>
+            <span class="tag neutral">PDF &amp; AI PRIVACY</span>
+            <h3>VeilMark</h3>
+            <p>True pixel burn-in PDF redactor + Reversible AI PII Vault for ChatGPT &amp; Claude.</p>
             <ul>
-              <li><a href="https://apify.com/lunastudio/shopify-gmc-eaa-auditor" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">Shopify GMC Schema, EU EAA &amp; LCP Auditor</a></li>
-              <li><a href="https://apify.com/lunastudio/og-robots-seo-bulk-auditor" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">OG, Meta, Canonical &amp; Robots.txt Bulk Auditor</a></li>
-              <li><a href="https://apify.com/lunastudio/gdpr-cookie-tracker-auditor" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">GDPR Pre-Consent Cookie &amp; Tracker Auditor</a></li>
-              <li><a href="https://apify.com/lunastudio/website-contact-social-extractor" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">Website Contact Email, Social &amp; Tech Stack Extractor</a></li>
-              <li><a href="https://apify.com/lunastudio/sitemap-broken-links-auditor" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">XML Sitemap &amp; Broken Links (404/500) Auditor</a></li>
-              <li><strong>GEO, Security, Tech Stack &amp; SaaS Pricing Suite:</strong> <a href="./llms-txt-generator.html" style="color:#0b6e4f;font-weight:600">Free llms.txt &amp; AI Crawler Generator &rarr;</a></li>
+              <li>Auto-detects SSN, IBAN, Luhn cards, EIN, emails &amp; API keys</li>
+              <li>Re-scans exports to verify 0 recoverable chars &amp; 0 metadata</li>
             </ul>
           </div>
           <div class="actions">
-            <a class="btn alt" href="https://rapidapi.com/MatiasCorrea-QgkuqNijU/api/lumastudio-web-audit-seo-geo-api" target="_blank" rel="noopener noreferrer">RapidAPI REST API</a>
-            <a class="btn" href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer" style="background:#0b6e4f;border-color:#0b6e4f">Browse Apify Store &rarr;</a>
+            <span class="price-tag">Free / $19 once</span>
+            <a class="btn" href="https://veilmark-studio.surge.sh/" target="_blank" rel="noopener">Launch VeilMark &rarr;</a>
           </div>
         </article>
-
         <article class="card">
           <div>
-            <span class="tag" style="background:#f3e8ff;color:#6b21a8">RAPIDAPI + n8n PACK + MCP SERVER</span>
-            <h2>REST API, Agency Automation &amp; AI Tools</h2>
-            <p>Connect our audit engines directly via RapidAPI REST endpoints, Claude Desktop/Cursor MCP, or n8n Cloud &amp; Self-Hosted pipelines.</p>
+            <span class="tag neutral">WCAG 2.2 + EU EAA + MV3</span>
+            <h3>A11yBrief</h3>
+            <p>Source-code accessibility auditor, Client PDF reports, Legal Statements &amp; Chrome/Edge Extension.</p>
             <ul>
-              <li><strong>RapidAPI REST API (Free 100/mo · Pro $9.99/mo):</strong> <a href="https://rapidapi.com/MatiasCorrea-QgkuqNijU/api/lumastudio-web-audit-seo-geo-api" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">LumaStudio Web Audit SEO/GEO &amp; Shopify API</a> — 8 zero-browser endpoints (Full Audit, Shopify GMC/EAA, GEO <code>llms.txt</code>, DNS/DMARC, Tech Stack, Fee Math, PII Redactor).</li>
-              <li><strong>n8n Agency Audit Pack ($29 once):</strong> 6 ready-to-import n8n v1.x JSON workflows + <a href="https://github.com/matiascorrea2024-star/n8n-agency-audit-workflows" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">free open-core GitHub starter</a>.</li>
-              <li><strong>Local MCP Server (MIT):</strong> <a href="https://github.com/matiascorrea2024-star/lumastudio-mcp-suite" target="_blank" rel="noopener noreferrer" style="color:var(--ink);font-weight:600">lumastudio-mcp-suite</a> — 0-dependency Node.js stdio MCP server with 8 SSRF-safe audit tools.</li>
+              <li>22 WCAG 2.2 AA &amp; EN 301 549 rules with before/after fixes</li>
+              <li>Includes 9-file Shopify OS 2.0 Liquid Fix Kit</li>
             </ul>
           </div>
           <div class="actions">
-            <a class="btn alt" href="https://github.com/matiascorrea2024-star/lumastudio-mcp-suite" target="_blank" rel="noopener noreferrer">MCP on GitHub</a>
-            <a class="btn" href="https://matiascorrea6.gumroad.com/l/scpml" target="_blank" rel="noopener noreferrer" style="background:#6b21a8;border-color:#6b21a8">Get 6 n8n Workflows ($29) &rarr;</a>
+            <span class="price-tag">Free / $29 once</span>
+            <a class="btn" href="https://a11ybrief.surge.sh/" target="_blank" rel="noopener">Launch A11yBrief &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">CONTRACT REDLINES</span>
+            <h3>ClauseDiff</h3>
+            <p>Local PDF &amp; DOCX contract comparison studio with automated Silent-Trap risk detection.</p>
+            <ul>
+              <li>Flags hidden edits to Net terms, liability caps, IP &amp; arbitration</li>
+              <li>1-click printable Redline PDF &amp; shareable HTML</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <span class="price-tag">Free / $29 once</span>
+            <a class="btn" href="https://clausediff.surge.sh/" target="_blank" rel="noopener">Launch ClauseDiff &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">PROPOSALS &amp; SOWS</span>
+            <h3>ScopeMint</h3>
+            <p>1-page interactive client proposals, milestone quotes &amp; defensive agency SOW clauses.</p>
+            <ul>
+              <li>4 agency presets (WCAG, Shopify CRO, SaaS MVP, Retainer)</li>
+              <li>Built-in Change-Order, IP carve-out &amp; Kill Fee clauses</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <span class="price-tag">Free / $29 once</span>
+            <a class="btn" href="https://scopemint.surge.sh/" target="_blank" rel="noopener">Launch ScopeMint &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">SHOPIFY GMC + MOBILE LCP</span>
+            <h3>MerchantSchema Guard</h3>
+            <p>Offline Shopify GMC schema auditor, bulk GS1 GTIN validator &amp; Mobile LCP Hero Preload Liquid generator.</p>
+          </div>
+          <div class="actions">
+            <span class="price-tag">Free / $19 Kit</span>
+            <a class="btn" href="https://merchantschema-guard.surge.sh/" target="_blank" rel="noopener">Launch Guard &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">AMAZON KDP PUBLISHING</span>
+            <h3>KDP Royalty &amp; Trim Helper</h3>
+            <p>Offline Amazon KDP paperback &amp; Kindle royalty calculator, exact spine math &amp; 300 DPI cover specs.</p>
+          </div>
+          <div class="actions">
+            <span class="price-tag">100% Free</span>
+            <a class="btn" href="https://kdproyalty-calc.surge.sh/" target="_blank" rel="noopener">Launch Calculator &rarr;</a>
+          </div>
+        </article>
+      </div>
+
+      <div class="bundle">
+        <div>
+          <span class="eyebrow" style="color:#6ee7b7;">FOUNDER &amp; AGENCY BUNDLE &middot; SAVE $57</span>
+          <h3>All 4 Lifetime Pro Licenses for $49 Once.</h3>
+          <p style="margin:0;color:#cbd5e1;">VeilMark Pro ($19) + A11yBrief Pro ($29) + ClauseDiff Pro ($29) + ScopeMint Pro ($29) &mdash; $106 value for a single $49 payment. Zero monthly bills.</p>
+        </div>
+        <div class="bundle-box">
+          <div style="font-family:'JetBrains Mono',monospace;font-size:12px;color:#94a3b8;text-decoration:line-through;">$106 separate</div>
+          <div style="font-family:'Instrument Serif',Georgia,serif;font-size:52px;line-height:1.1;margin:4px 0 14px;">$49 <span style="font-size:16px;font-family:'Plus Jakarta Sans',sans-serif;">lifetime</span></div>
+          <a class="btn full" style="background:#ffffff;color:#0e1116;border-color:#ffffff;" href="https://matiascorrea6.gumroad.com/l/pirmr" target="_blank" rel="noopener">Get All-Access Bundle &rarr;</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="free-tools" class="section">
+      <span class="eyebrow">03 &middot; FREE BROWSER-LOCAL MICRO-TOOLS</span>
+      <h2>Instant SEO, GEO, Deliverability, n8n &amp; Margin Calculators.</h2>
+      <div class="grid-3">
+        <article class="card">
+          <div><span class="tag">AI SEARCH &middot; GEO</span><h3>llms.txt Generator</h3><p>Compile spec-compliant <code>/llms.txt</code> and RFC-9309 <code>robots.txt</code> rules for ChatGPT Search, Perplexity &amp; Claude.</p></div>
+          <div class="actions"><span class="price-tag">Free</span><a class="btn alt" href="./llms-txt-generator.html">Open &rarr;</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag">n8n AUTOMATION</span><h3>n8n Webhook Dedup JSON</h3><p>Generate production idempotent n8n v1.x deduplication &amp; Upsert workflows in 1 click.</p></div>
+          <div class="actions"><span class="price-tag">Free</span><a class="btn alt" href="./n8n-webhook-dedup-generator.html">Open &rarr;</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag">AI CODING RULES</span><h3>.cursorrules &rarr; CLAUDE.md</h3><p>Convert coding agent rule files across Cursor, Claude Code, Codex &amp; AGENTS.md locally.</p></div>
+          <div class="actions"><span class="price-tag">Free</span><a class="btn alt" href="./cursorrules-to-claude-md-converter.html">Open &rarr;</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag neutral">EMAIL DNS</span><h3>SPF, DMARC &amp; BIMI</h3><p>Valid DNS TXT builder with automatic RFC-7208 10-lookup counting.</p></div>
+          <div class="actions"><span class="price-tag">Free</span><a class="btn alt" href="./spf-dmarc-dns-record-generator.html">Open &rarr;</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag neutral">PRICING MATH</span><h3>Stripe, PayPal &amp; Etsy Fees</h3><p>Penny-exact forward &amp; reverse fee math across Stripe, PayPal, Shopify &amp; Gumroad.</p></div>
+          <div class="actions"><span class="price-tag">Free</span><a class="btn alt" href="./stripe-paypal-etsy-fee-calculator.html">Open &rarr;</a></div>
+        </article>
+        <article class="card">
+          <div><span class="tag neutral">SEO &amp; SAAS</span><h3>OG/Robots, SaaS &amp; GDPR</h3><p>Preview Google SERP/robots, stress-test SaaS LTV:CAC, or audit GDPR consent checklists.</p></div>
+          <div class="actions">
+            <a class="btn alt" href="./og-meta-robots-preview-checker.html">OG</a>
+            <a class="btn alt" href="./saas-pricing-margin-calculator.html">SaaS</a>
+            <a class="btn alt" href="./gdpr-cookie-consent-audit-checklist.html">GDPR</a>
           </div>
         </article>
       </div>
     </section>
 
-    <footer>
-      <span>LumaStudio · Independent Local-First Software · Zero Tracking, Zero File Uploads.</span>
-      <span>Contact: <a href="mailto:support@lumagoods.store" style="color:var(--ink);text-decoration:underline">support@lumagoods.store</a></span>
-    </footer>
+    <section id="cloud-apis" class="section">
+      <span class="eyebrow">04 &middot; CLOUD DATA APIS, MCP &amp; WORKFLOWS</span>
+      <h2>25 Apify Cloud Actors, RapidAPI REST Hub &amp; Open MCP Server.</h2>
+      <div class="grid-2">
+        <article class="card">
+          <div>
+            <span class="tag">APIFY STORE &middot; PAY-PER-EVENT</span>
+            <h3>LunaStudio Cloud Data Actors</h3>
+            <p>Zero-browser cloud scrapers and technical auditors billed only on successful events (compatible with Apify's $5/mo free tier).</p>
+            <ul>
+              <li>Shopify GMC Schema, EU EAA &amp; LCP Auditor</li>
+              <li>Job Board ATS &amp; Remote Jobs Multi-Board Aggregators</li>
+              <li>GitHub Repo Lead Scraper &amp; YouTube Channel RSS Extractor</li>
+              <li>GDPR Cookie Tracker &amp; Sitemap Broken Links Auditors</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn alt" href="https://rapidapi.com/MatiasCorrea-QgkuqNijU/api/lumastudio-web-audit-seo-geo-api" target="_blank" rel="noopener">RapidAPI REST</a>
+            <a class="btn primary" href="https://apify.com/lunastudio" target="_blank" rel="noopener">Browse Apify Store &rarr;</a>
+          </div>
+        </article>
+        <article class="card">
+          <div>
+            <span class="tag neutral">n8n PACKS &amp; LOCAL MCP</span>
+            <h3>Automation Packs &amp; Open-Source MCP</h3>
+            <p>Import ready-to-run n8n agency pipelines or connect our MIT local MCP server directly to Claude Desktop &amp; Cursor.</p>
+            <ul>
+              <li><strong>n8n Agency Audit &amp; Dedup Pack ($29 once):</strong> 6 production JSON workflows on Gumroad</li>
+              <li><strong>Local MCP Server (MIT):</strong> <code>lumastudio-mcp-suite</code> &mdash; 8 SSRF-safe Node.js audit tools</li>
+              <li><strong>18 Digital Developer Packs:</strong> complete Gumroad catalog</li>
+            </ul>
+          </div>
+          <div class="actions">
+            <a class="btn alt" href="https://github.com/matiascorrea2024-star/lumastudio-mcp-suite" target="_blank" rel="noopener">MCP on GitHub</a>
+            <a class="btn" href="https://matiascorrea6.gumroad.com/l/rmkkjr" target="_blank" rel="noopener">Get n8n Pack ($29) &rarr;</a>
+          </div>
+        </article>
+      </div>
+    </section>
   </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-row">
+      <div><strong>LunaStudio</strong> &middot; Independent Software &amp; Shopify Engineering &middot; San Lorenzo, Santa Fe 2200, Argentina</div>
+      <div class="footer-links">
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/" target="_blank" rel="noopener">StoreDoctor AI</a>
+        <a href="https://storedoctor.storedoctor-ai.workers.dev/sprint" target="_blank" rel="noopener">48h Sprint ($250)</a>
+        <a href="mailto:matiascorrea2024@gmail.com">matiascorrea2024@gmail.com</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
