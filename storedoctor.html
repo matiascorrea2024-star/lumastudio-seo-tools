@@ -43,7 +43,7 @@
     <div class="wrap nav">
       <a class="brand" href="./index.html">StoreDoctor AI <span class="pill">EDGE CDN · INSTANT LOAD</span></a>
       <div style="display:flex;gap:10px;flex-wrap:wrap;">
-        <a class="btn alt" href="https://lumastudio-api-hub.onrender.com/directory" target="_blank" rel="noopener">25+ Audited Brands</a>
+        <a class="btn alt" href="https://lumastudio-api-hub.onrender.com/directory" target="_blank" rel="noopener">75+ Audited Brands</a>
         <a class="btn primary" href="./shopify-shield.html">Turnkey Sprint ($290–$350)</a>
       </div>
     </div>
@@ -64,11 +64,12 @@
       </form>
       <div class="samples">
         <span style="color:var(--muted);padding:4px 0;">Test live now:</span>
+        <button type="button" onclick="runScan('ridge.com')">ridge.com (51)</button>
+        <button type="button" onclick="runScan('bombas.com')">bombas.com (51)</button>
+        <button type="button" onclick="runScan('hexclad.com')">hexclad.com (62)</button>
+        <button type="button" onclick="runScan('peakdesign.com')">peakdesign.com (65)</button>
+        <button type="button" onclick="runScan('gymshark.com')">gymshark.com (68)</button>
         <button type="button" onclick="runScan('orbitkey.com')">orbitkey.com</button>
-        <button type="button" onclick="runScan('bellroy.com')">bellroy.com</button>
-        <button type="button" onclick="runScan('gymshark.com')">gymshark.com</button>
-        <button type="button" onclick="runScan('allbirds.com')">allbirds.com</button>
-        <button type="button" onclick="runScan('cheak.com')">cheak.com</button>
       </div>
       <div id="statusMsg" style="margin-top:12px;font-size:14px;color:var(--muted);"></div>
     </section>
@@ -91,6 +92,7 @@
         <a id="btnSub199" class="btn alt" href="#" target="_blank" rel="noopener">Agency Unlimited 25 Stores ($199/mo)</a>
         <a id="btnPayoneer" class="btn alt" href="./shopify-shield.html">Done-For-You Install ($290–$350 Payoneer ACH)</a>
       </div>
+      <p style="margin:10px 0 0;font-size:12.5px;color:var(--muted);">No PayPal account required &mdash; pay directly by Visa, Mastercard, Amex, or PayPal. Verified IPN unlocks instant download automatically. Duplicate-theme safe.</p>
     </section>
 
     <section class="box">
@@ -100,12 +102,26 @@
         <input name="b" type="text" placeholder="Competitor B (e.g. bellroy.com)" required />
         <button class="btn" type="submit">Launch Live Battle Card &rarr;</button>
       </form>
+      <div class="samples">
+        <span style="color:var(--muted);padding:4px 0;">Popular live battles:</span>
+        <a href="https://lumastudio-api-hub.onrender.com/vs/peakdesign.com/nomadgoods.com" target="_blank" rel="noopener">Peak Design vs Nomad</a>
+        <a href="https://lumastudio-api-hub.onrender.com/vs/carawayhome.com/hexclad.com" target="_blank" rel="noopener">Caraway vs HexClad</a>
+        <a href="https://lumastudio-api-hub.onrender.com/vs/vuoriclothing.com/gymshark.com" target="_blank" rel="noopener">Vuori vs Gymshark</a>
+        <a href="https://lumastudio-api-hub.onrender.com/vs/keychron.com/nuphy.com" target="_blank" rel="noopener">Keychron vs NuPhy</a>
+        <a href="https://lumastudio-api-hub.onrender.com/vs/orbitkey.com/bellroy.com" target="_blank" rel="noopener">Orbitkey vs Bellroy</a>
+      </div>
       <div style="margin-top:18px;background:#111315;border-radius:10px;padding:14px;">
         <div style="font-family:'JetBrains Mono',monospace;font-size:11px;color:#6ee7b7;margin-bottom:8px;">LIVE DEMO — CHATGPT SHOPPING &amp; EU EAA BRAND BATTLE (REAL RENDERED FOOTAGE)</div>
         <video controls preload="metadata" playsinline muted style="width:100%;max-height:420px;border-radius:8px;background:#000;display:block;">
           <source src="./storedoctor_battle_demo.mp4" type="video/mp4" />
         </video>
       </div>
+    </section>
+
+    <section class="box">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--accent);font-weight:600;">3. INSTALL AS AN OPEN AI AGENT SKILL (CLAUDE CODE · CURSOR · ANTIGRAVITY · CLINE)</div>
+      <p style="margin:8px 0 0;font-size:14px;color:var(--muted);">Run StoreDoctor audits directly inside your coding or ops agent with 4 open skills (<code>shopify-gmc-eu-eaa-auditor</code>, <code>llms-txt-chatgpt-shopping-compiler</code>, <code>b2b-lead-dns-contact-auditor</code>, <code>gdpr-cookie-broken-link-shield</code>):</p>
+      <div class="code-wrap"><pre>npx skills add matiascorrea2024-star/lumastudio-api-hub</pre></div>
     </section>
   </main>
 
