@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Free Idempotent n8n Webhook + Deduplication Workflow Generator | LumaStudio</title>
+  <meta name="description" content="Generate ready-to-import n8n JSON workflows with real-time webhook capture, scheduled API backfill, and idempotent Airtable or Supabase Upsert deduplication for Shopify, Gumroad, Stripe, and Lead Forms." />
+  <link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/n8n-webhook-dedup-generator.html" />
+  <style>
+    :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --text:#e6edf3; --muted:#8b949e; --accent:#2f81f7; --green:#238636; --amber:#d29922; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+    .wrap { max-width:980px; margin:0 auto; padding:28px 18px 64px; }
+    a { color:#58a6ff; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    header { margin-bottom:24px; }
+    .eyebrow { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:#58a6ff; font-weight:700; }
+    h1 { margin:6px 0 10px; font-size:clamp(26px,4vw,36px); line-height:1.18; }
+    .sub { color:var(--muted); max-width:740px; margin:0; }
+    .grid { display:grid; grid-template-columns:1fr 1.25fr; gap:18px; margin-top:22px; }
+    @media (max-width:780px) { .grid { grid-template-columns:1fr; } }
+    .card { background:var(--card); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    label { display:block; font-size:13px; font-weight:600; margin:12px 0 6px; color:#c9d1d9; }
+    label:first-child { margin-top:0; }
+    select, input[type="text"] { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--border); background:#0d1117; color:var(--text); font-size:14px; }
+    .row { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+    .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 16px; border-radius:8px; font-weight:600; font-size:14px; border:1px solid var(--border); cursor:pointer; background:#21262d; color:var(--text); }
+    .btn.primary { background:var(--green); border-color:#2ea043; color:#fff; }
+    .btn.blue { background:var(--accent); border-color:#388bfd; color:#fff; }
+    .btn:hover { filter:brightness(1.08); text-decoration:none; }
+    pre { margin:0; padding:14px; background:#090d13; border:1px solid var(--border); border-radius:8px; overflow:auto; max-height:430px; font-size:12px; line-height:1.45; color:#d2e3fc; }
+    .cta-strip { margin-top:24px; display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    @media (max-width:780px) { .cta-strip { grid-template-columns:1fr; } }
+    .cta-box { background:#121822; border:1px solid #2b3a55; border-radius:12px; padding:16px; display:flex; flex-direction:column; justify-content:space-between; }
+    .cta-box h3 { margin:0 0 6px; font-size:16px; }
+    .cta-box p { margin:0 0 14px; font-size:13px; color:var(--muted); }
+    .tag { display:inline-block; font-size:11px; font-weight:700; padding:2px 8px; border-radius:99px; background:#1f2d42; color:#79c0ff; margin-bottom:8px; }
+    footer { margin-top:36px; padding-top:18px; border-top:1px solid var(--border); font-size:13px; color:var(--muted); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="eyebrow">LumaStudio Free Developer Utility · 100% Browser-Local</div>
+      <h1>Idempotent n8n Webhook + Deduplication JSON Generator</h1>
+      <p class="sub">Stop losing orders or creating duplicate rows when webhooks retry. Pick your source and destination below to generate a clean, importable n8n v1.x workflow with real-time webhook capture, scheduled API backfill, and Upsert matching on a unique transaction ID.</p>
+    </header>
+
+    <div class="grid">
+      <div class="card">
+        <label for="source">1. Event Source</label>
+        <select id="source">
+          <option value="shopify">Shopify Orders (orders/paid + REST backfill)</option>
+          <option value="gumroad">Gumroad Sales (Instant Ping + /v2/sales backfill)</option>
+          <option value="stripe">Stripe Checkout (checkout.session.completed + Events backfill)</option>
+          <option value="leadform">B2B Lead Webhook (Form POST + Email/Phone Dedup)</option>
+        </select>
+
+        <label for="dest">2. Idempotent Destination</label>
+        <select id="dest">
+          <option value="airtable">Airtable (Upsert matching unique external_id)</option>
+          <option value="supabase">Supabase / Postgres (ON CONFLICT DO UPDATE)</option>
+        </select>
+
+        <label for="webhookPath">3. Webhook Path</label>
+        <input id="webhookPath" type="text" value="shopify-orders-sync" />
+
+        <label for="tableName">4. Target Table Name</label>
+        <input id="tableName" type="text" value="Orders_Sync" />
+
+        <div class="row">
+          <button class="btn primary" id="downloadBtn" type="button">Download n8n .json</button>
+          <button class="btn" id="copyBtn" type="button">Copy JSON</button>
+        </div>
+        <p id="status" style="font-size:12px;color:#7ee787;margin:10px 0 0;"></p>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <strong style="font-size:13px;">Ready-to-Import n8n v1.x Blueprint</strong>
+          <span style="font-size:12px;color:var(--muted);">n8n Cloud &amp; Self-Hosted</span>
+        </div>
+        <pre id="output"></pre>
+      </div>
+    </div>
+
+    <section class="cta-strip" aria-label="Production Automation Upgrades">
+      <div class="cta-box">
+        <div>
+          <span class="tag">Instant ZIP · $29 One-Time</span>
+          <h3>6-Workflow n8n SaaS, GEO &amp; Deliverability Pack</h3>
+          <p>Ready-to-import workflows for AI Search (llms.txt), 75+ B2B tech-stack qualification, SaaS pricing diffs, DNS MX/SPF/DMARC checks, and RSS digests.</p>
+        </div>
+        <a class="btn primary" href="https://matiascorrea6.gumroad.com/l/rmkkjr" target="_blank" rel="noopener noreferrer">Get the 6-Workflow Pack ($29) &rarr;</a>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <span class="tag">Cloud Data APIs · Pay-Per-Event</span>
+          <h3>10+ Zero-Browser Apify Scrapers for n8n</h3>
+          <p>Feed live Greenhouse/Lever jobs, remote boards, GitHub leads, iOS App Store reviews, YouTube RSS, and Shopify audits straight into your HTTP Request nodes.</p>
+        </div>
+        <a class="btn blue" href="https://apify.com/lunastudio" target="_blank" rel="noopener noreferrer">Explore LunaStudio on Apify &rarr;</a>
+      </div>
+
+      <div class="cta-box">
+        <div>
+          <span class="tag">Done-For-You · 24-48h Turnaround</span>
+          <h3>Need a Broken n8n / Shopify Pipeline Fixed Fast?</h3>
+          <p>Fixed-price rescue sprint ($200 deposit via 1-click PayPal/Card or Payoneer USD ACH). We wire your real webhooks, test replay deduplication, and hand over clean code.</p>
+        </div>
+        <a class="btn" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/shopify-shield.html" target="_blank" rel="noopener noreferrer">Book 24-48h Rescue Sprint &rarr;</a>
+      </div>
+    </section>
+
+    <footer>
+      <span>Built by <a href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/">LumaStudio Tools</a> · <a href="https://lumastudio-api-hub.onrender.com/">StoreDoctor AI Diagnostics</a></span>
+      <span>Runs 100% locally in your browser. Zero credentials leave your machine.</span>
+    </footer>
+  </div>
+
+  <script>
+    const SRC_META = {
+      shopify: { label: 'Shopify Order', path: 'shopify-orders-sync', table: 'Shopify_Orders', apiUrl: 'https://YOUR_STORE.myshopify.com/admin/api/2026-01/orders.json?status=any&limit=50', idExpr: "String(s.id || s.order_id || '')" },
+      gumroad: { label: 'Gumroad Sale', path: 'gumroad-sale-ping', table: 'Gumroad_Sales', apiUrl: 'https://api.gumroad.com/v2/sales', idExpr: "String(s.sale_id || s.id || '')" },
+      stripe: { label: 'Stripe Checkout', path: 'stripe-checkout-sync', table: 'Stripe_Payments', apiUrl: 'https://api.stripe.com/v1/checkout/sessions?limit=50', idExpr: "String(s.id || s.data?.object?.id || '')" },
+      leadform: { label: 'B2B Lead', path: 'b2b-lead-intake', table: 'B2B_Leads', apiUrl: 'https://api.example.com/v1/leads?limit=50', idExpr: "String(s.email || s.phone || s.id || '').toLowerCase()" }
+    };
+
+    const $src = document.getElementById('source');
+    const $dest = document.getElementById('dest');
+    const $path = document.getElementById('webhookPath');
+    const $table = document.getElementById('tableName');
+    const $out = document.getElementById('output');
+    const $status = document.getElementById('status');
+
+    function buildWorkflow() {
+      const m = SRC_META[$src.value];
+      const whPath = ($path.value || m.path).trim().replace(/^\/+/, '');
+      const tbl = ($table.value || m.table).trim();
+      const isAirtable = $dest.value === 'airtable';
+
+      const destNode = isAirtable ? {
+        parameters: {
+          operation: 'upsert',
+          base: { __rl: true, value: '={{ $env.AIRTABLE_BASE_ID }}', mode: 'id' },
+          table: { __rl: true, value: tbl, mode: 'name' },
+          columns: { mappingMode: 'autoMapInputData', matchingColumns: ['external_id'] },
+          options: { typecast: true }
+        },
+        id: 'node-dest-upsert',
+        name: 'Airtable Upsert (by external_id)',
+        type: 'n8n-nodes-base.airtable',
+        typeVersion: 2.1,
+        position: [1000, 320]
+      } : {
+        parameters: {
+          operation: 'upsert',
+          schema: { __rl: true, value: 'public', mode: 'list' },
+          table: { __rl: true, value: tbl, mode: 'name' },
+          columns: { mappingMode: 'autoMapInputData', matchingColumns: ['external_id'] }
+        },
+        id: 'node-dest-upsert',
+        name: 'Supabase / Postgres Upsert (by external_id)',
+        type: 'n8n-nodes-base.postgres',
+        typeVersion: 2.5,
+        position: [1000, 320]
+      };
+
+      const wf = {
+        name: `${m.label} -> ${tbl} (Idempotent Webhook + Backfill)`,
+        nodes: [
+          {
+            parameters: { httpMethod: 'POST', path: whPath, responseMode: 'onReceived', options: {} },
+            id: 'node-webhook',
+            name: `${m.label} Instant Webhook`,
+            type: 'n8n-nodes-base.webhook',
+            typeVersion: 2,
+            position: [240, 200],
+            webhookId: whPath
+          },
+          {
+            parameters: { rule: { interval: [{ field: 'hours', hoursInterval: 1 }] } },
+            id: 'node-schedule',
+            name: 'Hourly Backfill Trigger',
+            type: 'n8n-nodes-base.scheduleTrigger',
+            typeVersion: 1.2,
+            position: [240, 440]
+          },
+          {
+            parameters: { url: m.apiUrl, options: { timeout: 20000 } },
+            id: 'node-backfill',
+            name: `Fetch Recent ${m.label}s`,
+            type: 'n8n-nodes-base.httpRequest',
+            typeVersion: 4.2,
+            position: [480, 440]
+          },
+          {
+            parameters: {
+              jsCode: `const seen = new Set();\nconst out = [];\nfor (const item of $input.all()) {\n  const raw = item.json || {};\n  const rows = Array.isArray(raw.orders) ? raw.orders : Array.isArray(raw.sales) ? raw.sales : Array.isArray(raw.data) ? raw.data : [raw.body || raw];\n  for (const s of rows) {\n    const external_id = ${m.idExpr}.trim();\n    if (!external_id || seen.has(external_id)) continue;\n    seen.add(external_id);\n    out.push({ json: { external_id, email: String(s.email || s.customer_email || '').toLowerCase(), amount: Number(s.total_price ?? s.price ?? s.amount_total ?? 0), created_at: s.created_at || s.sale_timestamp || new Date().toISOString(), synced_at: new Date().toISOString() } });\n  }\n}\nreturn out;`
+            },
+            id: 'node-normalize',
+            name: 'Normalize & Deduplicate Batch',
+            type: 'n8n-nodes-base.code',
+            typeVersion: 2,
+            position: [740, 320]
+          },
+          destNode
+        ],
+        connections: {
+          [`${m.label} Instant Webhook`]: { main: [[{ node: 'Normalize & Deduplicate Batch', type: 'main', index: 0 }]] },
+          'Hourly Backfill Trigger': { main: [[{ node: `Fetch Recent ${m.label}s`, type: 'main', index: 0 }]] },
+          [`Fetch Recent ${m.label}s`]: { main: [[{ node: 'Normalize & Deduplicate Batch', type: 'main', index: 0 }]] },
+          'Normalize & Deduplicate Batch': { main: [[{ node: destNode.name, type: 'main', index: 0 }]] }
+        },
+        active: false,
+        settings: { executionOrder: 'v1' }
+      };
+      return JSON.stringify(wf, null, 2);
+    }
+
+    function render() { $out.textContent = buildWorkflow(); }
+    $src.addEventListener('change', () => {
+      $path.value = SRC_META[$src.value].path;
+      $table.value = SRC_META[$src.value].table;
+      render();
+    });
+    [$dest, $path, $table].forEach(el => el.addEventListener('input', render));
+    render();
+
+    document.getElementById('copyBtn').addEventListener('click', async () => {
+      await navigator.clipboard.writeText($out.textContent);
+      $status.textContent = 'Copied valid n8n workflow JSON to clipboard.';
+    });
+    document.getElementById('downloadBtn').addEventListener('click', () => {
+      const blob = new Blob([$out.textContent], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `${($path.value || 'n8n-idempotent-workflow').trim()}.json`;
+      a.click();
+      $status.textContent = 'Downloaded .json — import directly in n8n via (...) -> Import from File.';
+    });
+  </script>
+</body>
+</html>
