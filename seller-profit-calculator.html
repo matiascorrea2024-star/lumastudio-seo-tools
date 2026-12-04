@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 Seller Profit &amp; Break-Even ROAS Calculator: Amazon FBA vs Shopify vs Etsy vs TikTok Shop · LunaStudio</title>
+<meta name="description" content="Compare real net profit, FBA fees, Etsy Offsite Ads, Shopify payment gateways, and Break-Even ROAS / ACoS side by side across Amazon FBA, Shopify, Etsy, and TikTok Shop. Free, instant, zero signup.">
+<link rel="canonical" href="https://matiascorrea2024-star.github.io/lumastudio-seo-tools/seller-profit-calculator.html">
+<meta property="og:title" content="2026 Multi-Marketplace Seller Profit &amp; Break-Even ROAS Calculator">
+<meta property="og:description" content="Amazon FBA vs Shopify vs Etsy vs TikTok Shop: see real unit profit, monthly impact, and Break-Even ROAS before spending on ads.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"LunaStudio Multi-Marketplace Seller Profit & Break-Even ROAS Calculator","applicationCategory":"BusinessApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"url":"https://matiascorrea2024-star.github.io/lumastudio-seo-tools/seller-profit-calculator.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do you calculate Break-Even ROAS for Shopify or TikTok ads?","acceptedAnswer":{"@type":"Answer","text":"Break-Even ROAS equals 1 divided by your pre-ad contribution margin. If a $39.99 product leaves $20.00 (50%) after COGS, shipping, and payment fees, your Break-Even ROAS is 2.00x. Any ad campaign below 2.00x loses money on every order."}},{"@type":"Question","name":"How much does Amazon FBA take on a $29.99 item in 2026?","acceptedAnswer":{"@type":"Answer","text":"On a standard 1 lb Home & Kitchen product at $29.99, Amazon charges a 15% referral fee ($4.50), ~$5.40 FBA fulfillment fee, plus ~$0.35 monthly storage — roughly 34% before product cost and PPC ads."}},{"@type":"Question","name":"Why does Etsy profit drop sharply on Offsite Ads orders?","acceptedAnswer":{"@type":"Answer","text":"In addition to the $0.20 listing fee, 6.5% transaction fee, and 3% + $0.25 payment processing, Etsy charges a 15% (or 12% above $10K/yr) Offsite Ads fee whenever a buyer clicks an Etsy-placed ad."}}]}</script>
+<style>
+:root{--bg:#F5F7FA;--surface:#FFFFFF;--alt:#F8FAFC;--ink:#111827;--muted:#64748B;--brand:#2563EB;--brand-h:#1D4ED8;--brand-soft:#DBEAFE;--ok:#16A34A;--ok-soft:#DCFCE7;--warn:#D97706;--bad:#DC2626;--bad-soft:#FEE2E2;--border:#E5E7EB;--border-s:#CBD5E1;--premium:#0B1220;--pcard:#131D33;--pborder:rgba(255,255,255,.11);--sans:'Manrope',system-ui,-apple-system,sans-serif;--mono:'IBM Plex Mono',ui-monospace,monospace}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip;font-family:var(--sans);background:var(--bg);color:var(--ink);line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--brand-soft);color:var(--ink)}
+.mono,td.n{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border)}
+.topbar-in{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:60px;padding:8px 0;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:800;font-size:1rem;letter-spacing:-.02em}
+.brand-mark{width:30px;height:30px;border-radius:8px;background:var(--premium);color:#fff;display:grid;place-items:center}
+.nav{display:flex;gap:8px;flex-wrap:wrap}
+.nav a{padding:7px 12px;border-radius:99px;text-decoration:none;font-size:.84rem;font-weight:700;color:var(--muted)}
+.nav a:hover{color:var(--ink);background:var(--bg)}
+.nav a.cta-nav{background:var(--brand-soft);color:var(--brand)}
+.head{padding:22px 0 14px;display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:12px 20px}
+.head h1{margin:0 0 6px;font-size:clamp(1.45rem,3vw,2.05rem);font-weight:800;letter-spacing:-.03em;line-height:1.15}
+.head p{margin:0;color:var(--muted);max-width:66ch;font-size:.96rem}
+.pill-live{display:inline-flex;align-items:center;gap:7px;padding:6px 12px;border-radius:99px;background:#fff;border:1px solid var(--border);font-size:.8rem;font-weight:700;color:var(--muted)}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--ok)}
+.presets{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 16px}
+.presets span{font-size:.8rem;font-weight:700;color:var(--muted)}
+.pbtn{border:1px solid var(--border);background:#fff;color:var(--ink);font-family:var(--sans);font-size:.82rem;font-weight:700;padding:7px 12px;border-radius:99px;cursor:pointer}
+.pbtn:hover{border-color:var(--brand);color:var(--brand)}
+.pbtn.active{background:var(--ink);border-color:var(--ink);color:#fff}
+.compare{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:0 0 20px}
+@media(max-width:900px){.compare{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.compare{grid-template-columns:1fr}}
+.cc{background:#fff;border:1px solid var(--border);border-radius:14px;padding:15px;display:flex;flex-direction:column;gap:4px}
+.cc.best{border-color:var(--ok);background:#F6FEF9;box-shadow:0 8px 20px -10px rgba(22,163,74,.25)}
+.cc-top{display:flex;justify-content:space-between;align-items:center;font-size:.86rem;font-weight:800}
+.win{font-size:.7rem;font-weight:800;color:var(--ok);background:var(--ok-soft);padding:2px 8px;border-radius:99px}
+.cc-val{font-family:var(--mono);font-size:1.45rem;font-weight:700}
+.cc-meta{font-size:.77rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:20px;align-items:start}
+@media(max-width:900px){.grid{grid-template-columns:1fr}}
+.panel{background:#fff;border:1px solid var(--border);border-radius:16px;padding:20px}
+.phead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--border)}
+.phead h2{margin:0;font-size:1rem;font-weight:800}
+.seg{display:inline-flex;background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:none;background:transparent;color:var(--muted);font-family:var(--sans);font-size:.8rem;font-weight:700;padding:7px 10px;border-radius:7px;cursor:pointer}
+.seg button.active{background:#fff;color:var(--ink);box-shadow:0 1px 2px rgba(15,23,42,.08)}
+.field{margin-bottom:13px}
+.field label{display:flex;justify-content:space-between;font-size:.83rem;font-weight:700;margin-bottom:5px}
+.field label span{font-weight:600;color:var(--muted);font-size:.77rem}
+.iw{position:relative;display:flex;align-items:center}
+.pre,.suf{position:absolute;font-family:var(--mono);font-size:.9rem;font-weight:600;color:var(--muted);pointer-events:none}
+.pre{left:12px}.suf{right:12px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1px solid var(--border-s);border-radius:10px;background:#fff;color:var(--ink);font-family:var(--sans);font-size:.96rem;font-weight:600}
+input[type=number]{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.hp input{padding-left:30px}.hs input{padding-right:34px}
+input:focus,select:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.15)}
+.r2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:440px){.r2{grid-template-columns:1fr}}
+.sticky{position:sticky;top:74px}
+@media(max-width:900px){.sticky{position:static}}
+.vcard{background:#fff;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 10px 28px -8px rgba(15,23,42,.08)}
+.vhero{background:var(--premium);color:#fff;padding:20px}
+.vtop{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.vlab{font-size:.82rem;font-weight:700;color:#94A3B8}
+.st{padding:4px 10px;border-radius:99px;font-size:.76rem;font-weight:800}
+.st-ok{background:rgba(22,163,74,.2);color:#4ADE80;border:1px solid rgba(74,222,128,.35)}
+.st-mid{background:rgba(217,119,6,.2);color:#FBBF24;border:1px solid rgba(251,191,36,.35)}
+.st-bad{background:rgba(220,38,38,.24);color:#F87171;border:1px solid rgba(248,113,113,.4)}
+.vamt{font-family:var(--mono);font-size:clamp(2rem,4.5vw,2.6rem);font-weight:700;line-height:1.1;margin:2px 0 8px}
+.vsub{font-size:.85rem;color:#CBD5E1;display:flex;flex-wrap:wrap;gap:8px 16px}
+.vsub b{color:#fff;font-family:var(--mono)}
+.mstrip{margin-top:14px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid var(--pborder);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.mqty{display:inline-flex;gap:4px;margin-top:5px}
+.qchip{border:1px solid rgba(255,255,255,.16);background:transparent;color:#CBD5E1;font-family:var(--mono);font-size:.73rem;font-weight:600;padding:3px 8px;border-radius:6px;cursor:pointer}
+.qchip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+.mtot{font-family:var(--mono);font-size:1.25rem;font-weight:700}
+.vbody{padding:18px 20px 20px}
+.sbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#E2E8F0;gap:2px;margin:8px 0 10px}
+.sseg{height:100%;transition:width 200ms ease}
+.sp{background:var(--brand)}.ss{background:var(--warn)}.sc{background:#64748B}.sn{background:var(--ok)}.sl{background:var(--bad)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.76rem;color:var(--muted);margin-bottom:14px}
+.leg span{display:inline-flex;align-items:center;gap:5px}
+.ld{width:8px;height:8px;border-radius:3px}
+.bk{width:100%;border-collapse:collapse;font-size:.89rem}
+.bk td{padding:8px 0;border-bottom:1px solid var(--border)}
+.bk td.n{text-align:right;font-weight:600;white-space:nowrap}
+.bk tr.neg td.n{color:var(--bad)}
+.bk tr.tot td{font-weight:800;border-top:1px solid var(--border-s);border-bottom:none;padding-top:10px}
+.solv{margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--brand-soft);color:#1E3A8A;font-size:.87rem}
+.solv.bad{background:var(--bad-soft);color:#7F1D1D}
+.pro{margin:28px 0;background:var(--premium);color:#fff;border-radius:18px;padding:26px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px;align-items:center}
+@media(max-width:860px){.pro{grid-template-columns:1fr;padding:20px}}
+.pro h2{margin:0 0 8px;font-size:clamp(1.25rem,2.4vw,1.6rem);font-weight:800;line-height:1.2}
+.pro p{margin:0 0 14px;color:#CBD5E1;font-size:.93rem}
+.acts{display:flex;flex-wrap:wrap;gap:10px 12px}
+.btnp{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 20px;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;font-size:.92rem;text-decoration:none}
+.btnp:hover{background:var(--brand-h)}
+.btns{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 16px;border-radius:10px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:.86rem;text-decoration:none}
+.prev{background:var(--pcard);border:1px solid var(--pborder);border-radius:14px;padding:16px}
+.prow{display:grid;grid-template-columns:1fr auto auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.06);font-size:.82rem}
+.prow:last-child{border-bottom:none}
+.ptag{font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px}
+.pt-ok{background:rgba(22,163,74,.2);color:#4ADE80}.pt-bad{background:rgba(220,38,38,.24);color:#F87171}.pt-warn{background:rgba(217,119,6,.22);color:#FBBF24}
+footer{border-top:1px solid var(--border);background:#fff;padding:24px 0 34px;margin-top:40px;color:var(--muted);font-size:.84rem}
+footer a{color:var(--muted);text-decoration:none;margin-right:16px}
+footer a:hover{color:var(--brand)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <a class="brand" href="./">
+      <span class="brand-mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m7 14 4-4 3 3 5-6"/></svg></span>
+      LunaStudio Tools
+    </a>
+    <nav class="nav">
+      <a href="./">All Tools</a>
+      <a href="./storedoctor.html">StoreDoctor AI</a>
+      <a href="./shopify-shield.html">Shopify Shield</a>
+      <a class="cta-nav" href="https://storedoctor.storedoctor-ai.workers.dev" rel="noopener">Free Shopify Audit &rarr;</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="head">
+    <div>
+      <h1>2026 Seller Profit &amp; Break-Even ROAS Calculator</h1>
+      <p>Enter one product and compare real unit profit, platform fees, FBA size-tier costs, Etsy Offsite Ads, and Break-Even ROAS / ACoS across Amazon FBA, Shopify, Etsy, and TikTok Shop.</p>
+    </div>
+    <div class="pill-live"><span class="dot"></span><span>2026 Fee Matrix · Zero Signup</span></div>
+  </section>
+
+  <div class="presets">
+    <span>Test real scenarios:</span>
+    <button type="button" class="pbtn active" data-p="dtc">$39.99 DTC Brand</button>
+    <button type="button" class="pbtn" data-p="fba">$29.99 Amazon FBA</button>
+    <button type="button" class="pbtn" data-p="etsy">$19.00 Etsy Offsite 15%</button>
+    <button type="button" class="pbtn" data-p="bleed">$14.99 Low-Ticket Trap</button>
+  </div>
+
+  <section class="compare" aria-live="polite" aria-label="4-Channel Live Comparison">
+    <div class="cc" id="c_amz"><div class="cc-top"><span>Amazon FBA</span><span class="win" id="w_amz" style="display:none">Top Net</span></div><div class="cc-val" id="v_amz">$0.00</div><div class="cc-meta" id="m_amz">Margin 0% · BE ACoS 0%</div></div>
+    <div class="cc" id="c_sh"><div class="cc-top"><span>Shopify</span><span class="win" id="w_sh" style="display:none">Top Net</span></div><div class="cc-val" id="v_sh">$0.00</div><div class="cc-meta" id="m_sh">Margin 0% · BE ROAS 0x</div></div>
+    <div class="cc" id="c_et"><div class="cc-top"><span>Etsy</span><span class="win" id="w_et" style="display:none">Top Net</span></div><div class="cc-val" id="v_et">$0.00</div><div class="cc-meta" id="m_et">Margin 0% · BE ROAS 0x</div></div>
+    <div class="cc" id="c_tt"><div class="cc-top"><span>TikTok Shop</span><span class="win" id="w_tt" style="display:none">Top Net</span></div><div class="cc-val" id="v_tt">$0.00</div><div class="cc-meta" id="m_tt">Margin 0% · BE ROAS 0x</div></div>
+  </section>
+
+  <div class="grid">
+    <section class="panel">
+      <div class="phead">
+        <h2>Unit Economics Inputs</h2>
+        <div class="seg" role="tablist" aria-label="Currency">
+          <button type="button" class="active" data-cur="USD">USD</button>
+          <button type="button" data-cur="EUR">EUR</button>
+          <button type="button" data-cur="GBP">GBP</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="focus">Channel to audit in detail</label>
+        <select id="focus">
+          <option value="amz">Amazon FBA (Referral + Fulfillment + Storage)</option>
+          <option value="sh" selected>Shopify (Payments / Gateway + Ads)</option>
+          <option value="et">Etsy (Listing + 6.5% + Payment + Offsite Ads)</option>
+          <option value="tt">TikTok Shop (6% Fee + Creator Affiliate %)</option>
+        </select>
+      </div>
+
+      <div class="r2">
+        <div class="field"><label for="price">Retail Price</label><div class="iw hp"><span class="pre sym">$</span><input id="price" type="number" step="0.01" value="39.99" min="0"></div></div>
+        <div class="field"><label for="cogs">Landed COGS <span>(FOB + freight)</span></label><div class="iw hp"><span class="pre sym">$</span><input id="cogs" type="number" step="0.01" value="11.50" min="0"></div></div>
+      </div>
+
+      <div class="r2">
+        <div class="field"><label for="ship">DTC Shipping Cost <span>(Shopify/Etsy/TT)</span></label><div class="iw hp"><span class="pre sym">$</span><input id="ship" type="number" step="0.01" value="4.80" min="0"></div></div>
+        <div class="field"><label for="cpa">Ad Spend / CPA <span>(per order)</span></label><div class="iw hp"><span class="pre sym">$</span><input id="cpa" type="number" step="0.01" value="6.00" min="0"></div></div>
+      </div>
+
+      <div class="r2">
+        <div class="field">
+          <label for="fba">Amazon FBA Tier</label>
+          <select id="fba">
+            <option value="3.22">Small Standard (4 oz · $3.22)</option>
+            <option value="5.40" selected>Large Standard (1 lb · $5.40)</option>
+            <option value="6.45">Large Standard (2 lb · $6.45)</option>
+            <option value="11.50">Large Bulky (+3 lb · $11.50)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="amzref">Amazon Referral Fee</label>
+          <select id="amzref">
+            <option value="0.08">Electronics / Computers (8%)</option>
+            <option value="0.12">Automotive / Tools (12%)</option>
+            <option value="0.15" selected>Home / Sports / Beauty / Toys (15%)</option>
+            <option value="0.17">Apparel &amp; Accessories (17%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="r2">
+        <div class="field">
+          <label for="etoff">Etsy Offsite Ads</label>
+          <select id="etoff">
+            <option value="0">Off (0%)</option>
+            <option value="0.15">On · Under $10K/yr (+15%)</option>
+            <option value="0.12">On · Over $10K/yr (+12%)</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="ttaff">TikTok Creator Affiliate <span>(%)</span></label>
+          <div class="iw hs"><input id="ttaff" type="number" step="1" value="10" min="0" max="50"><span class="suf">%</span></div>
+        </div>
+      </div>
+    </section>
+
+    <aside class="sticky" aria-live="polite">
+      <div class="vcard">
+        <div class="vhero">
+          <div class="vtop">
+            <span class="vlab" id="ftitle">Net Profit per Order · Shopify</span>
+            <span class="st st-ok" id="fpill">Profitable</span>
+          </div>
+          <div class="vamt" id="fnet">$0.00</div>
+          <div class="vsub">
+            <span>Net Margin: <b id="fmarg">0%</b></span>
+            <span>Break-Even ROAS: <b id="froas">0x</b></span>
+            <span>Break-Even ACoS: <b id="facos">0%</b></span>
+          </div>
+          <div class="mstrip">
+            <div>
+              <div style="font-size:.8rem;color:#CBD5E1" id="mcap">Monthly projection at <b>100</b> orders/mo</div>
+              <div class="mqty">
+                <button type="button" class="qchip" data-q="50">50/mo</button>
+                <button type="button" class="qchip active" data-q="100">100/mo</button>
+                <button type="button" class="qchip" data-q="300">300/mo</button>
+                <button type="button" class="qchip" data-q="1000">1K/mo</button>
+              </div>
+            </div>
+            <div class="mtot" id="mval">$0.00</div>
+          </div>
+        </div>
+
+        <div class="vbody">
+          <div style="font-size:.82rem;font-weight:700">Where every dollar of this order goes</div>
+          <div class="sbar">
+            <div class="sseg sp" id="b_fee" style="width:15%"></div>
+            <div class="sseg ss" id="b_ads" style="width:25%"></div>
+            <div class="sseg sc" id="b_cog" style="width:30%"></div>
+            <div class="sseg sn" id="b_net" style="width:30%"></div>
+          </div>
+          <div class="leg">
+            <span><i class="ld sp"></i>Platform/Payment <b class="mono" id="l_fee">0%</b></span>
+            <span><i class="ld ss"></i>Shipping + Ads <b class="mono" id="l_ads">0%</b></span>
+            <span><i class="ld sc"></i>COGS <b class="mono" id="l_cog">0%</b></span>
+            <span><i class="ld sn" id="ld_net"></i><em style="font-style:normal" id="ll_net">Net</em> <b class="mono" id="l_net">0%</b></span>
+          </div>
+          <table class="bk">
+            <tr><td>Retail price</td><td class="n" id="r_price"></td></tr>
+            <tr class="neg"><td>Platform + payment fees</td><td class="n" id="r_fee"></td></tr>
+            <tr class="neg"><td>Fulfillment / shipping</td><td class="n" id="r_ship"></td></tr>
+            <tr class="neg"><td>Paid ads / CPA</td><td class="n" id="r_cpa"></td></tr>
+            <tr class="neg"><td>Landed COGS</td><td class="n" id="r_cogs"></td></tr>
+            <tr class="tot"><td>Net profit per unit</td><td class="n" id="r_net"></td></tr>
+          </table>
+          <div class="solv" id="solv"></div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <section class="pro">
+    <div>
+      <h2>Running a Shopify store? Stop bleeding free Shopping traffic to broken schema &amp; slow mobile LCP</h2>
+      <p>Your margins look great on paper until Google Merchant Center disapproves your feed for missing <code>shippingDetails</code> / <code>returnPolicy</code> JSON-LD or mobile bounce kills paid ROAS. Run a free 10-second StoreDoctor Edge audit on any Shopify domain right now.</p>
+      <div class="acts">
+        <a class="btnp" href="https://storedoctor.storedoctor-ai.workers.dev" rel="noopener">Run Free StoreDoctor Audit &rarr;</a>
+        <a class="btns" href="https://matiascorrea6.gumroad.com/l/uwpowj" rel="noopener">Shopify GMC Liquid Kit · $19</a>
+      </div>
+      <div style="font-size:.79rem;color:#94A3B8;margin-top:10px">Zero monthly apps · Native OS 2.0 Liquid fixes · $29 Self-Serve Fix Pack or $250 48h Done-For-You Sprint.</div>
+    </div>
+    <div class="prev" aria-hidden="true">
+      <div style="display:flex;justify-content:space-between;font-size:.75rem;font-weight:700;color:#94A3B8;padding-bottom:9px;border-bottom:1px solid var(--pborder);margin-bottom:8px"><span>STOREDOCTOR EDGE · 5-IN-1 AUDIT</span><span>LIVE</span></div>
+      <div class="prow"><span>GMC Shipping &amp; Return JSON-LD</span><span class="mono" style="color:#F87171">Missing</span><span class="ptag pt-bad">Disapproved</span></div>
+      <div class="prow"><span>EU EAA / WCAG 2.2 AA Contrast</span><span class="mono" style="color:#FBBF24">4 issues</span><span class="ptag pt-warn">Fixable</span></div>
+      <div class="prow"><span>AI Shopping (/llms.txt + Bots)</span><span class="mono" style="color:#FBBF24">Missing</span><span class="ptag pt-warn">Zero GEO</span></div>
+      <div class="prow"><span>After Native Liquid Fix Pack</span><span class="mono" style="color:#4ADE80">94 / 100</span><span class="ptag pt-ok">Passed</span></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <a href="./">LunaStudio Hub</a>
+    <a href="./storedoctor.html">StoreDoctor AI</a>
+    <a href="./shopify-shield.html">Shopify Shield</a>
+    <a href="./stripe-paypal-etsy-fee-calculator.html">Stripe/PayPal Fee Math</a>
+    <a href="https://matiascorrea2024-star.github.io/numeros-claros/">Versión en Español (Mercado Libre y Amazon)</a>
+  </div>
+</footer>
+
+<script>
+const CUR={USD:{s:"$",l:"en-US"},EUR:{s:"€",l:"de-DE"},GBP:{s:"£",l:"en-GB"}};
+let cur="USD", qty=100;
+const $=id=>document.getElementById(id);
+const fmt=v=>(v<0?"− ":"")+CUR[cur].s+Math.abs(v).toLocaleString(CUR[cur].l,{minimumFractionDigits:2,maximumFractionDigits:2});
+
+function run(){
+  const p=+$("price").value||0, cogs=+$("cogs").value||0, ship=+$("ship").value||0, cpa=+$("cpa").value||0;
+  const fba=+$("fba").value||5.4, aref=+$("amzref").value||0.15, etoff=+$("etoff").value||0, ttaff=(+$("ttaff").value||10)/100;
+
+  const ch={
+    amz:{name:"Amazon FBA", fee:p>0?Math.max(0.30,p*aref):0, ful:p>0?(fba+0.35):0},
+    sh:{name:"Shopify", fee:p>0?(p*0.029+0.30):0, ful:ship},
+    et:{name:"Etsy", fee:p>0?(p*(0.065+0.03+etoff)+0.45):0, ful:ship},
+    tt:{name:"TikTok Shop", fee:p>0?(p*(0.06+ttaff)):0, ful:ship}
+  };
+  let best="sh", bestN=-1e9;
+  Object.entries(ch).forEach(([k,o])=>{
+    o.net=p-o.fee-o.ful-cpa-cogs;
+    o.marg=p?o.net/p:0;
+    const preAd=p-o.fee-o.ful-cogs;
+    o.acos=p?Math.max(0,preAd/p*100):0;
+    o.roas=preAd>0?(p/preAd):0;
+    if(o.net>bestN){bestN=o.net;best=k}
+  });
+  Object.entries(ch).forEach(([k,o])=>{
+    $("c_"+k).classList.toggle("best",k===best&&p>0);
+    $("w_"+k).style.display=(k===best&&p>0)?"inline-block":"none";
+    $("v_"+k).textContent=fmt(o.net);
+    $("v_"+k).style.color=o.net<0?"var(--bad)":"var(--ink)";
+    $("m_"+k).textContent=k==="amz"
+      ?("Margin "+(o.marg*100).toFixed(1)+"% · BE ACoS "+o.acos.toFixed(1)+"%")
+      :("Margin "+(o.marg*100).toFixed(1)+"% · BE ROAS "+(o.roas>0?o.roas.toFixed(2)+"x":"N/A"));
+  });
+
+  const fk=$("focus").value, f=ch[fk];
+  $("ftitle").textContent="Net Profit per Order · "+f.name;
+  $("fnet").textContent=fmt(f.net);
+  $("fnet").style.color=f.net<0?"#F87171":"#fff";
+  $("fmarg").textContent=(f.marg*100).toFixed(1)+"%";
+  $("froas").textContent=f.roas>0?(f.roas.toFixed(2)+"x"):"Unprofitable";
+  $("facos").textContent=f.acos.toFixed(1)+"%";
+  const mTot=f.net*qty;
+  $("mcap").innerHTML=(f.net<0?"Monthly loss":"Monthly profit")+" at <b>"+qty+"</b> orders/mo";
+  $("mval").textContent=fmt(mTot);
+  $("mval").style.color=mTot<0?"#F87171":"#4ADE80";
+
+  const pill=$("fpill");
+  if(f.marg>=0.22){pill.textContent="Healthy Margin";pill.className="st st-ok"}
+  else if(f.marg>=0){pill.textContent="Thin Margin";pill.className="st st-mid"}
+  else{pill.textContent="Losing Money";pill.className="st st-bad"}
+
+  const d=Math.max(p,f.fee+f.ful+cpa+cogs,1);
+  $("b_fee").style.width=(f.fee/d*100).toFixed(1)+"%";
+  $("b_ads").style.width=((f.ful+cpa)/d*100).toFixed(1)+"%";
+  $("b_cog").style.width=(cogs/d*100).toFixed(1)+"%";
+  $("b_net").style.width=(f.net>0?f.net/d*100:0).toFixed(1)+"%";
+  $("b_net").className="sseg "+(f.net<0?"sl":"sn");
+  $("l_fee").textContent=(p?f.fee/p*100:0).toFixed(1)+"%";
+  $("l_ads").textContent=(p?(f.ful+cpa)/p*100:0).toFixed(1)+"%";
+  $("l_cog").textContent=(p?cogs/p*100:0).toFixed(1)+"%";
+  $("l_net").textContent=(p?Math.abs(f.net)/p*100:0).toFixed(1)+"%";
+  $("ll_net").textContent=f.net<0?"Loss":"Net";
+  $("ld_net").className="ld "+(f.net<0?"sl":"sn");
+
+  $("r_price").textContent=fmt(p);
+  $("r_fee").textContent=fmt(-f.fee);
+  $("r_ship").textContent=fmt(-f.ful);
+  $("r_cpa").textContent=fmt(-cpa);
+  $("r_cogs").textContent=fmt(-cogs);
+  $("r_net").textContent=fmt(f.net);
+
+  const maxCpa=Math.max(0,p-f.fee-f.ful-cogs);
+  $("solv").innerHTML="On <b>"+f.name+"</b>, your maximum Break-Even CPA is <b>"+fmt(maxCpa)+"</b> (Break-Even ROAS <b>"+(f.roas>0?f.roas.toFixed(2)+"x":"N/A")+"</b>). Highest net channel right now: <b>"+ch[best].name+"</b> ("+fmt(ch[best].net)+"/order).";
+  $("solv").className="solv"+(f.net<0?" bad":"");
+}
+
+document.querySelectorAll("[data-cur]").forEach(b=>b.addEventListener("click",()=>{
+  cur=b.dataset.cur;
+  document.querySelectorAll("[data-cur]").forEach(x=>x.classList.toggle("active",x===b));
+  document.querySelectorAll(".sym").forEach(s=>s.textContent=CUR[cur].s);
+  run();
+}));
+document.querySelectorAll("[data-q]").forEach(b=>b.addEventListener("click",()=>{
+  qty=+b.dataset.q;
+  document.querySelectorAll("[data-q]").forEach(x=>x.classList.toggle("active",x===b));
+  run();
+}));
+document.querySelectorAll("[data-p]").forEach(b=>b.addEventListener("click",()=>{
+  document.querySelectorAll("[data-p]").forEach(x=>x.classList.toggle("active",x===b));
+  const k=b.dataset.p;
+  if(k==="dtc"){$("price").value=39.99;$("cogs").value=11.50;$("ship").value=4.80;$("cpa").value=6.00;$("focus").value="sh"}
+  else if(k==="fba"){$("price").value=29.99;$("cogs").value=8.90;$("ship").value=4.80;$("cpa").value=3.60;$("fba").value="5.40";$("focus").value="amz"}
+  else if(k==="etsy"){$("price").value=19.00;$("cogs").value=3.50;$("ship").value=3.20;$("cpa").value=0;$("etoff").value="0.15";$("focus").value="et"}
+  else if(k==="bleed"){$("price").value=14.99;$("cogs").value=6.20;$("ship").value=4.50;$("cpa").value=3.00;$("fba").value="5.40";$("focus").value="amz"}
+  run();
+}));
+document.querySelectorAll("input,select").forEach(e=>e.addEventListener("input",run));
+run();
+</script>
+</body>
+</html>
