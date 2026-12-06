@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "targets": {
+    "/shopify-shield.html": {
+      "targetKind": "existing-ui",
+      "projectId": "b2f3b7c6-60cf-4404-a439-6f21d63a67fb",
+      "activeDraftId": "3dc28b07-6200-4977-99f5-64da9810b6c9",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "shopify-shield.html"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "92e3b8a120a296d060ead06999a4f2d809d4d3df65a374df451411cc962fcd9e",
+        "shopify-shield.html": "a7f8818da055e9c7e720c9796b35c1d78a4dc2c48b811c0b871bcf2ea8e923b2"
+      },
+      "drafts": {
+        "3dc28b07-6200-4977-99f5-64da9810b6c9": {
+          "title": "LunaStudio 48h Turnkey Sprint ($250)",
+          "visualDirection": "Swiss Editorial Engineering (#F6F5F1 / #0A6847 / Instrument Serif)",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-04T19:19:48.205240+00:00"
+    },
+    "/index.html": {
+      "targetKind": "existing-ui",
+      "projectId": "b2f3b7c6-60cf-4404-a439-6f21d63a67fb",
+      "activeDraftId": "990b36db-77f1-4ffb-aeb2-790b4a7e1247",
+      "designSystemPath": ".superdesign/design-system.md",
+      "contextFiles": [
+        ".superdesign/design-system.md",
+        "index.html"
+      ],
+      "fingerprints": {
+        ".superdesign/design-system.md": "92e3b8a120a296d060ead06999a4f2d809d4d3df65a374df451411cc962fcd9e",
+        "index.html": "e60d9fb360d1c650cfdaa82e5dc914d62577b79a6cc5f60809ae093b0d38b4f5"
+      },
+      "drafts": {
+        "990b36db-77f1-4ffb-aeb2-790b4a7e1247": {
+          "title": "LunaStudio Engineering & Tools Hub",
+          "visualDirection": "Swiss Editorial Engineering (#F6F5F1 / #0A6847 / Instrument Serif)",
+          "currentVersion": 1
+        }
+      },
+      "updatedAt": "2026-12-04T19:19:48.205684+00:00"
+    }
+  }
+}
