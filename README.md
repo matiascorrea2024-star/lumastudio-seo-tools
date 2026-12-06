@@ -5,7 +5,7 @@ Zero-backend, privacy-first browser utilities and Shopify OS 2.0 / AI Search (GE
 - **Live Tool Hub:** https://matiascorrea2024-star.github.io/lumastudio-seo-tools/
 - **StoreDoctor AI Live Edge Scanner (160+ Audited Brands):** https://storedoctor.storedoctor-ai.workers.dev/
 - **$0-Upfront Duplicate-Theme Sprint ($79 GMC / $250 Full):** https://storedoctor.storedoctor-ai.workers.dev/sprint
-- **Firefox Add-ons (9 Approved Tools):** https://addons.mozilla.org/en-US/firefox/user/20378969/
+- **Firefox Add-ons (11 Approved Tools):** https://addons.mozilla.org/en-US/firefox/user/20378969/
 - **Apify Store (25 Zero-Browser Actors):** https://apify.com/lunastudio
 
 ## Key Tools Included
